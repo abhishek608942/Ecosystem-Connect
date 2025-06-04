@@ -1,15 +1,20 @@
+import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Newspaper, Users, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'; // Keep Avatar import if used elsewhere
+import { Textarea } from '@/components/ui/textarea';
+import { MessageCircle } from 'lucide-react'; // Import MessageCircle icon
+import { Users, Newspaper, ArrowRight, Lightbulb } from 'lucide-react'; // Import necessary icons
 
 export default function Home() {
   return (
-    <div className="space-y-12">
-      <section className="text-center py-12 bg-gradient-to-br from-primary/10 via-background to-accent/10 rounded-xl shadow-lg">
+    <div className="space-y-12"> {/* Use a single root div or fragment */}
+      <section className="text-center py-8 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
         <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
+          <h1 className="text-3xl md:text-5xl font-bold mb-6 text-primary">
             Welcome to Ecosystem Connect
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -30,14 +35,109 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LinkedIn-like Feed Section */}
+      <section className="container mx-auto px-4 space-y-8">
+        {/* Create Post Area */}
+        <div className="flex flex-col w-full items-center">
+          {/* Create Post Card */}
+          <Card className="w-full max-w-2xl shadow-lg mb-8"> {/* Added mb-8 for spacing */}
+            <CardContent className="p-4">
+              <div className="flex items-start space-x-4">
+                <Avatar className="w-10 h-10">
+                  <AvatarImage src="/placeholder-user.jpg" alt="User Avatar" />
+                  <AvatarFallback>User</AvatarFallback>
+                </Avatar>
+                <div className="flex-1">
+                  <Textarea placeholder="Start a post..." className="resize-none" />
+                  {/* Add buttons for image/video/etc. here later */}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Placeholder Feed Posts (Replace with actual feed data) */}
+          {[1, 2, 3].map((item) => (
+ <Card key={item} className="w-full max-w-2xl shadow-lg">
+ <div className="flex items-center space-x-4 p-4"> {/* This div seems correctly placed */}
+ <Avatar className="w-12 h-12">
+ <AvatarImage src={`https://i.pravatar.cc/150?img=${item + 10}`} alt="User Avatar" />
+ <AvatarFallback>User</AvatarFallback>
+ </Avatar>
+ <div>
+ <h3 className="font-semibold">Community Member {item}</h3>
+ <p className="text-sm text-muted-foreground">Posted 2 hours ago</p>
+ </div>
+ </div>
+ <CardContent>
+ <p className="mb-4 text-gray-700"> {/* This paragraph seems correctly placed */}
+ This is a sample post in the new feed. We can share updates, insights, and connect with the community right here! #community #innovation
+ </p>
+ {item === 1 && ( /* Ensure this block is within CardContent or handled correctly */
+ <Image
+ src="https://picsum.photos/seed/feed1/800/600"
+ alt="Feed Image 1"
+ width={800}
+ height={600}
+ className="rounded-md object-cover max-h-96 w-full"
+ data-ai-hint="abstract social"
+ />
+ )}
+ {item === 2 && ( /* Ensure this block is within CardContent or handled correctly */
+ <div className="relative w-full max-h-96 aspect-video rounded-md overflow-hidden">
+ <iframe
+ src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+ title="Sample Video"
+ frameBorder="0"
+ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+ allowFullScreen
+ className="absolute top-0 left-0 w-full h-full"
+ ></iframe>
+ </div>
+ )}
+ 
+ {/* Add reactions/comments section here later */}
+ </CardContent>
+          </Card>))} {/* Closing tag for Card and map function */}
+          {/* Latest News & Insights Card - Remains the same */}
+          <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 mt-8">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="p-3 bg-primary/10 rounded-full">
+                  <Newspaper className="h-6 w-6 text-primary" />
+                </div>
+                <CardTitle className="text-xl">Latest News & Insights</CardTitle>
+              </div>
+              <CardDescription>
+                Stay updated with real-time funding alerts, policy changes, and startup trends.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Image
+                src="https://picsum.photos/seed/news/600/400"
+                alt="News illustration"
+                width={600}
+                height={400}
+                className="rounded-md object-cover aspect-video"
+                data-ai-hint="news articles"
+              />
+              <Button variant="link" asChild className="mt-4 px-0 text-primary">
+                <Link href="/newsfeed">
+                  Go to Newsfeed <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+          </CardContent> {/* Moved the closing CardContent tag here */}
+          </Card>
+        </div>
+      </section>
+
       <section className="grid md:grid-cols-3 gap-6">
         <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
           <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-3 bg-primary/10 rounded-full">
+            <div className="flex items-center gap-3 mb-2"> {/* Adjusted gap */}
+              <div className="p-3 bg-primary/10 rounded-full"> {/* Adjusted gap */}
                 <Newspaper className="h-6 w-6 text-primary" />
               </div>
-              <CardTitle className="text-2xl">Latest News & Insights</CardTitle>
+              <CardTitle className="text-xl">Latest News & Insights</CardTitle> {/* Adjusted text size */}
             </div>
             <CardDescription>
               Stay updated with real-time funding alerts, policy changes, and startup trends.
@@ -63,7 +163,7 @@ export default function Home() {
         <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
           <CardHeader>
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-3 bg-accent/10 rounded-full">
+              <div className="p-3 bg-accent/10 rounded-full"> {/* Adjusted gap */}
                 <Users className="h-6 w-6 text-accent" />
               </div>
               <CardTitle className="text-2xl">Ecosystem Directory</CardTitle>
@@ -88,10 +188,10 @@ export default function Home() {
             </Button>
           </CardContent>
         </Card>
-        
+
         <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
           <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
+            <div className="flex items-center gap-3 mb-2"> {/* Adjusted gap */}
               <div className="p-3 bg-secondary-foreground/10 rounded-full">
                  <Lightbulb className="h-6 w-6 text-secondary-foreground" />
               </div>
@@ -118,6 +218,17 @@ export default function Home() {
           </CardContent>
         </Card>
       </section>
+
+      {/* Chat Icon */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <Button
+          size="icon"
+          className="h-16 w-16 rounded-full shadow-lg transition-transform hover:scale-110 bg-gradient-to-r from-blue-500 to-purple-600 text-white"
+          aria-label="Open Chat"
+        >
+          <MessageCircle className="h-8 w-8" />
+        </Button>
+      </div>
     </div>
   );
 }

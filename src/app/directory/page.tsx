@@ -10,7 +10,7 @@ import { Search, Filter, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const roles = ['All Roles', 'VC', 'Startup', 'Mentor', 'Legal Expert', 'Academician'];
-const domains = ['All Domains', 'Fintech', 'SaaS', 'AI', 'Healthcare', 'Product Management', 'Marketing', 'Corporate Law', 'IP Law', 'Computer Science', 'Ethics in AI', 'Sustainability', 'CleanTech', 'Developer Tools', 'DevOps', 'Business Development', 'Sales'];
+const domains = ['All Domains', 'Fintech', 'SaaS', 'AI', 'Healthcare', 'Product Management', 'Marketing', 'Corporate Law', 'IP Law', 'Computer Science', 'Ethics in AI', 'Sustainability', 'CleanTech', 'Developer Tools', 'DevOps', 'Business Development', 'Sales', 'Consultant'];
 
 
 export default function DirectoryPage() {
@@ -46,7 +46,7 @@ export default function DirectoryPage() {
   ].filter(Boolean).length;
 
   return (
-    <div className="space-y-8">
+    <>
       <div className="text-center">
         <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">Ecosystem Directory</h1>
         <p className="mt-2 text-lg text-muted-foreground">
@@ -54,11 +54,11 @@ export default function DirectoryPage() {
         </p>
       </div>
 
-      <Card className="shadow-lg sticky top-20 z-40 bg-background/95 backdrop-blur-sm">
+      {/* Filter Directory Section */}
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Filter className="h-6 w-6 text-primary" />
-            Filter Profiles
+            Filter Directory
           </CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
@@ -76,6 +76,7 @@ export default function DirectoryPage() {
               />
             </div>
           </div>
+          {/* Role Select */}
           <div className="space-y-1">
             <label htmlFor="role-select" className="text-sm font-medium">Role</label>
             <Select value={selectedRole} onValueChange={setSelectedRole}>
@@ -91,6 +92,7 @@ export default function DirectoryPage() {
               </SelectContent>
             </Select>
           </div>
+          {/* Domain Select */}
           <div className="space-y-1">
             <label htmlFor="domain-select" className="text-sm font-medium">Domain</label>
             <Select value={selectedDomain} onValueChange={setSelectedDomain}>
@@ -99,20 +101,34 @@ export default function DirectoryPage() {
               </SelectTrigger>
               <SelectContent>
                 {domains.map((domain) => (
-                  <SelectItem key={domain} value={domain}>
-                    {domain}
-                  </SelectItem>
+                  <SelectItem key={domain} value={domain}>{domain}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
+          {/* Clear Filters Button */}
           {activeFiltersCount > 0 && (
              <Button variant="ghost" onClick={clearFilters} className="md:col-start-3 text-sm text-muted-foreground">
                 <X className="mr-2 h-4 w-4" /> Clear Filters ({activeFiltersCount})
             </Button>
           )}
-        </CardContent>
-      </Card>
+ </CardContent>
+ {roles.slice(1).map((role) => (
+          <div key={role} className="space-y-4">
+            <div className="flex justify-between items-center">
+              <h2 className="text-2xl font-semibold tracking-tight">{role}s</h2>
+              <Button variant="link" className="p-0" onClick={() => setSelectedRole(role)}>
+                View All {role}s
+              </Button>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {mockProfiles.filter(p => p.role === role).slice(0, 4).map((profile) => ( // Display up to 4 profiles per role
+                <ProfileCard key={profile.id} profile={profile} />
+              ))}
+            </div>
+          </div>
+        ))}
+
 
       {filteredProfiles.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -127,6 +143,6 @@ export default function DirectoryPage() {
           <p className="mt-1 text-muted-foreground">Try adjusting your search or filters.</p>
         </div>
       )}
-    </div>
-  );
+    </>
+ );
 }

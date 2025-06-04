@@ -10,9 +10,11 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/newsfeed', label: 'Newsfeed' },
+  { href:'/startups-funding-pitch', label: 'PitchCircle'},
   { href: '/directory', label: 'Directory' },
+  { href: '/newsfeed', label: 'Newsfeed' },
   { href: '/dashboard', label: 'Dashboard' },
+  
 ];
 
 export default function Header() {
