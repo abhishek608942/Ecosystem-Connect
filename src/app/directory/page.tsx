@@ -17,8 +17,16 @@ export default function DirectoryPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRole, setSelectedRole] = useState('All Roles');
   const [selectedDomain, setSelectedDomain] = useState('All Domains');
+  const [isFiltered, setIsFiltered] = useState(false);
 
   const filteredProfiles = useMemo(() => {
+    const hasActiveFilters = searchTerm !== '' || selectedRole !== 'All Roles' || selectedDomain !== 'All Domains';
+    setIsFiltered(hasActiveFilters);
+
+    if (!hasActiveFilters) {
+      return []; // Don't show any profiles by default if no filters are applied
+    }
+
     return mockProfiles.filter((profile) => {
       const matchesSearchTerm =
         profile.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -46,7 +54,7 @@ export default function DirectoryPage() {
   ].filter(Boolean).length;
 
   return (
-    <>
+    <div className="flex flex-col space-y-8">
       <div className="text-center">
         <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">Ecosystem Directory</h1>
         <p className="mt-2 text-lg text-muted-foreground">
@@ -54,7 +62,7 @@ export default function DirectoryPage() {
         </p>
       </div>
 
-      {/* Filter Directory Section */}
+      <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Filter className="h-6 w-6 text-primary" />
@@ -76,7 +84,6 @@ export default function DirectoryPage() {
               />
             </div>
           </div>
-          {/* Role Select */}
           <div className="space-y-1">
             <label htmlFor="role-select" className="text-sm font-medium">Role</label>
             <Select value={selectedRole} onValueChange={setSelectedRole}>
@@ -92,7 +99,6 @@ export default function DirectoryPage() {
               </SelectContent>
             </Select>
           </div>
-          {/* Domain Select */}
           <div className="space-y-1">
             <label htmlFor="domain-select" className="text-sm font-medium">Domain</label>
             <Select value={selectedDomain} onValueChange={setSelectedDomain}>
@@ -106,43 +112,45 @@ export default function DirectoryPage() {
               </SelectContent>
             </Select>
           </div>
-          {/* Clear Filters Button */}
           {activeFiltersCount > 0 && (
-             <Button variant="ghost" onClick={clearFilters} className="md:col-start-3 text-sm text-muted-foreground">
+             <Button variant="ghost" onClick={clearFilters} className="md:col-start-3 text-sm text-muted-foreground flex items-center justify-center md:justify-start">
                 <X className="mr-2 h-4 w-4" /> Clear Filters ({activeFiltersCount})
             </Button>
           )}
- </CardContent>
- {roles.slice(1).map((role) => (
+        </CardContent>
+      </Card>
+
+      {isFiltered ? (
+        filteredProfiles.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProfiles.map((profile) => (
+              <ProfileCard key={profile.id} profile={profile} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12">
+            <Users className="mx-auto h-12 w-12 text-muted-foreground" />
+            <h3 className="mt-2 text-xl font-semibold">No Profiles Found</h3>
+            <p className="mt-1 text-muted-foreground">Try adjusting your search or filters.</p>
+          </div>
+        )
+      ) : (
+        roles.slice(1).map((role) => (
           <div key={role} className="space-y-4">
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-semibold tracking-tight">{role}s</h2>
-              <Button variant="link" className="p-0" onClick={() => setSelectedRole(role)}>
+              <Button variant="link" className="p-0" onClick={() => { setSelectedRole(role); setSearchTerm(''); setSelectedDomain('All Domains'); }}>
                 View All {role}s
               </Button>
             </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {mockProfiles.filter(p => p.role === role).slice(0, 4).map((profile) => ( // Display up to 4 profiles per role
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {mockProfiles.filter(p => p.role === role).slice(0, 3).map((profile) => (
                 <ProfileCard key={profile.id} profile={profile} />
               ))}
             </div>
           </div>
-        ))}
-
-
-      {filteredProfiles.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredProfiles.map((profile) => (
-            <ProfileCard key={profile.id} profile={profile} />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-12">
-          <Users className="mx-auto h-12 w-12 text-muted-foreground" />
-          <h3 className="mt-2 text-xl font-semibold">No Profiles Found</h3>
-          <p className="mt-1 text-muted-foreground">Try adjusting your search or filters.</p>
-        </div>
+        ))
       )}
-    </>
+    </div>
  );
 }

@@ -131,7 +131,7 @@ export default function Home() {
       </section>
 
       <section className="grid md:grid-cols-3 gap-6">
-        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
           <CardHeader>
             <div className="flex items-center gap-3 mb-2"> {/* Adjusted gap */}
               <div className="p-3 bg-primary/10 rounded-full"> {/* Adjusted gap */}
@@ -143,7 +143,7 @@ export default function Home() {
               Stay updated with real-time funding alerts, policy changes, and startup trends.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex-grow flex flex-col">
             <Image 
               src="https://picsum.photos/seed/news/600/400" 
               alt="News illustration" 
@@ -152,7 +152,7 @@ export default function Home() {
               className="rounded-md object-cover aspect-video"
               data-ai-hint="news articles" 
             />
-            <Button variant="link" asChild className="mt-4 px-0 text-primary">
+            <Button variant="link" asChild className="mt-4 px-0 text-primary self-start">
               <Link href="/newsfeed">
                 Go to Newsfeed <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
@@ -160,7 +160,7 @@ export default function Home() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
           <CardHeader>
             <div className="flex items-center gap-3 mb-2">
               <div className="p-3 bg-accent/10 rounded-full"> {/* Adjusted gap */}
@@ -172,7 +172,7 @@ export default function Home() {
               Connect with VCs, startups, mentors, and experts. Find your next partner or collaborator.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex-grow flex flex-col">
              <Image 
               src="https://picsum.photos/seed/connections/600/400" 
               alt="Connections illustration" 
@@ -181,7 +181,7 @@ export default function Home() {
               className="rounded-md object-cover aspect-video"
               data-ai-hint="network people"
             />
-            <Button variant="link" asChild className="mt-4 px-0 text-accent">
+            <Button variant="link" asChild className="mt-4 px-0 text-accent self-start">
               <Link href="/directory">
                 Browse Directory <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
@@ -189,7 +189,7 @@ export default function Home() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
           <CardHeader>
             <div className="flex items-center gap-3 mb-2"> {/* Adjusted gap */}
               <div className="p-3 bg-secondary-foreground/10 rounded-full">
@@ -201,7 +201,7 @@ export default function Home() {
               Access resources, manage your profile, and engage with the community to foster growth.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex-grow flex flex-col">
             <Image 
               src="https://picsum.photos/seed/innovation/600/400" 
               alt="Innovation illustration" 
@@ -210,7 +210,7 @@ export default function Home() {
               className="rounded-md object-cover aspect-video"
               data-ai-hint="innovation growth"
             />
-            <Button variant="link" asChild className="mt-4 px-0 text-secondary-foreground">
+            <Button variant="link" asChild className="mt-4 px-0 text-secondary-foreground self-start">
               <Link href="/dashboard">
                 Go to Dashboard <ArrowRight className="ml-2 h-4 w-4" />
               </Link>

@@ -46,7 +46,7 @@ export default function ProfileCard({ profile }: ProfileCardProps) {
 
   return (
     <Card className="flex flex-col h-full shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out transform hover:-translate-y-1">
-      <CardHeader className="items-center text-center">
+      <CardHeader className="items-center text-center flex flex-col">
         <Avatar className="w-24 h-24 mb-3 border-2 border-primary shadow-md">
           <AvatarImage src={profile.imageUrl} alt={profile.name} data-ai-hint="profile picture" />
           <AvatarFallback>{profile.name.substring(0, 2).toUpperCase()}</AvatarFallback>
@@ -57,7 +57,7 @@ export default function ProfileCard({ profile }: ProfileCardProps) {
           {profile.role}
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex-grow space-y-3 text-sm">
+      <CardContent className="flex-grow space-y-3 text-sm flex flex-col">
         <p className="text-muted-foreground line-clamp-3">{profile.description}</p>
         <div>
           <h4 className="font-semibold text-xs uppercase text-muted-foreground mb-1">Domains:</h4>
@@ -67,7 +67,7 @@ export default function ProfileCard({ profile }: ProfileCardProps) {
             ))}
           </div>
         </div>
-        <div>
+        <div className="flex-grow">
           <h4 className="font-semibold text-xs uppercase text-muted-foreground mb-1">Expertise:</h4>
           <div className="flex flex-wrap gap-1">
             {profile.expertiseTags.map((tag) => (
@@ -83,7 +83,7 @@ export default function ProfileCard({ profile }: ProfileCardProps) {
         </Button>
         {profile.contact && (
           <Button variant="outline" size="sm" asChild className="w-full sm:w-auto flex-1">
-            <a href={`mailto:${profile.contact}`}>
+            <a href={`mailto:${profile.contact}`} className="flex items-center justify-center">
               <Mail className="mr-2 h-4 w-4" /> Contact
             </a>
           </Button>
