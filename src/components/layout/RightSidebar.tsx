@@ -10,7 +10,7 @@ const recentTags = ['Fintech', 'AI', 'SaaS', 'Healthcare', 'SeedFunding', 'Growt
 
 export default function RightSidebar() {
   return (
-    <aside className="sticky top-[69px] h-[calc(100vh-69px)] w-80 hidden lg:block p-4 space-y-6 overflow-y-auto border-l">
+    <aside className="sticky top-[69px] h-[calc(100vh-69px)] w-[25%] flex-shrink-0 hidden lg:block p-4 space-y-6 overflow-y-auto border-l">
       <Card>
         <CardHeader>
           <CardTitle className="text-lg">Sort By</CardTitle>
