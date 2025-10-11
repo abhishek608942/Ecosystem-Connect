@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/toaster';
+import LeftSidebar from '@/components/layout/LeftSidebar';
+import RightSidebar from '@/components/layout/RightSidebar';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -28,9 +30,13 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}>
         <Header />
-        <main className="flex-grow container mx-auto px-4 py-8">
-          {children}
-        </main>
+        <div className="flex flex-1 container mx-auto w-full">
+          <LeftSidebar />
+          <main className="flex-grow px-4 py-8">
+            {children}
+          </main>
+          <RightSidebar />
+        </div>
         <Toaster />
         <footer className="bg-muted text-muted-foreground py-6 text-center">
           <div className="container mx-auto px-4">
