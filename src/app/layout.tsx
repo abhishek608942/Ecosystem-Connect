@@ -4,7 +4,6 @@ import './globals.css';
 import Header from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/toaster';
 import LeftSidebar from '@/components/layout/LeftSidebar';
-import RightSidebar from '@/components/layout/RightSidebar';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -32,10 +31,9 @@ export default function RootLayout({
         <Header />
         <div className="flex flex-1 container mx-auto w-full">
           <LeftSidebar />
-          <main className="w-full md:w-[47%] flex-shrink-0 px-4 py-8 flex flex-col">
+          <main className="w-full md:w-[75%] flex-shrink-0 px-4 py-8 flex flex-col">
             {children}
           </main>
-          <RightSidebar />
         </div>
         <Toaster />
         <footer className="bg-muted text-muted-foreground py-6 text-center">
