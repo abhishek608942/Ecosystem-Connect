@@ -1,0 +1,164 @@
+/**
+ * @file Firestore Security Rules for Ecosystem Connect Platform
+ * @description This ruleset enforces a strict user-ownership model for personal data while allowing public read access to newsfeed posts.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user information.
+ * - /users/{userId}/userProfiles/{profileId}: Stores user profile information.
+ * - /newsfeedPosts/{newsfeedPostId}: Stores newsfeed posts.
+ * - /connectionRequests/{connectionRequestId}: Stores connection requests between users.
+ * - /messages/{messageId}: Stores messages between users.
+ *
+ * Key Security Decisions:
+ * - User data and profiles are strictly controlled by the owning user.
+ * - Newsfeed posts are publicly readable, but only the author can modify or delete them.
+ * - Listing of newsfeed posts is allowed for all users.
+ * - Other collections not intended for public listing are restricted.
+ * - Data validation is minimal to facilitate rapid prototyping. Focus is on authorization.
+ *
+ * Denormalization for Authorization:
+ * - The `newsfeedPosts` collection relies on the `authorId` field within each document to enforce owner-only write access.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user documents.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' can create their own document.
+     *    - request.auth.uid: 'user123'
+     *    - request.resource.data.id: 'user123'
+     * @allow (get, update, delete) User with ID 'user123' can read, update, and delete their own document.
+     *    - request.auth.uid: 'user123'
+     *    - resource.data.id: 'user123'
+     * @deny (create) User with ID 'user456' cannot create a document with ID 'user123'.
+     *    - request.auth.uid: 'user456'
+     *    - request.resource.data.id: 'user123'
+     * @deny (update, delete) User with ID 'user456' cannot update or delete a document owned by 'user123'.
+     *    - request.auth.uid: 'user456'
+     *    - resource.data.id: 'user123'
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Controls access to user profile documents nested under user documents.
+     * @path /users/{userId}/userProfiles/{profileId}
+     * @allow (create) User with ID 'user123' can create their own profile.
+     *    - request.auth.uid: 'user123'
+     *    - userId: 'user123'
+     *    - request.resource.data.userId: 'user123'
+     * @allow (get, update, delete) User with ID 'user123' can read, update, and delete their own profile.
+     *    - request.auth.uid: 'user123'
+     *    - userId: 'user123'
+     *    - resource.data.userId: 'user123'
+     * @deny (create) User with ID 'user456' cannot create a profile for user 'user123'.
+     *    - request.auth.uid: 'user456'
+     *    - userId: 'user123'
+     *    - request.resource.data.userId: 'user123'
+     * @deny (update, delete) User with ID 'user456' cannot update or delete a profile owned by user 'user123'.
+     *    - request.auth.uid: 'user456'
+     *    - userId: 'user123'
+     *    - resource.data.userId: 'user123'
+     * @principle Enforces document ownership for writes in a nested data structure.
+     */
+    match /users/{userId}/userProfiles/{profileId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Controls access to newsfeed post documents. Public read, owner-only writes.
+     * @path /newsfeedPosts/{newsfeedPostId}
+     * @allow (get, list) Any user can read and list newsfeed posts.
+     * @allow (create) User with ID 'user123' can create a post with authorId 'user123'.
+     *    - request.auth.uid: 'user123'
+     *    - request.resource.data.authorId: 'user123'
+     * @allow (update, delete) User with ID 'user123' can update/delete their own post.
+     *    - request.auth.uid: 'user123'
+     *    - resource.data.authorId: 'user123'
+     * @deny (create) User with ID 'user456' cannot create a post with authorId 'user123'.
+     *    - request.auth.uid: 'user456'
+     *    - request.resource.data.authorId: 'user123'
+     * @deny (update, delete) User with ID 'user456' cannot update or delete a post owned by 'user123'.
+     *    - request.auth.uid: 'user456'
+     *    - resource.data.authorId: 'user123'
+     * @principle Allows public read access while enforcing document ownership for writes.
+     */
+    match /newsfeedPosts/{newsfeedPostId} {
+      function isOwner(authorId) {
+        return request.auth != null && request.auth.uid == authorId;
+      }
+      function isExistingOwner(authorId) {
+        return isOwner(authorId) && resource != null;
+      }
+      allow get: if true;
+      allow list: if true;
+      allow create: if request.auth != null && request.resource.data.authorId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.authorId);
+      allow delete: if isExistingOwner(resource.data.authorId);
+    }
+
+    /**
+     * @description Controls access to connection request documents.
+     * @path /connectionRequests/{connectionRequestId}
+     * @allow (get) any authenticated user can get any document.
+     * @allow (create) any authenticated user can create a document.
+     * @allow (update) any authenticated user can update any document.
+     * @allow (delete) any authenticated user can delete any document.
+     * @principle open access while enforcing identity.
+     */
+    match /connectionRequests/{connectionRequestId} {
+        function isSignedIn() {
+            return request.auth != null;
+        }
+        allow get: if isSignedIn();
+        allow list: if false;
+        allow create: if isSignedIn();
+        allow update: if isSignedIn() && resource != null;
+        allow delete: if isSignedIn() && resource != null;
+    }
+
+       /**
+     * @description Controls access to message documents.
+     * @path /messages/{messageId}
+     * @allow (get) any authenticated user can get any document.
+     * @allow (create) any authenticated user can create a document.
+     * @allow (update) any authenticated user can update any document.
+     * @allow (delete) any authenticated user can delete any document.
+     * @principle open access while enforcing identity.
+     */
+    match /messages/{messageId} {
+        function isSignedIn() {
+            return request.auth != null;
+        }
+        allow get: if isSignedIn();
+        allow list: if false;
+        allow create: if isSignedIn();
+        allow update: if isSignedIn() && resource != null;
+        allow delete: if isSignedIn() && resource != null;
+    }
+  }
+}
