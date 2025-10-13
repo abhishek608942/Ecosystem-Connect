@@ -1,24 +1,31 @@
-// src/components/layout/Header.tsx
-"use client";
+'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Rocket } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Menu, Rocket, LogOut, LogIn } from 'lucide-react';
+import { useAuth, useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href:'/startups-funding-pitch', label: 'PitchCircle'},
+  { href: '/startups-funding-pitch', label: 'PitchCircle' },
   { href: '/directory', label: 'Directory' },
   { href: '/newsfeed', label: 'Newsfeed' },
   { href: '/dashboard', label: 'Dashboard' },
-  
 ];
 
 export default function Header() {
   const pathname = usePathname();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await auth.signOut();
+    router.push('/');
+  };
 
   return (
     <header className="bg-card shadow-md sticky top-0 z-50">
@@ -29,16 +36,24 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-2">
+        <nav className="hidden md:flex gap-2 items-center">
           {navLinks.map((link) => (
-            <Button
-              key={link.href}
-              variant={pathname === link.href ? 'default' : 'ghost'}
-              asChild
-            >
+            <Button key={link.href} variant={pathname === link.href ? 'default' : 'ghost'} asChild>
               <Link href={link.href}>{link.label}</Link>
             </Button>
           ))}
+          {!isUserLoading &&
+            (user ? (
+              <Button variant="outline" onClick={handleSignOut}>
+                <LogOut className="mr-2 h-4 w-4" /> Sign Out
+              </Button>
+            ) : (
+              <Button asChild>
+                <Link href="/login">
+                  <LogIn className="mr-2 h-4 w-4" /> Login
+                </Link>
+              </Button>
+            ))}
         </nav>
 
         {/* Mobile Navigation */}
@@ -52,7 +67,10 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="right">
               <nav className="flex flex-col gap-4 mt-8">
-                <Link href="/" className="flex items-center gap-2 text-lg font-bold text-primary mb-4">
+                <Link
+                  href="/"
+                  className="flex items-center gap-2 text-lg font-bold text-primary mb-4"
+                >
                   <Rocket className="h-6 w-6" />
                   Ecosystem Connect
                 </Link>
@@ -66,6 +84,20 @@ export default function Header() {
                     <Link href={link.href}>{link.label}</Link>
                   </Button>
                 ))}
+                 <div className="border-t pt-4 mt-4">
+                  {!isUserLoading &&
+                    (user ? (
+                      <Button variant="outline" onClick={handleSignOut} className="w-full justify-start">
+                        <LogOut className="mr-2 h-4 w-4" /> Sign Out
+                      </Button>
+                    ) : (
+                      <Button asChild className="w-full justify-start">
+                        <Link href="/login">
+                          <LogIn className="mr-2 h-4 w-4" /> Login
+                        </Link>
+                      </Button>
+                    ))}
+                </div>
               </nav>
             </SheetContent>
           </Sheet>

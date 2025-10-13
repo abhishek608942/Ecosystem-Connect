@@ -4,6 +4,7 @@ import './globals.css';
 import Header from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/toaster';
 import LeftSidebar from '@/components/layout/LeftSidebar';
+import { FirebaseClientProvider } from '@/firebase';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -28,19 +29,21 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}>
-        <Header />
-        <div className="flex flex-1 container mx-auto w-full">
-          <LeftSidebar />
-          <main className="w-full md:w-[75%] flex-shrink-0 px-4 py-8 flex flex-col">
-            {children}
-          </main>
-        </div>
-        <Toaster />
-        <footer className="bg-muted text-muted-foreground py-6 text-center">
-          <div className="container mx-auto px-4">
-            <p>&copy; {new Date().getFullYear()} Ecosystem Connect. All rights reserved.</p>
+        <FirebaseClientProvider>
+          <Header />
+          <div className="flex flex-1 container mx-auto w-full">
+            <LeftSidebar />
+            <main className="w-full md:w-[75%] flex-shrink-0 px-4 py-8 flex flex-col">
+              {children}
+            </main>
           </div>
-        </footer>
+          <Toaster />
+          <footer className="bg-muted text-muted-foreground py-6 text-center">
+            <div className="container mx-auto px-4">
+              <p>&copy; {new Date().getFullYear()} Ecosystem Connect. All rights reserved.</p>
+            </div>
+          </footer>
+        </FirebaseClientProvider>
       </body>
     </html>
   );
