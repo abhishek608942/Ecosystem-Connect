@@ -4,16 +4,26 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Rocket, LogOut, LogIn } from 'lucide-react';
+import {
+  Menu,
+  Rocket,
+  LogOut,
+  LogIn,
+  Home,
+  Users,
+  Newspaper,
+  LayoutDashboard,
+  Flame,
+} from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/startups-funding-pitch', label: 'PitchCircle' },
-  { href: '/directory', label: 'Directory' },
-  { href: '/newsfeed', label: 'Newsfeed' },
-  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/', label: 'Home', icon: Home },
+  { href: '/startups-funding-pitch', label: 'PitchCircle', icon: Flame },
+  { href: '/directory', label: 'Directory', icon: Users },
+  { href: '/newsfeed', label: 'Newsfeed', icon: Newspaper },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
 ];
 
 export default function Header() {
@@ -23,7 +33,9 @@ export default function Header() {
   const router = useRouter();
 
   const handleSignOut = async () => {
-    await auth.signOut();
+    if (auth) {
+      await auth.signOut();
+    }
     router.push('/');
   };
 
@@ -39,7 +51,10 @@ export default function Header() {
         <nav className="hidden md:flex gap-2 items-center">
           {navLinks.map((link) => (
             <Button key={link.href} variant={pathname === link.href ? 'default' : 'ghost'} asChild>
-              <Link href={link.href}>{link.label}</Link>
+              <Link href={link.href}>
+                <link.icon className="mr-2 h-4 w-4" />
+                {link.label}
+              </Link>
             </Button>
           ))}
           {!isUserLoading &&
@@ -81,7 +96,10 @@ export default function Header() {
                     className="w-full justify-start"
                     asChild
                   >
-                    <Link href={link.href}>{link.label}</Link>
+                    <Link href={link.href}>
+                      <link.icon className="mr-2 h-4 w-4" />
+                      {link.label}
+                    </Link>
                   </Button>
                 ))}
                  <div className="border-t pt-4 mt-4">
