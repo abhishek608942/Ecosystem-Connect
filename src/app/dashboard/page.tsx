@@ -1,13 +1,20 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, Send, Newspaper, Settings, Users } from "lucide-react";
+import { LayoutDashboard, Send, Newspaper, Settings, Users, User as UserIcon } from "lucide-react";
 import Link from "next/link";
+import { useUser } from "@/firebase";
 
 export default function DashboardPage() {
-  // This page would typically be protected by authentication
-  // For now, it's a public placeholder
+  const { user } = useUser();
 
   const dashboardSections = [
+    {
+      title: "My Profile",
+      description: "View and manage your public profile.",
+      icon: UserIcon,
+      href: `/profile/${user?.uid}`,
+      cta: "View Profile",
+    },
     {
       title: "My Connections",
       description: "Manage your connection requests and existing contacts.",
@@ -29,13 +36,6 @@ export default function DashboardPage() {
       href: "/dashboard/messages",
       cta: "Open Messages",
     },
-    {
-      title: "Profile Settings",
-      description: "Update your profile information and preferences.",
-      icon: Settings,
-      href: "/dashboard/settings",
-      cta: "Edit Profile",
-    },
   ];
 
   return (
@@ -55,7 +55,7 @@ export default function DashboardPage() {
         </Button>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         {dashboardSections.map((section) => (
           <Card key={section.title} className="shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
             <CardHeader className="flex-grow">

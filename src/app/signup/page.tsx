@@ -15,11 +15,14 @@ import {
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
-import { useAuth, useUser } from '@/firebase';
+import { useAuth, useFirestore, useUser } from '@/firebase';
 import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { UserPlus } from 'lucide-react';
+import { User } from 'firebase/auth';
+import { doc } from 'firebase/firestore';
+import { addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 
 const formSchema = z.object({
@@ -29,12 +32,42 @@ const formSchema = z.object({
   password: z.string().min(6, { message: 'Password must be at least 6 characters.' }),
 });
 
+type FormData = z.infer<typeof formSchema>;
+
+async function createUserProfile(firestore: any, user: User, data: FormData) {
+    if (!firestore || !user) return;
+
+    const userProfileRef = doc(firestore, `userProfiles`, user.uid);
+    const userProfileData = {
+        id: user.uid,
+        userId: user.uid,
+        bio: "Welcome to Ecosystem Connect! Please update your bio.",
+        contactInformation: user.email,
+        expertiseTags: ["new-user"]
+    };
+    setDocumentNonBlocking(userProfileRef, userProfileData, { merge: true });
+
+    const userRef = doc(firestore, 'users', user.uid);
+    const userData = {
+        id: user.uid,
+        email: data.email,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        role: "Startup", // Default role
+        profileId: user.uid,
+    };
+    setDocumentNonBlocking(userRef, userData, { merge: true });
+}
+
+
 export default function SignupPage() {
   const auth = useAuth();
+  const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
-  
-  const form = useForm<z.infer<typeof formSchema>>({
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       firstName: '',
@@ -44,15 +77,20 @@ export default function SignupPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  function onSubmit(values: FormData) {
+    setFormData(values);
     initiateEmailSignUp(auth, values.email, values.password);
   }
 
   useEffect(() => {
-    if (!isUserLoading && user) {
+    if (!isUserLoading && user && formData) {
+      createUserProfile(firestore, user, formData).then(() => {
+        router.push('/dashboard');
+      });
+    } else if (!isUserLoading && user && !formData) {
       router.push('/dashboard');
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, router, firestore, formData]);
 
   if (isUserLoading || user) {
     return (
