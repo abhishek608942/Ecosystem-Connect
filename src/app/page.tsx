@@ -12,8 +12,11 @@ import { Separator } from '@/components/ui/separator';
 import CategoryScroller from '@/components/home/CategoryScroller';
 import CreatePostDialog from '@/components/home/CreatePostDialog';
 import LeftSidebar from '@/components/layout/LeftSidebar';
+import ExpandableText from '@/components/home/ExpandableText';
 
 export default function Home() {
+  const postDescription = "Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) expected price in India starts from ₹1,99,999. Take a look at Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) detailed specifications and features.";
+
   return (
     <div className="flex w-full justify-center gap-8">
       <LeftSidebar />
@@ -78,15 +81,13 @@ export default function Home() {
                  </div>
                </CardHeader>
                <CardContent className="px-4 pb-2">
-                 <p className="mb-4 text-gray-800">
-                   This list contains 4658 Laptops With Best Specs...
-                 </p>
+                  <ExpandableText text={postDescription} />
                   <Image
                     src={`https://picsum.photos/seed/feed${item}/800/500`}
                     alt={`Feed Image ${item}`}
                     width={800}
                     height={500}
-                    className="rounded-md object-cover w-full"
+                    className="rounded-md object-cover w-full mt-2"
                     data-ai-hint="people working"
                   />
                </CardContent>
