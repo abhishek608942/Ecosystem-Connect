@@ -90,7 +90,7 @@ export default function Home() {
                     data-ai-hint="people working"
                   />
                </CardContent>
-                <CardFooter className="flex flex-col items-start px-4 py-2 gap-1">
+                <CardFooter className="flex flex-col items-start px-4 py-2">
                   <Separator />
                   <div className="flex justify-around w-full py-1">
                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
