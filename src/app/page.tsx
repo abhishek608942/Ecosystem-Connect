@@ -90,9 +90,13 @@ export default function Home() {
                     data-ai-hint="people working"
                   />
                </CardContent>
-                <CardFooter className="flex flex-col items-start px-4 py-2">
-                  <Separator />
-                  <div className="flex justify-around w-full py-1">
+                <CardFooter className="flex flex-col items-start px-4 pt-0.5 pb-2">
+                  <div className="flex justify-between w-full text-sm text-muted-foreground">
+                      <span>246 Likes</span>
+                      <span>64 Comments</span>
+                  </div>
+                  <Separator className="my-1" />
+                  <div className="flex justify-around w-full">
                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
                          <ThumbsUp className="mr-2 h-5 w-5"/> Like
                      </Button>
@@ -106,12 +110,8 @@ export default function Home() {
                          <Bookmark className="mr-2 h-5 w-5"/> Save
                      </Button>
                   </div>
-                   <Separator />
-                  <div className="flex justify-between w-full text-sm text-muted-foreground">
-                      <span>246 Likes</span>
-                      <span>64 Comments</span>
-                  </div>
-                  <div className="w-full text-sm mt-2">
+                   <Separator className="mb-1" />
+                  <div className="w-full text-sm">
                       <p className="font-semibold">Explore our library of free Instagram posts templates...</p>
                       <p className="text-primary cursor-pointer">#hskk #fhjjjs</p>
                   </div>
