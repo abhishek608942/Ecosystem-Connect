@@ -89,10 +89,6 @@ export default function Home() {
                   />
                </CardContent>
                 <CardFooter className="flex flex-col items-start p-4 gap-3">
-                  <div className="flex justify-between w-full text-sm text-muted-foreground">
-                      <span>246 Likes</span>
-                      <span>64 Comments</span>
-                  </div>
                   <Separator />
                   <div className="flex justify-around w-full">
                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
@@ -109,6 +105,10 @@ export default function Home() {
                      </Button>
                   </div>
                    <Separator />
+                  <div className="flex justify-between w-full text-sm text-muted-foreground mb-2">
+                      <span>246 Likes</span>
+                      <span>64 Comments</span>
+                  </div>
                   <div className="w-full text-sm">
                       <p className="font-semibold">Explore our library of free Instagram posts templates...</p>
                       <p className="text-primary cursor-pointer">#hskk #fhjjjs</p>
