@@ -85,21 +85,29 @@ const PitchVideosSection: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
-            { title: 'Product Showcase', url: 'https://picsum.photos/seed/pitch1/400/225' },
-            { title: 'Team Introduction', url: 'https://picsum.photos/seed/pitch2/400/225' },
-            { title: 'Market Analysis', url: 'https://picsum.photos/seed/pitch3/400/225' },
-            { title: 'Financial Projections', url: 'https://picsum.photos/seed/pitch4/400/225' },
-            { title: 'Problem + Solution', url: 'https://picsum.photos/seed/pitch5/400/225' },
-          ].slice(0, 3).map((image, index) => (
+            { title: 'Product Showcase', url: 'https://picsum.photos/seed/pitch1/400/225', authorName: 'Alex Smith', authorTitle: 'Product Lead', authorImageUrl: 'https://i.pravatar.cc/150?img=6' },
+            { title: 'Team Introduction', url: 'https://picsum.photos/seed/pitch2/400/225', authorName: 'Maria Garcia', authorTitle: 'HR Director', authorImageUrl: 'https://i.pravatar.cc/150?img=7' },
+            { title: 'Market Analysis', url: 'https://picsum.photos/seed/pitch3/400/225', authorName: 'Chen Wei', authorTitle: 'Marketing Analyst', authorImageUrl: 'https://i.pravatar.cc/150?img=8' },
+          ].slice(0, 3).map((item, index) => (
             <div key={index} className="bg-card rounded-lg shadow-md overflow-hidden">
               <img
-                src={image.url}
-                alt={image.title}
-                className="w-full h-auto object-cover"
+                src={item.url}
+                alt={item.title}
+                className="w-full h-auto object-cover aspect-video"
                 data-ai-hint="presentation slide"
               />
               <div className="p-4">
-                <h3 className="text-lg font-semibold text-card-foreground">{image.title}</h3>
+                <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+                <div className="flex items-center space-x-3">
+                    <Avatar className="w-10 h-10">
+                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="text-sm font-semibold">{item.authorName}</p>
+                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                    </div>
+                </div>
               </div>
             </div>
           ))}
