@@ -4,22 +4,21 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Textarea } from '@/components/ui/textarea';
-import { MessageCircle, Users, Newspaper, ArrowRight, Lightbulb, ThumbsUp, Share2, Bookmark, MoreHorizontal } from 'lucide-react';
+import { MessageCircle, Users, Newspaper, ArrowRight, ThumbsUp, Share2, Bookmark, MoreHorizontal } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import CategoryScroller from '@/components/home/CategoryScroller';
+import CreatePostDialog from '@/components/home/CreatePostDialog';
 
 export default function Home() {
   return (
     <div className="space-y-12">
       <section className="text-center py-8 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
         <div className="container mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-primary">
+          <h1 className="text-xl md:text-2xl font-bold mb-4 text-primary">
             Welcome to Ecosystem Connect
           </h1>
-          <p className="text-md md:text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+          <p className="text-sm md:text-base text-muted-foreground mb-8 max-w-2xl mx-auto">
             The central hub for innovators, investors, and experts. Discover opportunities, get insights, and build meaningful connections.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -41,21 +40,9 @@ export default function Home() {
       <section className="container mx-auto px-4 space-y-8">
         {/* Create Post Area */}
         <div className="flex flex-col w-full items-center">
-          {/* Create Post Card */}
-          <Card className="w-full max-w-2xl shadow-lg mb-4">
-            <CardContent className="p-4">
-              <div className="flex items-start space-x-4">
-                <Avatar className="w-10 h-10">
-                  <AvatarImage src="/placeholder-user.jpg" alt="User Avatar" />
-                  <AvatarFallback>User</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <Textarea placeholder="Start a post..." className="resize-none" />
-                  {/* Add buttons for image/video/etc. here later */}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          
+          {/* Create Post Trigger */}
+          <CreatePostDialog />
 
           {/* Category Scroller */}
           <div className="w-full max-w-2xl mb-8">
