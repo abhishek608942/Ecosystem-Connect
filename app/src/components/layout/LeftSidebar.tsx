@@ -37,9 +37,7 @@ export default function LeftSidebar() {
                 <Briefcase className="h-4 w-4 mr-2" />
                 <p>15 Investments</p>
             </div>
-            <Button className='w-full' asChild>
-              <Link href="/profile/janedoe">View Profile</Link>
-            </Button>
+            <Button className='w-full'>View Profile</Button>
         </CardContent>
       </Card>
       

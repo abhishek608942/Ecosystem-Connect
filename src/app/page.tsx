@@ -91,30 +91,30 @@ export default function Home() {
                     data-ai-hint="people working"
                   />
                </CardContent>
-                <CardFooter className="flex flex-col items-start px-4 pb-0">
-                  <Separator className="my-1" />
-                  <div className="flex justify-around w-full">
-                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
-                         <ThumbsUp className="mr-2 h-5 w-5"/> Like
+                <CardFooter className="flex flex-col items-start px-4 pt-0 pb-4">
+                  <div className="flex justify-around w-full border-y py-1">
+                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
+                         <ThumbsUp className="mr-2 h-4 w-4"/> Like
                      </Button>
-                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
-                         <MessageCircle className="mr-2 h-5 w-5"/> Comment
+                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
+                         <MessageCircle className="mr-2 h-4 w-4"/> Comment
                      </Button>
-                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
-                         <Share2 className="mr-2 h-5 w-5"/> Share
+                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
+                         <Share2 className="mr-2 h-4 w-4"/> Share
                      </Button>
-                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
-                         <Bookmark className="mr-2 h-5 w-5"/> Save
+                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
+                         <Bookmark className="mr-2 h-4 w-4"/> Save
                      </Button>
                   </div>
-                   <Separator className="mb-1" />
-                   <div className="flex justify-between w-full text-sm text-muted-foreground">
-                      <span>246 Likes</span>
-                      <span>64 Comments</span>
-                  </div>
-                  <div className="w-full text-sm mt-1">
-                      <p className="font-semibold">Explore our library of free Instagram posts templates...</p>
-                      <p className="text-primary cursor-pointer">#hskk #fhjjjs</p>
+                  <div className="w-full pt-2 space-y-2">
+                    <div className="flex justify-between w-full text-xs text-muted-foreground">
+                        <span>246 Likes</span>
+                        <span>64 Comments</span>
+                    </div>
+                    <div className="w-full text-sm">
+                        <p><span className="font-semibold">Explore</span> our library of free Instagram posts templates...</p>
+                        <p className="text-primary cursor-pointer">#hskk #fhjjjs</p>
+                    </div>
                   </div>
                </CardFooter>
              </Card>
