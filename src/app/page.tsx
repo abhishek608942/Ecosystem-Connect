@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Textarea } from '@/components/ui/textarea';
 import { MessageCircle, Users, Newspaper, ArrowRight, Lightbulb, ThumbsUp, Share2, Bookmark } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import CategoryScroller from '@/components/home/CategoryScroller';
 
 export default function Home() {
   return (
@@ -41,7 +42,7 @@ export default function Home() {
         {/* Create Post Area */}
         <div className="flex flex-col w-full items-center">
           {/* Create Post Card */}
-          <Card className="w-full max-w-2xl shadow-lg mb-8">
+          <Card className="w-full max-w-2xl shadow-lg mb-4">
             <CardContent className="p-4">
               <div className="flex items-start space-x-4">
                 <Avatar className="w-10 h-10">
@@ -55,6 +56,12 @@ export default function Home() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Category Scroller */}
+          <div className="w-full max-w-2xl mb-8">
+             <CategoryScroller />
+          </div>
+
 
           {/* Placeholder Feed Posts (Replace with actual feed data) */}
           {[1, 2, 3].map((item) => (
