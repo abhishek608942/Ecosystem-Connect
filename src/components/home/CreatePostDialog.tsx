@@ -80,7 +80,7 @@ export default function CreatePostDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Card className="w-full max-w-xl shadow-lg mb-4 cursor-pointer hover:bg-muted/50 transition-colors">
-          <CardContent className="p-4">
+          <CardContent className="px-4 py-2.5">
             <div className="flex items-start space-x-4">
               <Avatar className="w-10 h-10">
                 <AvatarImage src="/placeholder-user.jpg" alt="User Avatar" />
