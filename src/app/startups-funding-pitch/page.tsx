@@ -1,12 +1,18 @@
+
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 interface PitchVideo {
   id: string;
   title: string;
   url: string;
   source: 'youtube' | 'vimeo' | 'other';
+  authorName: string;
+  authorTitle: string;
+  published: string;
+  authorImageUrl: string;
 }
 
 const getEmbedUrl = (video: PitchVideo): string => {
@@ -19,6 +25,14 @@ const getEmbedUrl = (video: PitchVideo): string => {
 };
 
 const PitchVideosSection: React.FC = () => {
+  const pitchVideos: PitchVideo[] = [
+    { id: '1', title: 'Innovative Tech Solution Pitch', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube', authorName: 'John Founder', authorTitle: 'CEO at Innovatech', published: '2 hours ago', authorImageUrl: 'https://i.pravatar.cc/150?img=1' },
+    { id: '2', title: 'Sustainable Energy Project', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube', authorName: 'Jane Investor', authorTitle: 'VC at Green Ventures', published: '1 day ago', authorImageUrl: 'https://i.pravatar.cc/150?img=2' },
+    { id: '3', title: 'Healthcare AI Platform', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube', authorName: 'Sam Developer', authorTitle: 'CTO at Health.AI', published: '3 days ago', authorImageUrl: 'https://i.pravatar.cc/150?img=3' },
+    { id: '4', title: 'FinTech Disruptor Pitch', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube', authorName: 'Emily Carter', authorTitle: 'Founder of PaySphere', published: '1 week ago', authorImageUrl: 'https://i.pravatar.cc/150?img=4' },
+    { id: '5', title: 'EdTech for the Future', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube', authorName: 'Michael B.', authorTitle: 'Lead at LearnForward', published: '2 weeks ago', authorImageUrl: 'https://i.pravatar.cc/150?img=5' },
+  ];
+
   return (
     <section className="py-8 space-y-12">
       <h1 className="text-3xl font-bold text-center">Pitch Circle</h1>
@@ -32,13 +46,7 @@ const PitchVideosSection: React.FC = () => {
           </Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { id: '1', title: 'Innovative Tech Solution Pitch', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube' },
-            { id: '2', title: 'Sustainable Energy Project', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube' },
-            { id: '3', title: 'Healthcare AI Platform', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube' },
-            { id: '4', title: 'FinTech Disruptor Pitch', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube' },
-            { id: '5', title: 'EdTech for the Future', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube' },
-          ].slice(0, 3).map((video) => (
+          {pitchVideos.slice(0, 3).map((video) => (
             <div key={video.id} className="bg-card rounded-lg shadow-md overflow-hidden">
               <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
                 <iframe
@@ -51,7 +59,18 @@ const PitchVideosSection: React.FC = () => {
                 ></iframe>
               </div>
               <div className="p-4">
-                <h3 className="text-lg font-semibold text-card-foreground">{video.title}</h3>
+                <h3 className="text-lg font-semibold text-card-foreground mb-3">{video.title}</h3>
+                <div className="flex items-center space-x-3">
+                    <Avatar className="w-10 h-10">
+                        <AvatarImage src={video.authorImageUrl} alt={video.authorName} />
+                        <AvatarFallback>{video.authorName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="text-sm font-semibold">{video.authorName}</p>
+                        <p className="text-xs text-muted-foreground">{video.authorTitle}</p>
+                        <p className="text-xs text-muted-foreground">Posted {video.published}</p>
+                    </div>
+                </div>
               </div>
             </div>
           ))}
