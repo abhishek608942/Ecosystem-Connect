@@ -122,7 +122,7 @@ export default function DirectoryPage() {
 
       {isFiltered ? (
         filteredProfiles.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredProfiles.map((profile) => (
               <ProfileCard key={profile.id} profile={profile} />
             ))}
@@ -143,8 +143,8 @@ export default function DirectoryPage() {
                 View All {role}s
               </Button>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              {mockProfiles.filter(p => p.role === role).slice(0, 2).map((profile) => (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {mockProfiles.filter(p => p.role === role).slice(0, 4).map((profile) => (
                 <ProfileCard key={profile.id} profile={profile} />
               ))}
             </div>
