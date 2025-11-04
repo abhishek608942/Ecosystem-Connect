@@ -16,7 +16,7 @@ export default function Home() {
     <div className="flex w-full justify-center gap-8">
       <LeftSidebar />
       <div className="w-full max-w-[580px] space-y-12">
-        <section className="text-center py-8 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
+        <section className="text-center py-4 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
           <div className="container mx-auto px-4">
             <h1 className="text-xl md:text-2xl font-bold mb-4 text-primary">
               Welcome to Ecosystem Connect
@@ -48,14 +48,14 @@ export default function Home() {
             <CreatePostDialog />
 
             {/* Category Scroller */}
-            <div className="w-full max-w-xl mb-8">
+            <div className="w-full mb-8">
                <CategoryScroller />
             </div>
 
 
             {/* Placeholder Feed Posts (Replace with actual feed data) */}
             {[1, 2, 3].map((item) => (
-               <Card key={item} className="w-full max-w-xl shadow-lg mb-4 overflow-hidden">
+               <Card key={item} className="w-full shadow-lg mb-4 overflow-hidden">
                <CardHeader className="p-4">
                  <div className="flex items-center space-x-3">
                    <Avatar className="w-12 h-12">
