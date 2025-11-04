@@ -16,7 +16,7 @@ export default function Home() {
     <div className="flex w-full justify-center gap-8">
       <LeftSidebar />
       <div className="w-full max-w-[580px] space-y-12">
-        <section className="text-center py-4 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
+        <section className="text-center py-4 pb-2.5 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
           <div className="container mx-auto px-4">
             <h1 className="text-xl md:text-2xl font-bold mb-4 text-primary">
               Welcome to Ecosystem Connect
