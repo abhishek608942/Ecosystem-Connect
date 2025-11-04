@@ -33,7 +33,7 @@ export default function RootLayout({
           <Header />
           <div className="flex flex-1 container mx-auto w-full">
             <LeftSidebar />
-            <main className="w-full md:w-[75%] flex-shrink-0 px-4 py-8 flex flex-col">
+            <main className="w-full md:w-[480px] xl:w-[600px] flex-shrink-0 px-4 py-8 flex flex-col">
               {children}
             </main>
           </div>
