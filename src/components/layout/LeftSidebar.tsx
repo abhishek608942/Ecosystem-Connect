@@ -13,7 +13,7 @@ const recentTags = ['Fintech', 'AI', 'SaaS', 'Healthcare', 'SeedFunding', 'Growt
 
 export default function LeftSidebar() {
   return (
-    <aside className="sticky top-[69px] h-[calc(100vh-69px)] w-0 md:w-[225px] xl:w-[280px] flex-shrink-0 hidden md:block p-4 space-y-6 overflow-y-auto border-r">
+    <aside className="sticky top-[69px] h-[calc(100vh-69px)] w-0 md:w-[280px] xl:w-[320px] flex-shrink-0 hidden md:block p-4 space-y-6 overflow-y-auto border-r">
       <Card>
         <CardHeader className="text-center">
           <Avatar className="w-24 h-24 mx-auto mb-2 border-4 border-primary">
