@@ -118,6 +118,28 @@ export default function CreatePostDialog() {
             className="min-h-[120px] resize-none"
           />
 
+          {mediaPreviews.length > 0 && (
+            <div className="grid grid-cols-3 gap-2">
+                {mediaPreviews.map((src, index) => (
+                    <div key={index} className="relative group">
+                        {mediaFiles[index].type.startsWith('image/') ? (
+                             <Image src={src} alt={`preview ${index}`} width={150} height={150} className="rounded-md object-cover aspect-square" />
+                        ) : (
+                            <video src={src} className="rounded-md object-cover aspect-square" controls={false} />
+                        )}
+                        <Button
+                            variant="destructive"
+                            size="icon"
+                            className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                            onClick={() => removeMedia(index)}
+                        >
+                            <X className="h-4 w-4" />
+                        </Button>
+                    </div>
+                ))}
+            </div>
+          )}
+
           <div className="space-y-2">
             <div className="relative">
                 <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -149,28 +171,6 @@ export default function CreatePostDialog() {
             accept="image/*,video/*"
             multiple
           />
-
-          {mediaPreviews.length > 0 && (
-            <div className="grid grid-cols-3 gap-2">
-                {mediaPreviews.map((src, index) => (
-                    <div key={index} className="relative group">
-                        {mediaFiles[index].type.startsWith('image/') ? (
-                             <Image src={src} alt={`preview ${index}`} width={150} height={150} className="rounded-md object-cover aspect-square" />
-                        ) : (
-                            <video src={src} className="rounded-md object-cover aspect-square" controls={false} />
-                        )}
-                        <Button
-                            variant="destructive"
-                            size="icon"
-                            className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
-                            onClick={() => removeMedia(index)}
-                        >
-                            <X className="h-4 w-4" />
-                        </Button>
-                    </div>
-                ))}
-            </div>
-          )}
 
         </div>
         <DialogFooter className="flex-col-reverse sm:flex-row sm:justify-between items-center">
