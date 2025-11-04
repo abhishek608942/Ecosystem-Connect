@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Textarea } from '@/components/ui/textarea';
-import { MessageCircle, Users, Newspaper, ArrowRight, Lightbulb, ThumbsUp, Share2, Bookmark } from 'lucide-react';
+import { MessageCircle, Users, Newspaper, ArrowRight, Lightbulb, ThumbsUp, Share2, Bookmark, MoreHorizontal } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import CategoryScroller from '@/components/home/CategoryScroller';
 
@@ -65,196 +65,69 @@ export default function Home() {
 
           {/* Placeholder Feed Posts (Replace with actual feed data) */}
           {[1, 2, 3].map((item) => (
-            <Card key={item} className="w-full max-w-2xl shadow-lg mb-4">
-              <CardHeader className="p-4">
-                <div className="flex items-center space-x-4">
-                  <Avatar className="w-12 h-12">
-                    <AvatarImage src={`https://i.pravatar.cc/150?img=${item + 10}`} alt="User Avatar" />
-                    <AvatarFallback>User</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <h3 className="font-semibold">Community Member {item}</h3>
-                    <p className="text-sm text-muted-foreground">Posted 2 hours ago</p>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="px-4 pb-2">
-                <p className="mb-4 text-gray-700">
-                  This is a sample post in the new feed. We can share updates, insights, and connect with the community right here! #community #innovation
-                </p>
-                {item === 1 && (
-                  <Image
-                    src="https://picsum.photos/seed/feed1/800/600"
-                    alt="Feed Image 1"
-                    width={800}
-                    height={600}
-                    className="rounded-md object-cover max-h-96 w-full"
-                    data-ai-hint="abstract social"
-                  />
-                )}
-                {item === 2 && (
-                  <div className="relative w-full max-h-96 aspect-video rounded-md overflow-hidden">
-                    <iframe
-                      src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                      title="Sample Video"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute top-0 left-0 w-full h-full"
-                    ></iframe>
-                  </div>
-                )}
-              </CardContent>
-              <CardFooter className="flex flex-col items-start p-2">
-                 <Separator className="my-2" />
-                 <div className="flex justify-around w-full px-4 py-1">
-                    <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
-                        <ThumbsUp className="mr-2 h-5 w-5"/> Like
-                    </Button>
-                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
-                        <MessageCircle className="mr-2 h-5 w-5"/> Comment
-                    </Button>
-                    <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
-                        <Share2 className="mr-2 h-5 w-5"/> Share
-                    </Button>
-                    <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
-                        <Bookmark className="mr-2 h-5 w-5"/> Save
-                    </Button>
+             <Card key={item} className="w-full max-w-2xl shadow-lg mb-4 overflow-hidden">
+             <CardHeader className="p-4">
+               <div className="flex items-center space-x-3">
+                 <Avatar className="w-12 h-12">
+                   <AvatarImage src={`https://i.pravatar.cc/150?img=${item + 10}`} alt="User Avatar" />
+                   <AvatarFallback>JD</AvatarFallback>
+                 </Avatar>
+                 <div className="flex-1">
+                   <div className="flex items-center gap-2">
+                     <h3 className="font-semibold text-base">John Doe</h3>
+                     <Button variant="outline" size="sm" className="h-7">Follow +</Button>
+                   </div>
+                   <p className="text-xs text-muted-foreground">Developer at Microsoft</p>
+                   <p className="text-xs text-muted-foreground">Just now</p>
                  </div>
-              </CardFooter>
-            </Card>
-          ))}
-          {/* Latest News & Insights Card - Remains the same */}
-          <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 mt-8 w-full max-w-2xl">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-3 bg-primary/10 rounded-full">
-                  <Newspaper className="h-6 w-6 text-primary" />
+                 <Button variant="ghost" size="icon" className="h-8 w-8">
+                   <MoreHorizontal className="h-5 w-5" />
+                 </Button>
+               </div>
+             </CardHeader>
+             <CardContent className="px-4 pb-2">
+               <p className="mb-4 text-gray-800">
+                 This list contains 4658 Laptops With Best Specs...
+               </p>
+                <Image
+                  src={`https://picsum.photos/seed/feed${item}/800/500`}
+                  alt={`Feed Image ${item}`}
+                  width={800}
+                  height={500}
+                  className="rounded-md object-cover w-full"
+                  data-ai-hint="people working"
+                />
+             </CardContent>
+             <CardFooter className="flex flex-col items-start p-4 gap-3">
+                <div className="flex justify-between w-full text-sm text-muted-foreground">
+                    <span>246 Likes</span>
+                    <span>64 Comments</span>
                 </div>
-                <CardTitle className="text-xl">Latest News & Insights</CardTitle>
-              </div>
-              <CardDescription>
-                Stay updated with real-time funding alerts, policy changes, and startup trends.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="https://picsum.photos/seed/news/600/400"
-                alt="News illustration"
-                width={600}
-                height={400}
-                className="rounded-md object-cover aspect-video"
-                data-ai-hint="news articles"
-              />
-              <Button variant="link" asChild className="mt-4 px-0 text-primary">
-                <Link href="/newsfeed">
-                  Go to Newsfeed <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </CardContent>
-          </Card>
+                <Separator />
+                <div className="flex justify-around w-full">
+                   <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
+                       <ThumbsUp className="mr-2 h-5 w-5"/> Like
+                   </Button>
+                    <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
+                       <MessageCircle className="mr-2 h-5 w-5"/> Comment
+                   </Button>
+                   <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
+                       <Share2 className="mr-2 h-5 w-5"/> Share
+                   </Button>
+                   <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary">
+                       <Bookmark className="mr-2 h-5 w-5"/> Save
+                   </Button>
+                </div>
+                <Separator />
+                <div className="w-full text-sm">
+                    <p className="font-semibold">Explore our library of free Instagram posts templates...</p>
+                    <p className="text-primary cursor-pointer">#hskk #fhjjjs</p>
+                </div>
+             </CardFooter>
+           </Card>
+          ))}
         </div>
       </section>
-
-      <section className="grid md:grid-cols-3 gap-6">
-        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
-          <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-3 bg-primary/10 rounded-full">
-                <Newspaper className="h-6 w-6 text-primary" />
-              </div>
-              <CardTitle className="text-xl">Latest News & Insights</CardTitle>
-            </div>
-            <CardDescription>
-              Stay updated with real-time funding alerts, policy changes, and startup trends.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex-grow flex flex-col">
-            <Image 
-              src="https://picsum.photos/seed/news/600/400" 
-              alt="News illustration" 
-              width={600} 
-              height={400} 
-              className="rounded-md object-cover aspect-video"
-              data-ai-hint="news articles" 
-            />
-            <Button variant="link" asChild className="mt-4 px-0 text-primary self-start">
-              <Link href="/newsfeed">
-                Go to Newsfeed <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
-          <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-3 bg-accent/10 rounded-full">
-                <Users className="h-6 w-6 text-accent" />
-              </div>
-              <CardTitle className="text-2xl">Ecosystem Directory</CardTitle>
-            </div>
-            <CardDescription>
-              Connect with VCs, startups, mentors, and experts. Find your next partner or collaborator.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex-grow flex flex-col">
-             <Image 
-              src="https://picsum.photos/seed/connections/600/400" 
-              alt="Connections illustration" 
-              width={600} 
-              height={400} 
-              className="rounded-md object-cover aspect-video"
-              data-ai-hint="network people"
-            />
-            <Button variant="link" asChild className="mt-4 px-0 text-accent self-start">
-              <Link href="/directory">
-                Browse Directory <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
-          <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-3 bg-secondary-foreground/10 rounded-full">
-                 <Lightbulb className="h-6 w-6 text-secondary-foreground" />
-              </div>
-              <CardTitle className="text-2xl">Grow & Innovate</CardTitle>
-            </div>
-            <CardDescription>
-              Access resources, manage your profile, and engage with the community to foster growth.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex-grow flex flex-col">
-            <Image 
-              src="https://picsum.photos/seed/innovation/600/400" 
-              alt="Innovation illustration" 
-              width={600} 
-              height={400} 
-              className="rounded-md object-cover aspect-video"
-              data-ai-hint="innovation growth"
-            />
-            <Button variant="link" asChild className="mt-4 px-0 text-secondary-foreground self-start">
-              <Link href="/dashboard">
-                Go to Dashboard <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </section>
-
-      {/* Chat Icon */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <Button
-          size="icon"
-          className="h-16 w-16 rounded-full shadow-lg transition-transform hover:scale-110 bg-gradient-to-r from-blue-500 to-purple-600 text-white"
-          aria-label="Open Chat"
-        >
-          <MessageCircle className="h-8 w-8" />
-        </Button>
-      </div>
     </div>
   );
 }
