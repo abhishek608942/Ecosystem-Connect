@@ -91,7 +91,7 @@ export default function Home() {
                     data-ai-hint="people working"
                   />
                </CardContent>
-                <CardFooter className="flex flex-col items-start px-4 pb-2">
+                <CardFooter className="flex flex-col items-start px-4 pt-0 pb-4">
                   <div className="flex justify-around w-full border-y py-1">
                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
                          <ThumbsUp className="mr-2 h-4 w-4"/> Like
