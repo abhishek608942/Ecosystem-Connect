@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { MessageCircle, Send, User, AtSign, Briefcase, Rss, Tag, Flame } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 const recentTags = ['Fintech', 'AI', 'SaaS', 'Healthcare', 'SeedFunding', 'Growth'];
 
@@ -36,7 +37,9 @@ export default function LeftSidebar() {
                 <Briefcase className="h-4 w-4 mr-2" />
                 <p>15 Investments</p>
             </div>
-            <Button className='w-full'>View Profile</Button>
+            <Button className='w-full' asChild>
+              <Link href="/profile/janedoe">View Profile</Link>
+            </Button>
         </CardContent>
       </Card>
       
