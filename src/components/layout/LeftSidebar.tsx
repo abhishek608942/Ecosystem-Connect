@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -9,7 +10,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 
 const recentTags = ['Fintech', 'AI', 'SaaS', 'Healthcare', 'SeedFunding', 'Growth'];
-
 
 export default function LeftSidebar() {
   return (
@@ -36,9 +36,7 @@ export default function LeftSidebar() {
                 <Briefcase className="h-4 w-4 mr-2" />
                 <p>15 Investments</p>
             </div>
-
             <Button className='w-full'>View Profile</Button>
-            
         </CardContent>
       </Card>
       
@@ -98,7 +96,7 @@ export default function LeftSidebar() {
         <CardContent className="space-y-2">
             <p className="text-sm text-muted-foreground">Get the latest updates from Ecosystem Connect delivered to your inbox.</p>
             <Button className="w-full">Subscribe Now</Button>
-        </ContentCard>
+        </CardContent>
       </Card>
 
       <Card className="flex flex-col h-1/2">
@@ -109,7 +107,6 @@ export default function LeftSidebar() {
           </CardTitle>
         </CardHeader>
         <CardContent className="flex-grow overflow-y-auto space-y-4">
-            {/* Chat messages */}
             <div className="flex items-end gap-2">
                 <Avatar className="w-8 h-8">
                     <AvatarImage src="https://i.pravatar.cc/150?img=12" />
@@ -128,7 +125,6 @@ export default function LeftSidebar() {
                     <AvatarFallback>ME</AvatarFallback>
                 </Avatar>
             </div>
-
         </CardContent>
          <div className="p-4 border-t">
             <div className="relative">
@@ -139,7 +135,6 @@ export default function LeftSidebar() {
             </div>
           </div>
       </Card>
-
     </aside>
   );
 }
