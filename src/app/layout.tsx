@@ -4,7 +4,6 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/toaster';
-import LeftSidebar from '@/components/layout/LeftSidebar';
 import { FirebaseClientProvider } from '@/firebase';
 
 const geistSans = Geist({
@@ -33,7 +32,6 @@ export default function RootLayout({
         <FirebaseClientProvider>
           <Header />
           <div className="flex flex-1 container mx-auto w-full">
-            <LeftSidebar />
             <main className="w-full px-4 py-8 flex flex-col">
               {children}
             </main>

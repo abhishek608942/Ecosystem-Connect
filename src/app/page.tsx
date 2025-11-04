@@ -9,10 +9,12 @@ import { MessageCircle, Users, Newspaper, ArrowRight, ThumbsUp, Share2, Bookmark
 import { Separator } from '@/components/ui/separator';
 import CategoryScroller from '@/components/home/CategoryScroller';
 import CreatePostDialog from '@/components/home/CreatePostDialog';
+import LeftSidebar from '@/components/layout/LeftSidebar';
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center w-full">
+    <div className="flex w-full justify-center gap-8">
+      <LeftSidebar />
       <div className="w-full max-w-[580px] space-y-12">
         <section className="text-center py-8 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
           <div className="container mx-auto px-4">
@@ -86,7 +88,7 @@ export default function Home() {
                     data-ai-hint="people working"
                   />
                </CardContent>
-               <CardFooter className="flex flex-col items-start p-4 gap-3">
+                <CardFooter className="flex flex-col items-start p-4 gap-3">
                   <div className="flex justify-between w-full text-sm text-muted-foreground">
                       <span>246 Likes</span>
                       <span>64 Comments</span>
@@ -106,7 +108,7 @@ export default function Home() {
                          <Bookmark className="mr-2 h-5 w-5"/> Save
                      </Button>
                   </div>
-                  <Separator />
+                   <Separator />
                   <div className="w-full text-sm">
                       <p className="font-semibold">Explore our library of free Instagram posts templates...</p>
                       <p className="text-primary cursor-pointer">#hskk #fhjjjs</p>
