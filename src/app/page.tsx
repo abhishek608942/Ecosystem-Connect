@@ -16,10 +16,10 @@ export default function Home() {
     <div className="space-y-12">
       <section className="text-center py-8 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
         <div className="container mx-auto px-4">
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 text-primary">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-primary">
             Welcome to Ecosystem Connect
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+          <p className="text-md md:text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
             The central hub for innovators, investors, and experts. Discover opportunities, get insights, and build meaningful connections.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
