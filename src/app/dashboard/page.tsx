@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { LayoutDashboard, Send, Newspaper, Settings, Users, User as UserIcon } from "lucide-react";
@@ -12,7 +14,7 @@ export default function DashboardPage() {
       title: "My Profile",
       description: "View and manage your public profile.",
       icon: UserIcon,
-      href: `/profile/${user?.uid}`,
+      href: user ? `/profile/${user.uid}` : '/login',
       cta: "View Profile",
     },
     {
