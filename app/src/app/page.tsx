@@ -113,7 +113,6 @@ export default function Home() {
                     </div>
                     <div className="w-full text-sm">
                         <p><span className="font-semibold">Explore</span> our library of free Instagram posts templates...</p>
-                        <p className="text-primary cursor-pointer">#hskk #fhjjjs</p>
                     </div>
                   </div>
                </CardFooter>
