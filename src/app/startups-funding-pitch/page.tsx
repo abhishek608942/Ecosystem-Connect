@@ -33,6 +33,43 @@ const PitchVideosSection: React.FC = () => {
     { id: '5', title: 'EdTech for the Future', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', source: 'youtube', authorName: 'Michael B.', authorTitle: 'Lead at LearnForward', published: '2 weeks ago', authorImageUrl: 'https://i.pravatar.cc/150?img=5' },
   ];
 
+  const pitchImages = [
+    { title: 'Product Showcase', url: 'https://picsum.photos/seed/pitch1/400/225', authorName: 'Alex Smith', authorTitle: 'Product Lead', authorImageUrl: 'https://i.pravatar.cc/150?img=6' },
+    { title: 'Team Introduction', url: 'https://picsum.photos/seed/pitch2/400/225', authorName: 'Maria Garcia', authorTitle: 'HR Director', authorImageUrl: 'https://i.pravatar.cc/150?img=7' },
+    { title: 'Market Analysis', url: 'https://picsum.photos/seed/pitch3/400/225', authorName: 'Chen Wei', authorTitle: 'Marketing Analyst', authorImageUrl: 'https://i.pravatar.cc/150?img=8' },
+  ];
+  
+  const technicalSupportItems = [
+    { title: 'Expert Mentorship Program', description: 'Connect with seasoned industry professionals for technical guidance and strategic advice.', authorName: 'David Lee', authorTitle: 'Tech Mentor', authorImageUrl: 'https://i.pravatar.cc/150?img=9' },
+    { title: 'Technology Workshops', description: 'Attend hands-on workshops covering cutting-edge technologies and development practices.', authorName: 'Sarah Chen', authorTitle: 'Workshop Facilitator', authorImageUrl: 'https://i.pravatar.cc/150?img=10' },
+    { title: 'Code Review and Architecture Support', description: 'Get your codebase reviewed by experts and receive guidance on scalable architecture.', authorName: 'Kevin Hart', authorTitle: 'Senior Architect', authorImageUrl: 'https://i.pravatar.cc/150?img=11' },
+  ];
+
+  const labRequirementItems = [
+      { title: 'Advanced Prototyping Lab', description: 'Access 3D printers, laser cutters, and other tools for rapid prototyping.', authorName: 'LabCorp Inc.', authorTitle: 'Lab Services', authorImageUrl: 'https://i.pravatar.cc/150?img=12' },
+      { title: 'Electronics and IoT Lab', description: 'Utilize equipment for developing and testing electronic circuits and IoT devices.', authorName: 'IoT Solutions', authorTitle: 'Hardware Partner', authorImageUrl: 'https://i.pravatar.cc/150?img=13' },
+      { title: 'Biotechnology Research Facility', description: 'Gain access to specialized equipment for biological research and experimentation.', authorName: 'BioGen Labs', authorTitle: 'Research Partner', authorImageUrl: 'https://i.pravatar.cc/150?img=14' },
+  ];
+
+  const pilotFacilityItems = [
+      { title: 'Small-Scale Manufacturing Plant', description: 'Test your manufacturing processes and scale up production in a controlled environment.', authorName: 'PilotPlant Co.', authorTitle: 'Manufacturing Partner', authorImageUrl: 'https://i.pravatar.cc/150?img=15' },
+      { title: 'Field Testing Site', description: 'Access dedicated areas for testing products in real-world conditions.', authorName: 'FieldTest Solutions', authorTitle: 'Testing Services', authorImageUrl: 'https://i.pravatar.cc/150?img=16' },
+      { title: 'Software Alpha/Beta Testing Platform', description: 'Utilize a platform for managing alpha and beta testing with a pool of users.', authorName: 'BetaTesters United', authorTitle: 'QA Partner', authorImageUrl: 'https://i.pravatar.cc/150?img=17' },
+  ];
+  
+  const tpoCollaborationItems = [
+      { title: 'Student Internship Programs', description: 'Hire talented students for internships and evaluate potential future employees.', authorName: 'University Connect', authorTitle: 'TPO Department', authorImageUrl: 'https://i.pravatar.cc/150?img=18' },
+      { title: 'Campus Recruitment Drives', description: 'Participate in campus recruitment events to find skilled graduates.', authorName: 'Campus Placements Inc.', authorTitle: 'Recruitment Partner', authorImageUrl: 'https://i.pravatar.cc/150?img=19' },
+      { title: 'Guest Lecture Opportunities', description: 'Share your industry expertise with students through guest lectures.', authorName: 'Industry Experts Guild', authorTitle: 'Speaker Bureau', authorImageUrl: 'https://i.pravatar.cc/150?img=20' },
+  ];
+
+  const techTransferItems = [
+      { title: 'Available Technologies for Licensing', description: 'Explore a portfolio of ready-to-license technologies from university research.', authorName: 'TechTransfer Office', authorTitle: 'University IP Dept.', authorImageUrl: 'https://i.pravatar.cc/150?img=21' },
+      { title: 'Technology Transfer Process Support', description: 'Get guidance and support through the entire technology transfer process.', authorName: 'IP Navigators', authorTitle: 'Consultancy', authorImageUrl: 'https://i.pravatar.cc/150?img=22' },
+      { title: 'Spin-off Company Formation Assistance', description: 'Receive help with the legal and business aspects of forming a spin-off from university IP.', authorName: 'Startup Genesis', authorTitle: 'Incubation Support', authorImageUrl: 'https://i.pravatar.cc/150?img=23' },
+  ];
+
+
   return (
     <section className="py-8 space-y-12">
       <h1 className="text-3xl font-bold text-center">Pitch Circle</h1>
@@ -84,11 +121,7 @@ const PitchVideosSection: React.FC = () => {
             <Button variant="link" asChild><Link href="#">View All</Link></Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: 'Product Showcase', url: 'https://picsum.photos/seed/pitch1/400/225', authorName: 'Alex Smith', authorTitle: 'Product Lead', authorImageUrl: 'https://i.pravatar.cc/150?img=6' },
-            { title: 'Team Introduction', url: 'https://picsum.photos/seed/pitch2/400/225', authorName: 'Maria Garcia', authorTitle: 'HR Director', authorImageUrl: 'https://i.pravatar.cc/150?img=7' },
-            { title: 'Market Analysis', url: 'https://picsum.photos/seed/pitch3/400/225', authorName: 'Chen Wei', authorTitle: 'Marketing Analyst', authorImageUrl: 'https://i.pravatar.cc/150?img=8' },
-          ].slice(0, 3).map((item, index) => (
+          {pitchImages.map((item, index) => (
             <div key={index} className="bg-card rounded-lg shadow-md overflow-hidden">
               <img
                 src={item.url}
@@ -121,16 +154,20 @@ const PitchVideosSection: React.FC = () => {
             <Button variant="link" asChild><Link href="#">View All</Link></Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: 'Expert Mentorship Program', description: 'Connect with seasoned industry professionals for technical guidance and strategic advice.' },
-            { title: 'Technology Workshops', description: 'Attend hands-on workshops covering cutting-edge technologies and development practices.' },
-            { title: 'Code Review and Architecture Support', description: 'Get your codebase reviewed by experts and receive guidance on scalable architecture.' },
-            { title: 'Prototyping Assistance', description: 'Receive support in building and refining your product prototypes.' },
-            { title: 'Troubleshooting and Debugging Help', description: 'Get assistance in identifying and resolving technical issues.' },
-          ].slice(0, 3).map((profile, index) => (
+          {technicalSupportItems.map((item, index) => (
             <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-2">{profile.title}</h3>
-              <p className="text-muted-foreground">{profile.description}</p>
+              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+              <p className="text-muted-foreground mb-4">{item.description}</p>
+              <div className="flex items-center space-x-3">
+                    <Avatar className="w-10 h-10">
+                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="text-sm font-semibold">{item.authorName}</p>
+                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                    </div>
+                </div>
             </div>
           ))}
         </div>
@@ -143,16 +180,20 @@ const PitchVideosSection: React.FC = () => {
             <Button variant="link" asChild><Link href="#">View All</Link></Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: 'Advanced Prototyping Lab', description: 'Access 3D printers, laser cutters, and other tools for rapid prototyping.' },
-            { title: 'Electronics and IoT Lab', description: 'Utilize equipment for developing and testing electronic circuits and IoT devices.' },
-            { title: 'Biotechnology Research Facility', description: 'Gain access to specialized equipment for biological research and experimentation.' },
-            { title: 'Chemical Synthesis Lab', description: 'Work in a fully equipped lab for chemical synthesis and analysis.' },
-            { title: 'Material Science Testing Center', description: 'Conduct material characterization and testing using advanced equipment.' },
-          ].slice(0, 3).map((profile, index) => (
+          {labRequirementItems.map((item, index) => (
             <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-2">{profile.title}</h3>
-              <p className="text-muted-foreground">{profile.description}</p>
+              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+              <p className="text-muted-foreground mb-4">{item.description}</p>
+              <div className="flex items-center space-x-3">
+                    <Avatar className="w-10 h-10">
+                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="text-sm font-semibold">{item.authorName}</p>
+                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                    </div>
+                </div>
             </div>
           ))}
         </div>
@@ -165,16 +206,20 @@ const PitchVideosSection: React.FC = () => {
             <Button variant="link" asChild><Link href="#">View All</Link></Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: 'Small-Scale Manufacturing Plant', description: 'Test your manufacturing processes and scale up production in a controlled environment.' },
-            { title: 'Field Testing Site', description: 'Access dedicated areas for testing products in real-world conditions.' },
-            { title: 'Software Alpha/Beta Testing Platform', description: 'Utilize a platform for managing alpha and beta testing with a pool of users.' },
-            { title: 'Energy System Pilot Grid', description: 'Test smart grid technologies and renewable energy solutions.' },
-            { title: 'Water Treatment Pilot Plant', description: 'Experiment with new water purification and treatment technologies.' },
-          ].slice(0, 3).map((profile, index) => (
+          {pilotFacilityItems.map((item, index) => (
             <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-2">{profile.title}</h3>
-              <p className="text-muted-foreground">{profile.description}</p>
+              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+              <p className="text-muted-foreground mb-4">{item.description}</p>
+              <div className="flex items-center space-x-3">
+                    <Avatar className="w-10 h-10">
+                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="text-sm font-semibold">{item.authorName}</p>
+                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                    </div>
+                </div>
             </div>
           ))}
         </div>
@@ -187,16 +232,20 @@ const PitchVideosSection: React.FC = () => {
             <Button variant="link" asChild><Link href="#">View All</Link></Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: 'Student Internship Programs', description: 'Hire talented students for internships and evaluate potential future employees.' },
-            { title: 'Campus Recruitment Drives', description: 'Participate in campus recruitment events to find skilled graduates.' },
-            { title: 'Guest Lecture Opportunities', description: 'Share your industry expertise with students through guest lectures.' },
-            { title: 'Joint Projects and Capstones', description: 'Collaborate with students on projects relevant to your startup needs.' },
-            { title: 'Career Fair Participation', description: 'Showcase your company and opportunities at university career fairs.' },
-          ].slice(0, 3).map((profile, index) => (
+          {tpoCollaborationItems.map((item, index) => (
             <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-2">{profile.title}</h3>
-              <p className="text-muted-foreground">{profile.description}</p>
+              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+              <p className="text-muted-foreground mb-4">{item.description}</p>
+              <div className="flex items-center space-x-3">
+                    <Avatar className="w-10 h-10">
+                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="text-sm font-semibold">{item.authorName}</p>
+                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                    </div>
+                </div>
             </div>
           ))}
         </div>
@@ -209,16 +258,20 @@ const PitchVideosSection: React.FC = () => {
             <Button variant="link" asChild><Link href="#">View All</Link></Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: 'Available Technologies for Licensing', description: 'Explore a portfolio of ready-to-license technologies from university research.' },
-            { title: 'Technology Transfer Process Support', description: 'Get guidance and support through the entire technology transfer process.' },
-            { title: 'Spin-off Company Formation Assistance', description: 'Receive help with the legal and business aspects of forming a spin-off from university IP.' },
-            { title: 'Intellectual Property (IP) Counseling', description: 'Get expert advice on protecting your intellectual property.' },
-            { title: 'Commercialization Strategy Development', description: 'Develop a plan for bringing new technologies to market.' },
-          ].slice(0, 3).map((profile, index) => (
+          {techTransferItems.map((item, index) => (
             <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-2">{profile.title}</h3>
-              <p className="text-muted-foreground">{profile.description}</p>
+              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+              <p className="text-muted-foreground mb-4">{item.description}</p>
+              <div className="flex items-center space-x-3">
+                    <Avatar className="w-10 h-10">
+                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="text-sm font-semibold">{item.authorName}</p>
+                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                    </div>
+                </div>
             </div>
           ))}
         </div>
