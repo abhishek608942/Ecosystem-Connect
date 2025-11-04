@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -35,7 +36,7 @@ export default function CategoryScroller() {
   };
 
   return (
-    <div className="relative w-full max-w-2xl">
+    <div className="relative w-full max-w-xl">
       <div
         ref={scrollRef}
         className="flex items-center space-x-2 overflow-x-auto scrollbar-hide py-2"

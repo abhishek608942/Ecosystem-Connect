@@ -79,7 +79,7 @@ export default function CreatePostDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Card className="w-full max-w-2xl shadow-lg mb-4 cursor-pointer hover:bg-muted/50 transition-colors">
+        <Card className="w-full max-w-xl shadow-lg mb-4 cursor-pointer hover:bg-muted/50 transition-colors">
           <CardContent className="p-4">
             <div className="flex items-start space-x-4">
               <Avatar className="w-10 h-10">
