@@ -25,7 +25,6 @@ import {
   Search,
   User as UserIcon,
   ChevronDown,
-  UserPlus
 } from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
@@ -52,6 +51,11 @@ export default function Header() {
     }
     router.push('/');
   };
+  
+  const getInitials = (email: string | null | undefined) => {
+    if (!email) return 'U';
+    return email[0].toUpperCase();
+  }
 
   const UserMenu = () => {
     if (isUserLoading) {
@@ -64,10 +68,10 @@ export default function Header() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="flex items-center gap-2">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={user.photoURL || undefined} />
-                <AvatarFallback>{user.email?.[0]?.toUpperCase()}</AvatarFallback>
+                <AvatarImage src={user.photoURL || ''} alt={user.displayName || user.email || 'User'} />
+                <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
               </Avatar>
-              <span className='hidden sm:inline'>{user.displayName || user.email}</span>
+              <span className='hidden sm:inline'>Me</span>
               <ChevronDown className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -139,46 +143,7 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         <div className="md:hidden flex items-center gap-2">
-            {!isUserLoading && !user && (
-                 <Button asChild size="sm" className="sm:hidden">
-                    <Link href="/login">
-                    <LogIn className="mr-2 h-4 w-4" /> Login
-                    </Link>
-                </Button>
-            )}
-            {user && (
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                            <Avatar className="h-8 w-8">
-                                <AvatarImage src={user.photoURL || undefined} />
-                                <AvatarFallback>{user.email?.[0]?.toUpperCase()}</AvatarFallback>
-                            </Avatar>
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-56">
-                         <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem asChild>
-                            <Link href="/dashboard">
-                                <LayoutDashboard className="mr-2 h-4 w-4" />
-                                <span>Dashboard</span>
-                            </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                            <Link href={`/profile/${user.uid}`}>
-                                <UserIcon className="mr-2 h-4 w-4" />
-                                <span>Profile</span>
-                            </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onClick={handleSignOut}>
-                        <LogOut className="mr-2 h-4 w-4" />
-                        <span>Sign Out</span>
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            )}
+            <UserMenu />
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon">
