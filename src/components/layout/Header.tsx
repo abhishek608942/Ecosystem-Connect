@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -64,24 +65,6 @@ export default function Header() {
     return email[0].toUpperCase();
   }
   
-  const handleSeedDatabase = async () => {
-    if (!firestore) return;
-    try {
-        await seedDatabase(firestore);
-        toast({
-            title: "Database Seeded!",
-            description: "Sample users and posts have been added to Firestore.",
-        });
-    } catch (error: any) {
-        console.error("Error seeding database:", error);
-        toast({
-            variant: "destructive",
-            title: "Seeding Failed",
-            description: error.message || "Could not seed the database.",
-        });
-    }
-  }
-
   const UserMenu = () => {
     if (isUserLoading) {
       return null;
@@ -117,13 +100,6 @@ export default function Header() {
               <HelpCircle className="mr-2 h-4 w-4" />
               <span>Help</span>
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            {process.env.NODE_ENV === 'development' && (
-                <DropdownMenuItem onClick={handleSeedDatabase}>
-                    <Database className="mr-2 h-4 w-4" />
-                    <span>Seed Database</span>
-                </DropdownMenuItem>
-            )}
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleSignOut}>
               <LogOut className="mr-2 h-4 w-4" />
