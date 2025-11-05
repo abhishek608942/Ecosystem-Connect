@@ -5,6 +5,14 @@ import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import {
   Menu,
   Rocket,
   LogOut,
@@ -15,10 +23,14 @@ import {
   LayoutDashboard,
   Flame,
   Search,
+  User as UserIcon,
+  ChevronDown,
+  UserPlus
 } from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -39,6 +51,65 @@ export default function Header() {
       await auth.signOut();
     }
     router.push('/');
+  };
+
+  const UserMenu = () => {
+    if (isUserLoading) {
+      return null;
+    }
+
+    if (user) {
+      return (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="flex items-center gap-2">
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={user.photoURL || undefined} />
+                <AvatarFallback>{user.email?.[0]?.toUpperCase()}</AvatarFallback>
+              </Avatar>
+              <span className='hidden sm:inline'>{user.displayName || user.email}</span>
+              <ChevronDown className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard">
+                <LayoutDashboard className="mr-2 h-4 w-4" />
+                <span>Dashboard</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href={`/profile/${user.uid}`}>
+                <UserIcon className="mr-2 h-4 w-4" />
+                <span>Profile</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={handleSignOut}>
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Sign Out</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+    }
+
+    return (
+        <div className="flex items-center gap-2">
+            <Button asChild size="sm">
+                <Link href="/login">
+                  <LogIn className="mr-2 h-4 w-4" /> Login
+                </Link>
+            </Button>
+             <Button asChild variant="secondary" size="sm" className="hidden sm:flex">
+                <Link href="/signup">
+                  <UserPlus className="mr-2 h-4 w-4" /> Sign Up
+                </Link>
+            </Button>
+        </div>
+    );
   };
 
   return (
@@ -68,22 +139,51 @@ export default function Header() {
               </Link>
             </Button>
           ))}
-          {!isUserLoading &&
-            (user ? (
-              <Button variant="outline" onClick={handleSignOut} size="sm">
-                <LogOut className="mr-2 h-4 w-4" /> Sign Out
-              </Button>
-            ) : (
-              <Button asChild size="sm">
-                <Link href="/login">
-                  <LogIn className="mr-2 h-4 w-4" /> Login
-                </Link>
-              </Button>
-            ))}
+          <UserMenu />
         </nav>
 
         {/* Mobile Navigation */}
         <div className="md:hidden flex items-center gap-2">
+            {!isUserLoading && !user && (
+                 <Button asChild size="sm" className="sm:hidden">
+                    <Link href="/login">
+                    <LogIn className="mr-2 h-4 w-4" /> Login
+                    </Link>
+                </Button>
+            )}
+            {user && (
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                            <Avatar className="h-8 w-8">
+                                <AvatarImage src={user.photoURL || undefined} />
+                                <AvatarFallback>{user.email?.[0]?.toUpperCase()}</AvatarFallback>
+                            </Avatar>
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56">
+                         <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem asChild>
+                            <Link href="/dashboard">
+                                <LayoutDashboard className="mr-2 h-4 w-4" />
+                                <span>Dashboard</span>
+                            </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                            <Link href={`/profile/${user.uid}`}>
+                                <UserIcon className="mr-2 h-4 w-4" />
+                                <span>Profile</span>
+                            </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={handleSignOut}>
+                        <LogOut className="mr-2 h-4 w-4" />
+                        <span>Sign Out</span>
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            )}
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon">
@@ -120,11 +220,18 @@ export default function Header() {
                         <LogOut className="mr-2 h-4 w-4" /> Sign Out
                       </Button>
                     ) : (
-                      <Button asChild className="w-full justify-start">
-                        <Link href="/login">
-                          <LogIn className="mr-2 h-4 w-4" /> Login
-                        </Link>
-                      </Button>
+                      <>
+                        <Button asChild className="w-full justify-start mb-2">
+                          <Link href="/login">
+                            <LogIn className="mr-2 h-4 w-4" /> Login
+                          </Link>
+                        </Button>
+                        <Button asChild variant="secondary" className="w-full justify-start">
+                          <Link href="/signup">
+                            <UserPlus className="mr-2 h-4 w-4" /> Sign Up
+                          </Link>
+                        </Button>
+                      </>
                     ))}
                 </div>
               </nav>
