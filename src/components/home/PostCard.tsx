@@ -10,6 +10,7 @@ import { MessageCircle, ThumbsUp, Share2, Bookmark, MoreHorizontal } from 'lucid
 import ExpandableText from './ExpandableText';
 import CommentSection from './CommentSection';
 import { cn } from '@/lib/utils';
+import ShareDialog from './ShareDialog';
 
 interface Comment {
   id: number;
@@ -56,12 +57,6 @@ export default function PostCard({ post }: PostCardProps) {
     setLikeCount(currentCount => newLikedState ? currentCount + 1 : currentCount - 1);
   };
 
-  const handleShare = () => {
-    // Placeholder for share functionality
-    console.log("Share button clicked for post:", post.id);
-    // In a real app, this would open a share modal/dialog
-  };
-
   const handleSave = () => {
     setIsSaved(prev => !prev);
   };
@@ -104,14 +99,8 @@ export default function PostCard({ post }: PostCardProps) {
         )}
       </CardContent>
       <CardFooter className="flex flex-col items-start px-4 pt-2 pb-4">
-        {/* Likes and Comments Count */}
-        <div className="flex justify-between w-full text-xs text-muted-foreground py-2">
-          <span>{likeCount > 0 && `${likeCount} Likes`}</span>
-          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
-        </div>
-        
         {/* Action Buttons */}
-        <div className="flex justify-around w-full border-y py-1">
+        <div className="flex justify-around w-full border-t py-1">
           <Button 
             variant="ghost" 
             className={cn("flex-1 text-muted-foreground hover:text-primary text-sm", { "text-primary": isLiked })}
@@ -122,13 +111,16 @@ export default function PostCard({ post }: PostCardProps) {
           <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm" onClick={toggleCommentSection}>
             <MessageCircle className="mr-2 h-4 w-4" /> Comment
           </Button>
-          <Button 
-            variant="ghost" 
-            className="flex-1 text-muted-foreground hover:text-primary text-sm"
-            onClick={handleShare}
-          >
-            <Share2 className="mr-2 h-4 w-4" /> Share
-          </Button>
+          
+          <ShareDialog>
+            <Button 
+              variant="ghost" 
+              className="flex-1 text-muted-foreground hover:text-primary text-sm"
+            >
+              <Share2 className="mr-2 h-4 w-4" /> Share
+            </Button>
+          </ShareDialog>
+
           <Button 
             variant="ghost" 
             className={cn("flex-1 text-muted-foreground hover:text-primary text-sm", { "text-primary": isSaved })}
@@ -137,9 +129,15 @@ export default function PostCard({ post }: PostCardProps) {
             <Bookmark className={cn("mr-2 h-4 w-4", { "fill-primary": isSaved })} /> Save
           </Button>
         </div>
+
+        {/* Likes and Comments Count */}
+        <div className="flex justify-between w-full text-xs text-muted-foreground py-2 px-2">
+          <span>{likeCount > 0 && `${likeCount} Likes`}</span>
+          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
+        </div>
         
         {post.tags && post.tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-2 w-full">
+          <div className="px-2 pb-2 flex flex-wrap gap-2 w-full">
             {post.tags.map(tag => (
               <span key={tag} className="text-sm text-primary hover:underline cursor-pointer">#{tag}</span>
             ))}
