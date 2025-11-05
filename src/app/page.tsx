@@ -1,24 +1,81 @@
 
+
 'use client';
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Users, Newspaper } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { MessageCircle, Users, Newspaper, ArrowRight, ThumbsUp, Share2, Bookmark, MoreHorizontal } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
 import CategoryScroller from '@/components/home/CategoryScroller';
 import CreatePostDialog from '@/components/home/CreatePostDialog';
 import LeftSidebar from '@/components/layout/LeftSidebar';
-import ExpandableText from '@/components/home/ExpandableText';
-import { useChat } from '@/hooks/useChat';
+import PostCard from '@/components/home/PostCard';
+
+
+const posts = [
+  {
+    id: 1,
+    author: 'John Doe',
+    authorTitle: 'Developer at Microsoft',
+    avatarUrl: 'https://i.pravatar.cc/150?img=11',
+    timestamp: 'Just now',
+    description: "Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) expected price in India starts from ₹1,99,999. Take a look at Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) detailed specifications and features.",
+    imageUrl: 'https://picsum.photos/seed/feed1/800/500',
+    imageHint: 'people working',
+    likes: 246,
+    commentCount: 64,
+    comments: [
+        {
+            id: 1,
+            author: 'Deep Dogra',
+            authorTitle: 'HR professionals //IT Recruiter // Non IT Recruiter',
+            avatarUrl: 'https://i.pravatar.cc/150?img=30',
+            timestamp: '8mo',
+            text: 'Urgent requirement\nfreshers opportunity\nTelephonic interviews going on\nDay shift available ( 10 am to 7pm ) and night shifts also',
+            likes: 2,
+        },
+        {
+            id: 2,
+            author: 'Madhurima Banerjee',
+            authorTitle: 'HR Manager',
+            avatarUrl: 'https://i.pravatar.cc/150?img=31',
+            timestamp: '1y',
+            text: 'Better........we don\'t want Laila and Majnu.......its office, not a park.',
+            likes: 7,
+        }
+    ]
+  },
+    {
+    id: 2,
+    author: 'Jane Smith',
+    authorTitle: 'Product Manager at Google',
+    avatarUrl: 'https://i.pravatar.cc/150?img=12',
+    timestamp: '2h ago',
+    description: "Just released a new feature for Google Maps! Now you can save your favorite parking spots. This has been a huge team effort, and I'm so proud of what we've accomplished. Check it out and let me know what you think!",
+    imageUrl: 'https://picsum.photos/seed/feed2/800/500',
+    imageHint: 'city map',
+    likes: 1024,
+    commentCount: 128,
+    comments: []
+  },
+    {
+    id: 3,
+    author: 'Samuel Lee',
+    authorTitle: 'VC at Future Ventures',
+    avatarUrl: 'https://i.pravatar.cc/150?img=13',
+    timestamp: '1d ago',
+    description: "Excited to announce our latest investment in a revolutionary new AI startup that's changing the game in healthcare. Their technology will help doctors diagnose diseases earlier and more accurately. The future is bright!",
+    imageUrl: 'https://picsum.photos/seed/feed3/800/500',
+    imageHint: 'futuristic technology',
+    likes: 512,
+    commentCount: 32,
+    comments: []
+  }
+];
+
 
 export default function Home() {
-  const { openChat } = useChat();
-  const postDescription = "Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) expected price in India starts from ₹1,99,999. Take a look at Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) detailed specifications and features.";
-
+  
   return (
     <div className="flex w-full justify-center gap-8">
       <LeftSidebar />
@@ -59,67 +116,9 @@ export default function Home() {
                <CategoryScroller />
             </div>
 
-
-            {/* Placeholder Feed Posts (Replace with actual feed data) */}
-            {[1, 2, 3].map((item) => (
-               <Card key={item} className="w-full shadow-lg mb-4 overflow-hidden max-w-xl mx-auto">
-               <CardHeader className="p-4">
-                 <div className="flex items-center space-x-3">
-                   <Avatar className="w-12 h-12">
-                     <AvatarImage src={`https://i.pravatar.cc/150?img=${item + 10}`} alt="User Avatar" />
-                     <AvatarFallback>JD</AvatarFallback>
-                   </Avatar>
-                   <div className="flex-1">
-                     <div className="flex items-center gap-2">
-                       <h3 className="font-semibold text-base">John Doe</h3>
-                       <Button variant="outline" size="sm" className="h-7">Follow +</Button>
-                     </div>
-                     <p className="text-xs text-muted-foreground">Developer at Microsoft</p>
-                     <p className="text-xs text-muted-foreground">Just now</p>
-                   </div>
-                   <Button variant="ghost" size="icon" className="h-8 w-8">
-                     <MoreHorizontal className="h-5 w-5" />
-                   </Button>
-                 </div>
-               </CardHeader>
-               <CardContent className="px-4 pb-2">
-                  <ExpandableText text={postDescription} />
-                  <Image
-                    src={`https://picsum.photos/seed/feed${item}/800/500`}
-                    alt={`Feed Image ${item}`}
-                    width={800}
-                    height={500}
-                    className="rounded-md object-cover w-full mt-2"
-                    data-ai-hint="people working"
-                  />
-               </CardContent>
-                <CardFooter className="flex flex-col items-start px-4 pt-0 pb-4">
-                  <div className="flex justify-around w-full border-y py-1">
-                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
-                         <ThumbsUp className="mr-2 h-4 w-4"/> Like
-                     </Button>
-                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm" onClick={openChat}>
-                         <MessageCircle className="mr-2 h-4 w-4"/> Comment
-                     </Button>
-                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
-                         <Share2 className="mr-2 h-4 w-4"/> Share
-                     </Button>
-                     <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
-                         <Bookmark className="mr-2 h-4 w-4"/> Save
-                     </Button>
-                  </div>
-                  <div className="w-full pt-2 space-y-2">
-                    <div className="flex justify-between w-full text-xs text-muted-foreground">
-                        <span>246 Likes</span>
-                        <span>64 Comments</span>
-                    </div>
-                    <div className="w-full text-sm">
-                        <p><span className="font-semibold">Explore</span> our library of free Instagram posts templates...</p>
-                        <p className="text-primary">#sample #tags</p>
-                    </div>
-                  </div>
-               </CardFooter>
-             </Card>
+            {/* Feed Posts */}
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} />
             ))}
           </div>
         </section>
