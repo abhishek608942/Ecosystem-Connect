@@ -14,8 +14,10 @@ import CategoryScroller from '@/components/home/CategoryScroller';
 import CreatePostDialog from '@/components/home/CreatePostDialog';
 import LeftSidebar from '@/components/layout/LeftSidebar';
 import ExpandableText from '@/components/home/ExpandableText';
+import { useChat } from '@/hooks/useChat';
 
 export default function Home() {
+  const { openChat } = useChat();
   const postDescription = "Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) expected price in India starts from ₹1,99,999. Take a look at Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) detailed specifications and features.";
 
   return (
@@ -97,7 +99,7 @@ export default function Home() {
                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
                          <ThumbsUp className="mr-2 h-4 w-4"/> Like
                      </Button>
-                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
+                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm" onClick={openChat}>
                          <MessageCircle className="mr-2 h-4 w-4"/> Comment
                      </Button>
                      <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">

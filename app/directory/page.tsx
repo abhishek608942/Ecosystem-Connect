@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Search, Filter, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCollection, useMemoFirebase } from '@/firebase';
@@ -23,39 +23,36 @@ const UserProfileCard = ({ profile }: { profile: any }) => {
   const fallback = (profile.firstName?.[0] ?? '') + (profile.lastName?.[0] ?? '');
   
   return (
-    <Card className="flex flex-col h-full shadow-lg hover:shadow-xl transition-shadow duration-300">
-       <CardHeader>
-        <div className="flex items-center space-x-4">
-          <Avatar className="w-16 h-16 border-2 border-primary">
-            <AvatarImage src={profile.imageUrl} alt={profileName} data-ai-hint="profile picture" />
-            <AvatarFallback>{fallback.toUpperCase()}</AvatarFallback>
-          </Avatar>
-          <div>
-            <CardTitle className="text-lg">{profileName}</CardTitle>
-            <p className="text-sm text-primary font-medium">{profile.role}</p>
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent className="flex-grow space-y-3 text-sm">
-        <p className="text-muted-foreground line-clamp-2 h-10">{profile.bio}</p>
-        
-        {profile.expertiseTags && profile.expertiseTags.length > 0 && (
-          <div className="space-y-1">
-            <h4 className="font-semibold text-xs uppercase text-muted-foreground">Expertise:</h4>
-            <div className="flex flex-wrap gap-1">
-              {profile.expertiseTags.slice(0, 3).map((tag: string) => (
-                <Badge key={tag} variant="outline">{tag}</Badge>
-              ))}
+    <Link href={`/profile/${profile.id}`} className="block h-full">
+        <Card className="flex flex-col h-full shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <CardHeader>
+            <div className="flex items-center space-x-4">
+            <Avatar className="w-16 h-16 border-2 border-primary">
+                <AvatarImage src={profile.imageUrl} alt={profileName} data-ai-hint="profile picture" />
+                <AvatarFallback>{fallback.toUpperCase()}</AvatarFallback>
+            </Avatar>
+            <div>
+                <CardTitle className="text-lg">{profileName}</CardTitle>
+                <p className="text-sm text-primary font-medium">{profile.role}</p>
             </div>
-          </div>
-        )}
-      </CardContent>
-      <CardFooter className="p-2 bg-muted/50">
-        <Button size="sm" asChild className="w-full">
-          <Link href={`/profile/${profile.id}`}>View Profile</Link>
-        </Button>
-      </CardFooter>
-    </Card>
+            </div>
+        </CardHeader>
+        <CardContent className="flex-grow space-y-3 text-sm">
+            <p className="text-muted-foreground line-clamp-2 h-10">{profile.bio}</p>
+            
+            {profile.expertiseTags && profile.expertiseTags.length > 0 && (
+            <div className="space-y-1">
+                <h4 className="font-semibold text-xs uppercase text-muted-foreground">Expertise:</h4>
+                <div className="flex flex-wrap gap-1">
+                {profile.expertiseTags.slice(0, 3).map((tag: string) => (
+                    <Badge key={tag} variant="outline">{tag}</Badge>
+                ))}
+                </div>
+            </div>
+            )}
+        </CardContent>
+        </Card>
+    </Link>
   )
 }
 
