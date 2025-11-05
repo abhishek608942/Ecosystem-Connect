@@ -1,5 +1,5 @@
 
-import { Firestore, writeBatch, doc, serverTimestamp } from 'firebase/firestore';
+import { Firestore, writeBatch, doc, serverTimestamp, collection } from 'firebase/firestore';
 
 // ==========================
 // 1️⃣ Dummy Users
