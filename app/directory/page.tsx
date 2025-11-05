@@ -3,7 +3,7 @@
 
 import { useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel, SelectSeparator } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Search, Filter, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -54,7 +54,56 @@ const roles = [
   'Project Coordinator',
   'Research Intern / Assistant'
 ];
-const domains = ['All Domains', 'Fintech', 'SaaS', 'AI', 'Healthcare', 'Product Management', 'Marketing', 'Corporate Law', 'IP Law', 'Computer Science', 'Ethics in AI', 'Sustainability', 'CleanTech', 'Developer Tools', 'DevOps', 'Business Development', 'Sales', 'Consultant'];
+const domains = {
+  "Advanced Technology & Digital Innovation": [
+    "Artificial Intelligence (AI)", "Machine Learning (ML)", "Deep Learning", "Data Science & Big Data Analytics",
+    "Internet of Things (IoT)", "Edge Computing", "Cloud Computing", "Cybersecurity & Privacy", "Blockchain & Web3",
+    "Quantum Computing", "Digital Twins", "Virtual Reality (VR) / Augmented Reality (AR)", "Automation & Robotics",
+    "3D Printing / Additive Manufacturing", "Human-Computer Interaction (HCI)", "Computer Vision",
+    "Software Engineering & Development", "Digital Transformation"
+  ],
+  "Energy, Environment & Sustainability": [
+    "Renewable Energy", "Solar Energy", "Wind Energy", "Hydropower", "Hydrogen Energy", "Energy Storage Systems (ESS)",
+    "Battery Technology", "Electric Mobility (E-Mobility)", "Circular Economy", "Recycling & Resource Recovery",
+    "Waste Management", "Sustainable Manufacturing", "Life Cycle Assessment (LCA)", "Carbon Capture, Utilization & Storage (CCUS)",
+    "Green Hydrogen", "Climate Technology (ClimateTech)", "Energy Efficiency & Smart Grids", "CleanTech",
+    "Environmental Engineering", "Sustainable Materials"
+  ],
+  "Science, Research & Innovation": [
+    "Biotechnology (Biotech)", "Nanotechnology", "Material Science & Metallurgy", "Chemistry & Chemical Engineering",
+    "Physics & Applied Sciences", "Environmental Science", "Life Sciences", "Biomedical Engineering", "Space Technology",
+    "Earth Observation & Remote Sensing", "Geospatial Technology (GIS)", "Food & Agricultural Technology (AgriTech)",
+    "Marine & Ocean Technology", "Pharmaceutical Sciences", "Quantum Materials", "Genetic Engineering",
+    "Bioinformatics", "Microbiology & Molecular Biology"
+  ],
+  "Business, Markets & Entrepreneurship": [
+    "Startups & Innovation Management", "Venture Capital & Investment", "Business Strategy & Consulting",
+    "Supply Chain & Logistics", "Operations Management", "Sustainable Finance & ESG", "Market Intelligence & Foresight",
+    "FinTech", "Corporate Innovation", "Circular Business Models", "Product Design & Development",
+    "Technology Commercialization", "Marketing & Communications", "Intellectual Property (IP) Management",
+    "Business Analytics", "International Trade & Policy"
+  ],
+  "Policy, Planning & Governance": [
+    "Public Policy & Governance", "Urban & Regional Planning", "Smart Cities", "Infrastructure Development",
+    "Industrial Policy & Innovation Ecosystems", "Regulatory Affairs", "Environmental Policy", "Energy Policy",
+    "Transport & Mobility Planning", "Critical Minerals & Resource Security", "International Relations & Diplomacy",
+    "Public-Private Partnerships (PPP)", "Policy Research & Think Tanks", "Development Economics",
+    "Sustainable Development Goals (SDGs)"
+  ],
+  "Education, Social & Human Development": [
+    "Education Technology (EdTech)", "Social Innovation", "Gender & Inclusion", "Community Development",
+    "Behavioral Science", "Human Capital & Skills Development", "Health Technology (HealthTech)",
+    "Mental Health & Well-being", "Rural Development", "Urban Livelihoods", "Nonprofit & NGO Management",
+    "Media, Communication & Outreach"
+  ],
+  "Cross-Sectoral & Emerging Areas": [
+    "Artificial Intelligence for Energy", "Digital Innovation for Circular Economy", "Smart Manufacturing (Industry 4.0)",
+    "Mobility-as-a-Service (MaaS)", "Smart Infrastructure", "Critical Material Recycling",
+    "Climate-Resilient Infrastructure", "ESG Reporting & Compliance", "Responsible AI & Ethics",
+    "Technology Foresight & Futures Studies", "Data Governance & Digital Sovereignty", "Science Communication & Public Awareness"
+  ]
+};
+
 
 
 const UserProfileCard = ({ profile, onCardClick }: { profile: any; onCardClick: (userId: string) => void; }) => {
@@ -99,27 +148,29 @@ const UserProfileCard = ({ profile, onCardClick }: { profile: any; onCardClick: 
 export default function DirectoryPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRole, setSelectedRole] = useState('All Roles');
-  const [selectedDomain, setSelectedDomain] = useState('All Domains'); // This state is kept for UI, but filtering logic will be based on expertiseTags for now.
+  const [selectedDomain, setSelectedDomain] = useState('All Domains');
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const firestore = useFirestore();
 
   const usersRef = useMemoFirebase(() => {
     if (!firestore) return null;
     
-    const filters = [];
+    let filters = [];
+
     if (selectedRole !== 'All Roles') {
       filters.push(where('role', '==', selectedRole));
     }
+    
+    const searchAndDomainFilters = [];
     if (searchTerm) {
-        // Simple search for now, can be expanded. Firestore doesn't support full text search natively.
-        // This searches for an exact match on a tag. A more advanced search may need a 3rd party service like Algolia.
-        filters.push(
-            or(
-                where('expertiseTags', 'array-contains', searchTerm),
-                // Note: Firestore doesn't support case-insensitive search or partial string matches on fields in queries like this.
-                // A more robust search would require a different data structure or a dedicated search service.
-            )
-        );
+        searchAndDomainFilters.push(where('expertiseTags', 'array-contains', searchTerm));
+    }
+    if (selectedDomain !== 'All Domains') {
+        searchAndDomainFilters.push(where('expertiseTags', 'array-contains', selectedDomain));
+    }
+
+    if (searchAndDomainFilters.length > 0) {
+        filters.push(or(...searchAndDomainFilters));
     }
     
     if (filters.length > 0) {
@@ -129,7 +180,7 @@ export default function DirectoryPage() {
     // By default, fetch all users if no filters are applied
     return collection(firestore, 'users');
 
-  }, [firestore, searchTerm, selectedRole]);
+  }, [firestore, searchTerm, selectedRole, selectedDomain]);
 
   const { data: profiles, isLoading } = useCollection(usersRef);
 
@@ -205,14 +256,21 @@ export default function DirectoryPage() {
                 </Select>
               </div>
               <div className="space-y-1">
-                <label htmlFor="domain-select" className="text-sm font-medium">Domain (Coming Soon)</label>
-                  <Select value={selectedDomain} onValueChange={setSelectedDomain} disabled>
+                <label htmlFor="domain-select" className="text-sm font-medium">Domain</label>
+                  <Select value={selectedDomain} onValueChange={setSelectedDomain}>
                     <SelectTrigger id="domain-select">
                       <SelectValue placeholder="Select domain" />
                     </SelectTrigger>
                     <SelectContent>
-                      {domains.map((domain) => (
-                        <SelectItem key={domain} value={domain}>{domain}</SelectItem>
+                      <SelectItem value="All Domains">All Domains</SelectItem>
+                      {Object.entries(domains).map(([groupLabel, groupItems], index) => (
+                        <SelectGroup key={groupLabel}>
+                          {index > 0 && <SelectSeparator />}
+                          <SelectLabel>{groupLabel}</SelectLabel>
+                          {groupItems.map((domain) => (
+                            <SelectItem key={domain} value={domain}>{domain}</SelectItem>
+                          ))}
+                        </SelectGroup>
                       ))}
                     </SelectContent>
                   </Select>
