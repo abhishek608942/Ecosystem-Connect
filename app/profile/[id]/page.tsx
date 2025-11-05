@@ -7,16 +7,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Briefcase, Mail, Target, Layers, ArrowLeft, MessageSquare, Info, User } from 'lucide-react';
+import { Briefcase, Mail, Target, Layers, ArrowLeft, MessageSquare, Info, User as UserIcon } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import LeftSidebar from '@/components/layout/LeftSidebar';
 
-// Placeholder for now
 const roleIcons: Record<string, React.ElementType> = {
   VC: Briefcase,
   Startup: Target,
-  Mentor: User,
+  Mentor: UserIcon,
   'Legal Expert': Briefcase,
   Academician: Layers,
 };
@@ -85,7 +84,7 @@ export default function ProfilePage() {
         <Card className="overflow-hidden shadow-xl w-full">
           <div className="relative h-48 md:h-64 bg-gradient-to-r from-primary/20 to-accent/20">
             <Image
-              src={`https://picsum.photos/seed/${userProfile.id}/1200/400`}
+              src={userProfile.imageUrl || `https://picsum.photos/seed/${userProfile.id}/1200/400`}
               alt={`${profileName} banner`}
               fill
               className="object-cover opacity-80"
@@ -117,12 +116,22 @@ export default function ProfilePage() {
             </div>
 
             <div className="flex flex-col">
-              <h3 className="text-xl font-semibold mb-2 text-primary flex items-center gap-2">
-                  <Mail className="h-5 w-5" /> Email
-              </h3>
-              <p className="text-muted-foreground">{userProfile.email}</p>
+                <h3 className="text-xl font-semibold mb-2 text-primary flex items-center gap-2">
+                    <Mail className="h-5 w-5" /> Email
+                </h3>
+                <p className="text-muted-foreground">{userProfile.email}</p>
             </div>
-
+            
+            {userProfile.expertiseTags && userProfile.expertiseTags.length > 0 && (
+                <div className="flex flex-col">
+                    <h3 className="text-xl font-semibold mb-2 text-primary">Expertise</h3>
+                    <div className="flex flex-wrap gap-2">
+                        {userProfile.expertiseTags.map((tag: string) => (
+                            <Badge key={tag} variant="secondary">{tag}</Badge>
+                        ))}
+                    </div>
+                </div>
+            )}
           </CardContent>
           <CardFooter className="px-6 py-6 bg-muted/50 flex flex-col sm:flex-row gap-3 justify-start">
               <Button size="lg" asChild className="w-full sm:w-auto">
