@@ -26,7 +26,7 @@ const messages = [
 
 
 export default function ChatPanel() {
-  const { isChatOpen, toggleChat, closeChat } = useChat();
+  const { isChatOpen, toggleChat } = useChat();
   const isMobile = useIsMobile();
   const [selectedConversation, setSelectedConversation] = React.useState(conversations[0]);
 
@@ -64,42 +64,46 @@ export default function ChatPanel() {
       </div>
   );
 
-  const MessageView = () => (
-    <div className="flex flex-col h-full bg-card">
-      <CardHeader className="p-4 border-b flex-row items-center gap-3 space-y-0">
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedConversation(null!)}>
-            <ChevronLeft className="h-5 w-5" />
-        </Button>
-        <Avatar className="w-10 h-10">
-            <AvatarImage src={selectedConversation.avatarUrl} alt={selectedConversation.name} />
-            <AvatarFallback>{selectedConversation.name.substring(0,2)}</AvatarFallback>
-        </Avatar>
-        <div>
-            <p className="font-semibold">{selectedConversation.name}</p>
-            <p className="text-xs text-muted-foreground">Online</p>
-        </div>
-      </CardHeader>
-      <CardContent className="flex-grow p-4 overflow-y-auto space-y-4">
-        {messages.map(msg => (
-            <div key={msg.id} className={cn("flex items-end gap-2", msg.sent ? 'justify-end' : 'justify-start')}>
-                {!msg.sent && <Avatar className="w-8 h-8"><AvatarImage src={selectedConversation.avatarUrl} /></Avatar>}
-                <div className={cn("max-w-xs md:max-w-md rounded-lg px-4 py-2", msg.sent ? 'bg-primary text-primary-foreground' : 'bg-muted')}>
-                    <p className="text-sm">{msg.text}</p>
-                    <p className={cn("text-xs mt-1", msg.sent ? 'text-primary-foreground/70' : 'text-muted-foreground/70')}>{msg.time}</p>
-                </div>
-            </div>
-        ))}
-      </CardContent>
-      <CardFooter className="p-4 border-t">
-        <div className="relative w-full">
-            <Input placeholder="Type a message..." className="pr-12" />
-            <Button size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8">
-                <Send className="h-4 w-4"/>
+  const MessageView = () => {
+      if (!selectedConversation) return null;
+      
+      return (
+        <div className="flex flex-col h-full bg-card">
+          <CardHeader className="p-4 border-b flex-row items-center gap-3 space-y-0">
+            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedConversation(null!)}>
+                <ChevronLeft className="h-5 w-5" />
             </Button>
+            <Avatar className="w-10 h-10">
+                <AvatarImage src={selectedConversation.avatarUrl} alt={selectedConversation.name} />
+                <AvatarFallback>{selectedConversation.name.substring(0,2)}</AvatarFallback>
+            </Avatar>
+            <div>
+                <p className="font-semibold">{selectedConversation.name}</p>
+                <p className="text-xs text-muted-foreground">Online</p>
+            </div>
+          </CardHeader>
+          <CardContent className="flex-grow p-4 overflow-y-auto space-y-4">
+            {messages.map(msg => (
+                <div key={msg.id} className={cn("flex items-end gap-2", msg.sent ? 'justify-end' : 'justify-start')}>
+                    {!msg.sent && <Avatar className="w-8 h-8"><AvatarImage src={selectedConversation.avatarUrl} /></Avatar>}
+                    <div className={cn("max-w-xs md:max-w-md rounded-lg px-4 py-2", msg.sent ? 'bg-primary text-primary-foreground' : 'bg-muted')}>
+                        <p className="text-sm">{msg.text}</p>
+                        <p className={cn("text-xs mt-1", msg.sent ? 'text-primary-foreground/70' : 'text-muted-foreground/70')}>{msg.time}</p>
+                    </div>
+                </div>
+            ))}
+          </CardContent>
+          <CardFooter className="p-4 border-t">
+            <div className="relative w-full">
+                <Input placeholder="Type a message..." className="pr-12" />
+                <Button size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8">
+                    <Send className="h-4 w-4"/>
+                </Button>
+            </div>
+          </CardFooter>
         </div>
-      </CardFooter>
-    </div>
-  );
+      );
+  }
 
   if (isMobile) {
     return (
