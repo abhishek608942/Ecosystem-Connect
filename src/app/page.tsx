@@ -24,6 +24,7 @@ const posts = [
     imageHint: 'people working',
     likes: 246,
     commentCount: 64,
+    tags: ['lenovo', 'laptop', 'tech'],
     comments: [
         {
             id: 1,
@@ -56,6 +57,7 @@ const posts = [
     imageHint: 'city map',
     likes: 1024,
     commentCount: 128,
+    tags: ['googlemaps', 'productmanagement', 'newfeature'],
     comments: []
   },
     {
@@ -69,6 +71,7 @@ const posts = [
     imageHint: 'futuristic technology',
     likes: 512,
     commentCount: 32,
+    tags: ['ai', 'healthcare', 'vc'],
     comments: []
   }
 ];

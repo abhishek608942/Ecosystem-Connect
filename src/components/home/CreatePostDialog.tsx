@@ -31,7 +31,9 @@ export default function CreatePostDialog() {
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && tagInput.trim() !== '') {
       e.preventDefault();
-      setTags([...tags, tagInput.trim()]);
+      if (!tags.includes(tagInput.trim())) {
+        setTags([...tags, tagInput.trim()]);
+      }
       setTagInput('');
     }
   };
@@ -153,12 +155,9 @@ export default function CreatePostDialog() {
             </div>
              <div className="flex flex-wrap gap-2">
               {tags.map((tag, index) => (
-                <Badge key={index} variant="secondary" className="flex items-center gap-1">
+                <span key={index} className="text-primary text-sm cursor-pointer hover:underline" onClick={() => removeTag(tag)}>
                   #{tag}
-                  <button onClick={() => removeTag(tag)} className="rounded-full hover:bg-muted-foreground/20">
-                    <X className="h-3 w-3" />
-                  </button>
-                </Badge>
+                </span>
               ))}
             </div>
           </div>

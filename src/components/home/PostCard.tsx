@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -31,6 +32,7 @@ interface Post {
   likes: number;
   commentCount: number;
   comments: Comment[];
+  tags?: string[];
 }
 
 interface PostCardProps {
@@ -67,6 +69,13 @@ export default function PostCard({ post }: PostCardProps) {
       </CardHeader>
       <CardContent className="px-4 pb-2">
         <ExpandableText text={post.description} />
+        {post.tags && post.tags.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {post.tags.map(tag => (
+              <span key={tag} className="text-sm text-primary hover:underline cursor-pointer">#{tag}</span>
+            ))}
+          </div>
+        )}
         {post.imageUrl && (
           <Image
             src={post.imageUrl}
@@ -79,8 +88,14 @@ export default function PostCard({ post }: PostCardProps) {
         )}
       </CardContent>
       <CardFooter className="flex flex-col items-start px-4 pt-0 pb-4">
+        {/* Likes and Comments Count */}
+        <div className="flex justify-between w-full text-xs text-muted-foreground py-2">
+          <span>{post.likes > 0 && `${post.likes} Likes`}</span>
+          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
+        </div>
+        
         {/* Action Buttons */}
-        <div className="flex justify-around w-full border-t py-1">
+        <div className="flex justify-around w-full border-t border-b py-1">
           <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
             <ThumbsUp className="mr-2 h-4 w-4" /> Like
           </Button>
@@ -93,12 +108,6 @@ export default function PostCard({ post }: PostCardProps) {
           <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
             <Bookmark className="mr-2 h-4 w-4" /> Save
           </Button>
-        </div>
-        
-        {/* Likes and Comments Count */}
-        <div className="flex justify-between w-full text-xs text-muted-foreground py-2 border-b">
-          <span>{post.likes > 0 && `${post.likes} Likes`}</span>
-          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
         </div>
 
 
