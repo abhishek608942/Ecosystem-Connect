@@ -28,7 +28,7 @@ const messages = [
 export default function ChatPanel() {
   const { isChatOpen, toggleChat } = useChat();
   const isMobile = useIsMobile();
-  const [selectedConversation, setSelectedConversation] = React.useState(conversations[0]);
+  const [selectedConversation, setSelectedConversation] = React.useState<(typeof conversations)[0] | null>(conversations[0]);
 
   const ConversationList = () => (
      <div className="flex flex-col h-full">
@@ -70,7 +70,7 @@ export default function ChatPanel() {
       return (
         <div className="flex flex-col h-full bg-card">
           <CardHeader className="p-4 border-b flex-row items-center gap-3 space-y-0">
-            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedConversation(undefined)}>
+            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedConversation(null)}>
                 <ChevronLeft className="h-5 w-5" />
             </Button>
             <Avatar className="w-10 h-10">
@@ -129,9 +129,12 @@ export default function ChatPanel() {
   return (
     <div className="fixed bottom-0 right-4 z-50">
         {isChatOpen ? (
-             <Card className="w-[70vw] max-w-[400px] h-[500px] shadow-2xl flex">
+             <Card className="w-[70vw] max-w-[700px] h-[500px] shadow-2xl flex">
                 <div className="w-[280px] border-r">
                     <ConversationList />
+                </div>
+                <div className="flex-1">
+                    <MessageView />
                 </div>
              </Card>
         ) : (
