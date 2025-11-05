@@ -3,6 +3,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import LeftSidebar from '@/components/layout/LeftSidebar';
 
 interface PitchVideo {
   id: string;
@@ -71,212 +72,215 @@ const PitchVideosSection: React.FC = () => {
 
 
   return (
-    <section className="py-8 space-y-12">
-      <h1 className="text-3xl font-bold text-center">Pitch Circle</h1>
+    <div className="flex w-full gap-8">
+      <LeftSidebar />
+      <section className="py-8 space-y-12 flex-grow">
+        <h1 className="text-3xl font-bold text-center">Pitch Circle</h1>
 
-      {/* Featured Pitch Videos Section */}
-      <section>
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold">Featured Pitch Videos</h2>
-          <Button variant="link" asChild>
-            <Link href="#">View All</Link>
-          </Button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pitchVideos.slice(0, 3).map((video) => (
-            <div key={video.id} className="bg-card rounded-lg shadow-md overflow-hidden">
-              <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-                <iframe
-                  className="absolute top-0 left-0 w-full h-full"
-                  src={getEmbedUrl(video)}
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  title={video.title}
-                ></iframe>
-              </div>
-              <div className="p-4">
-                <h3 className="text-lg font-semibold text-card-foreground mb-3">{video.title}</h3>
-                <div className="flex items-center space-x-3">
-                    <Avatar className="w-10 h-10">
-                        <AvatarImage src={video.authorImageUrl} alt={video.authorName} />
-                        <AvatarFallback>{video.authorName.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="text-sm font-semibold">{video.authorName}</p>
-                        <p className="text-xs text-muted-foreground">{video.authorTitle}</p>
-                        <p className="text-xs text-muted-foreground">Posted {video.published}</p>
-                    </div>
+        {/* Featured Pitch Videos Section */}
+        <section>
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold">Featured Pitch Videos</h2>
+            <Button variant="link" asChild>
+              <Link href="#">View All</Link>
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pitchVideos.slice(0, 3).map((video) => (
+              <div key={video.id} className="bg-card rounded-lg shadow-md overflow-hidden">
+                <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                  <iframe
+                    className="absolute top-0 left-0 w-full h-full"
+                    src={getEmbedUrl(video)}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    title={video.title}
+                  ></iframe>
+                </div>
+                <div className="p-4">
+                  <h3 className="text-lg font-semibold text-card-foreground mb-3">{video.title}</h3>
+                  <div className="flex items-center space-x-3">
+                      <Avatar className="w-10 h-10">
+                          <AvatarImage src={video.authorImageUrl} alt={video.authorName} />
+                          <AvatarFallback>{video.authorName.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                          <p className="text-sm font-semibold">{video.authorName}</p>
+                          <p className="text-xs text-muted-foreground">{video.authorTitle}</p>
+                          <p className="text-xs text-muted-foreground">Posted {video.published}</p>
+                      </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      {/* Pitch Images Section */}
-      <section>
-        <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold">Pitch Decks & Images</h2>
-            <Button variant="link" asChild><Link href="#">View All</Link></Button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pitchImages.map((item, index) => (
-            <div key={index} className="bg-card rounded-lg shadow-md overflow-hidden">
-              <img
-                src={item.url}
-                alt={item.title}
-                className="w-full h-auto object-cover aspect-video"
-                data-ai-hint="presentation slide"
-              />
-              <div className="p-4">
+        {/* Pitch Images Section */}
+        <section>
+          <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold">Pitch Decks & Images</h2>
+              <Button variant="link" asChild><Link href="#">View All</Link></Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pitchImages.map((item, index) => (
+              <div key={index} className="bg-card rounded-lg shadow-md overflow-hidden">
+                <img
+                  src={item.url}
+                  alt={item.title}
+                  className="w-full h-auto object-cover aspect-video"
+                  data-ai-hint="presentation slide"
+                />
+                <div className="p-4">
+                  <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+                  <div className="flex items-center space-x-3">
+                      <Avatar className="w-10 h-10">
+                          <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                          <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                          <p className="text-sm font-semibold">{item.authorName}</p>
+                          <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                      </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Technical Support Section */}
+        <section>
+          <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold">Technical Support</h2>
+              <Button variant="link" asChild><Link href="#">View All</Link></Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {technicalSupportItems.map((item, index) => (
+              <div key={index} className="bg-card rounded-lg shadow-md p-6">
                 <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+                <p className="text-muted-foreground mb-4">{item.description}</p>
                 <div className="flex items-center space-x-3">
-                    <Avatar className="w-10 h-10">
-                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
-                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="text-sm font-semibold">{item.authorName}</p>
-                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
-                    </div>
-                </div>
+                      <Avatar className="w-10 h-10">
+                          <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                          <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                          <p className="text-sm font-semibold">{item.authorName}</p>
+                          <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                      </div>
+                  </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-       {/* Technical Support Section */}
-       <section>
-        <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold">Technical Support</h2>
-            <Button variant="link" asChild><Link href="#">View All</Link></Button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {technicalSupportItems.map((item, index) => (
-            <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
-              <p className="text-muted-foreground mb-4">{item.description}</p>
-              <div className="flex items-center space-x-3">
-                    <Avatar className="w-10 h-10">
-                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
-                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="text-sm font-semibold">{item.authorName}</p>
-                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
-                    </div>
-                </div>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* Lab Requirements Section */}
+        <section>
+          <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold">Lab Requirements</h2>
+              <Button variant="link" asChild><Link href="#">View All</Link></Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {labRequirementItems.map((item, index) => (
+              <div key={index} className="bg-card rounded-lg shadow-md p-6">
+                <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+                <p className="text-muted-foreground mb-4">{item.description}</p>
+                <div className="flex items-center space-x-3">
+                      <Avatar className="w-10 h-10">
+                          <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                          <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                          <p className="text-sm font-semibold">{item.authorName}</p>
+                          <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                      </div>
+                  </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* Lab Requirements Section */}
-      <section>
-        <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold">Lab Requirements</h2>
-            <Button variant="link" asChild><Link href="#">View All</Link></Button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {labRequirementItems.map((item, index) => (
-            <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
-              <p className="text-muted-foreground mb-4">{item.description}</p>
-              <div className="flex items-center space-x-3">
-                    <Avatar className="w-10 h-10">
-                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
-                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="text-sm font-semibold">{item.authorName}</p>
-                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
-                    </div>
-                </div>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* Pilot Facility Section */}
+        <section>
+          <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold">Pilot Facility</h2>
+              <Button variant="link" asChild><Link href="#">View All</Link></Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pilotFacilityItems.map((item, index) => (
+              <div key={index} className="bg-card rounded-lg shadow-md p-6">
+                <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+                <p className="text-muted-foreground mb-4">{item.description}</p>
+                <div className="flex items-center space-x-3">
+                      <Avatar className="w-10 h-10">
+                          <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                          <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                          <p className="text-sm font-semibold">{item.authorName}</p>
+                          <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                      </div>
+                  </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* Pilot Facility Section */}
-      <section>
-        <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold">Pilot Facility</h2>
-            <Button variant="link" asChild><Link href="#">View All</Link></Button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pilotFacilityItems.map((item, index) => (
-            <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
-              <p className="text-muted-foreground mb-4">{item.description}</p>
-              <div className="flex items-center space-x-3">
-                    <Avatar className="w-10 h-10">
-                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
-                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="text-sm font-semibold">{item.authorName}</p>
-                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
-                    </div>
-                </div>
-            </div>
-          ))}
-        </div>
+        {/* Open TPO Collaboration Section */}
+        <section>
+          <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold">Open TPO Collaboration</h2>
+              <Button variant="link" asChild><Link href="#">View All</Link></Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tpoCollaborationItems.map((item, index) => (
+              <div key={index} className="bg-card rounded-lg shadow-md p-6">
+                <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+                <p className="text-muted-foreground mb-4">{item.description}</p>
+                <div className="flex items-center space-x-3">
+                      <Avatar className="w-10 h-10">
+                          <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                          <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                          <p className="text-sm font-semibold">{item.authorName}</p>
+                          <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                      </div>
+                  </div>
+              </div>
+            ))}
+          </div>
+        </section>
+        
+        {/* Technology Transfer Section */}
+        <section>
+          <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold">Technology Transfer</h2>
+              <Button variant="link" asChild><Link href="#">View All</Link></Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {techTransferItems.map((item, index) => (
+              <div key={index} className="bg-card rounded-lg shadow-md p-6">
+                <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
+                <p className="text-muted-foreground mb-4">{item.description}</p>
+                <div className="flex items-center space-x-3">
+                      <Avatar className="w-10 h-10">
+                          <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
+                          <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                          <p className="text-sm font-semibold">{item.authorName}</p>
+                          <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
+                      </div>
+                  </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </section>
-
-      {/* Open TPO Collaboration Section */}
-      <section>
-        <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold">Open TPO Collaboration</h2>
-            <Button variant="link" asChild><Link href="#">View All</Link></Button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tpoCollaborationItems.map((item, index) => (
-            <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
-              <p className="text-muted-foreground mb-4">{item.description}</p>
-              <div className="flex items-center space-x-3">
-                    <Avatar className="w-10 h-10">
-                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
-                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="text-sm font-semibold">{item.authorName}</p>
-                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
-                    </div>
-                </div>
-            </div>
-          ))}
-        </div>
-      </section>
-      
-      {/* Technology Transfer Section */}
-      <section>
-        <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold">Technology Transfer</h2>
-            <Button variant="link" asChild><Link href="#">View All</Link></Button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {techTransferItems.map((item, index) => (
-            <div key={index} className="bg-card rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-card-foreground mb-3">{item.title}</h3>
-              <p className="text-muted-foreground mb-4">{item.description}</p>
-              <div className="flex items-center space-x-3">
-                    <Avatar className="w-10 h-10">
-                        <AvatarImage src={item.authorImageUrl} alt={item.authorName} />
-                        <AvatarFallback>{item.authorName.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="text-sm font-semibold">{item.authorName}</p>
-                        <p className="text-xs text-muted-foreground">{item.authorTitle}</p>
-                    </div>
-                </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    </section>
+    </div>
   );
 };
 
