@@ -1,3 +1,4 @@
+
 'use client'; 
 
 import { useParams } from 'next/navigation';
@@ -7,15 +8,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Briefcase, Mail, Target, Layers, ArrowLeft, MessageSquare, Info, User } from 'lucide-react';
+import { Briefcase, Mail, Target, Layers, ArrowLeft, MessageSquare, Info, User as UserIcon } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-// Placeholder for now
 const roleIcons: Record<string, React.ElementType> = {
   VC: Briefcase,
   Startup: Target,
-  Mentor: User,
+  Mentor: UserIcon,
   'Legal Expert': Briefcase,
   Academician: Layers,
 };
@@ -119,7 +119,17 @@ export default function ProfilePage() {
             </h3>
             <p className="text-muted-foreground">{userProfile.email}</p>
           </div>
-
+          
+          {userProfile.expertiseTags && userProfile.expertiseTags.length > 0 && (
+              <div className="flex flex-col">
+                  <h3 className="text-xl font-semibold mb-2 text-primary">Expertise</h3>
+                  <div className="flex flex-wrap gap-2">
+                      {userProfile.expertiseTags.map((tag: string) => (
+                          <Badge key={tag} variant="secondary">{tag}</Badge>
+                      ))}
+                  </div>
+              </div>
+          )}
         </CardContent>
         <CardFooter className="px-6 py-6 bg-muted/50 flex flex-col sm:flex-row gap-3 justify-start">
             <Button size="lg" asChild className="w-full sm:w-auto">

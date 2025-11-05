@@ -2,48 +2,74 @@
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { User, AtSign, Briefcase, Tag, Flame, Rss, ArrowDownUp } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { User as UserIcon, AtSign, Briefcase, Tag, Flame, Rss, ArrowDownUp } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import React from 'react';
+import { useUser } from '@/firebase';
+import { useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
 
 export default function LeftSidebar() {
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    return doc(firestore, `users/${user.uid}`);
+  }, [firestore, user]);
+
+  const { data: userProfile } = useDoc(userDocRef);
 
   return (
     <aside className={cn(
         "sticky top-[69px] h-[calc(100vh-69px)] w-0 md:w-[280px] xl:w-[320px] flex-shrink-0 hidden md:block p-4 space-y-6 overflow-y-auto border-r transition-all duration-300"
     )}>
-      <Card>
-        <CardHeader className="text-center">
-          <Avatar className="w-24 h-24 mx-auto mb-2 border-4 border-primary">
-            <AvatarImage src="https://i.pravatar.cc/150?img=11" alt="User Avatar" />
-            <AvatarFallback>JD</AvatarFallback>
-          </Avatar>
-          <CardTitle>Jane Doe</CardTitle>
-          <p className="text-sm text-muted-foreground">@janedoe</p>
-        </CardHeader>
-        <CardContent className="space-y-3">
-            <div className="flex items-center text-sm text-muted-foreground">
-                <User className="h-4 w-4 mr-2" />
-                <p>VC at Venture Co.</p>
-            </div>
-             <div className="flex items-center text-sm text-muted-foreground">
-                <AtSign className="h-4 w-4 mr-2" />
-                <p>jane.doe@email.com</p>
-            </div>
-             <div className="flex items-center text-sm text-muted-foreground">
-                <Briefcase className="h-4 w-4 mr-2" />
-                <p>15 Investments</p>
-            </div>
-            <Button className='w-full' asChild>
-              <Link href="/profile/janedoe">View Profile</Link>
-            </Button>
-        </CardContent>
-      </Card>
+      {userProfile ? (
+        <Card>
+          <CardHeader className="text-center">
+            <Avatar className="w-24 h-24 mx-auto mb-2 border-4 border-primary">
+              <AvatarImage src={userProfile.imageUrl} alt={`${userProfile.firstName} ${userProfile.lastName}`} />
+              <AvatarFallback>{(userProfile.firstName?.[0] ?? '') + (userProfile.lastName?.[0] ?? '')}</AvatarFallback>
+            </Avatar>
+            <CardTitle>{`${userProfile.firstName} ${userProfile.lastName}`}</CardTitle>
+            <p className="text-sm text-muted-foreground">@{userProfile.firstName?.toLowerCase()}{userProfile.lastName?.toLowerCase()}</p>
+          </CardHeader>
+          <CardContent className="space-y-3">
+              <div className="flex items-center text-sm text-muted-foreground">
+                  <UserIcon className="h-4 w-4 mr-2" />
+                  <p>{userProfile.role}</p>
+              </div>
+               <div className="flex items-center text-sm text-muted-foreground">
+                  <AtSign className="h-4 w-4 mr-2" />
+                  <p>{userProfile.email}</p>
+              </div>
+              <Button className='w-full' asChild>
+                <Link href={`/profile/${user.uid}`}>View Profile</Link>
+              </Button>
+          </CardContent>
+        </Card>
+      ) : (
+        <Card>
+            <CardHeader className="text-center">
+                 <Avatar className="w-24 h-24 mx-auto mb-2 border-4 border-primary">
+                    <AvatarFallback>??</AvatarFallback>
+                </Avatar>
+                <CardTitle>Welcome!</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-sm text-center text-muted-foreground mb-4">Log in to see your profile.</p>
+                 <Button className='w-full' asChild>
+                    <Link href="/login">Login</Link>
+                </Button>
+            </CardContent>
+        </Card>
+      )}
       
       <Card>
         <CardHeader>
