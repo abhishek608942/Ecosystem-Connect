@@ -3,7 +3,7 @@
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { User, AtSign, Briefcase, Tag, Flame, Rss, ArrowDownUp, Pencil } from 'lucide-react';
+import { User, AtSign, Briefcase, Tag, Flame, Rss, ArrowDownUp } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 export default function LeftSidebar() {
   return (
-    <aside className="sticky top-[69px] h-[calc(100vh-69px)] w-0 md:w-[300px] xl:w-[340px] flex-shrink-0 hidden md:block p-4 space-y-6 overflow-y-auto border-r">
+    <aside className="sticky top-[69px] h-[calc(100vh-69px)] w-0 md:w-[280px] xl:w-[320px] flex-shrink-0 hidden md:block p-4 space-y-6 overflow-y-auto border-r">
       <Card>
         <CardHeader className="text-center">
           <Avatar className="w-24 h-24 mx-auto mb-2 border-4 border-primary">
@@ -58,18 +58,6 @@ export default function LeftSidebar() {
                     <SelectItem value="popular">Popular Posts</SelectItem>
                 </SelectContent>
             </Select>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Pencil className="h-5 w-5 text-primary" />
-            Post
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-            <Button className="w-full">Create a new Post</Button>
         </CardContent>
       </Card>
 
