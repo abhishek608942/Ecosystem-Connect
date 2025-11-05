@@ -50,33 +50,12 @@ export default function Header() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
-  const firestore = useFirestore();
-  const { toast } = useToast();
-
+  
   const handleSignOut = async () => {
     if (auth) {
       await auth.signOut();
     }
     router.push('/');
-  };
-  
-  const handleSeedDatabase = async () => {
-    if (firestore) {
-      try {
-        await seedDatabase(firestore);
-        toast({
-          title: "Database Seeded",
-          description: "Sample data has been added to Firestore.",
-        });
-      } catch (error) {
-        console.error("Error seeding database:", error);
-        toast({
-          title: "Error",
-          description: "Failed to seed the database. Check the console for details.",
-          variant: "destructive",
-        });
-      }
-    }
   };
   
   const getInitials = (email: string | null | undefined) => {
@@ -118,11 +97,6 @@ export default function Header() {
              <DropdownMenuItem>
               <HelpCircle className="mr-2 h-4 w-4" />
               <span>Help</span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleSeedDatabase}>
-              <Database className="mr-2 h-4 w-4" />
-              <span>Seed Database</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleSignOut}>

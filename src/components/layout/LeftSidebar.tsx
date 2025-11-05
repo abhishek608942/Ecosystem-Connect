@@ -9,15 +9,19 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useUser } from '@/firebase';
-import { useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useDoc, useCollection, useMemoFirebase } from '@/firebase';
+import { doc, collection, getDocs, limit, query } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
+import { seedDatabase } from '@/lib/seed';
+import { useToast } from '@/hooks/use-toast';
 
 export default function LeftSidebar() {
   const { user } = useUser();
   const firestore = useFirestore();
+  const { toast } = useToast();
+  const [isSeeding, setIsSeeding] = useState(false);
 
   const userDocRef = useMemoFirebase(() => {
     if (!firestore || !user) return null;
@@ -25,6 +29,41 @@ export default function LeftSidebar() {
   }, [firestore, user]);
 
   const { data: userProfile } = useDoc(userDocRef);
+
+  const usersCollectionRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'users');
+  }, [firestore]);
+
+  // One-time check to see if we need to seed the database
+  useEffect(() => {
+    const checkAndSeed = async () => {
+      if (firestore && !isSeeding) {
+        const q = query(usersCollectionRef, limit(1));
+        const snapshot = await getDocs(q);
+        if (snapshot.empty) {
+          setIsSeeding(true);
+          try {
+            await seedDatabase(firestore);
+            toast({
+              title: "Welcome!",
+              description: "We've added some sample data to get you started.",
+            });
+          } catch (error) {
+            console.error("Error auto-seeding database:", error);
+            toast({
+              title: "Error",
+              description: "Could not add sample data. See console for details.",
+              variant: "destructive",
+            });
+          } finally {
+            setIsSeeding(false);
+          }
+        }
+      }
+    };
+    checkAndSeed();
+  }, [firestore, toast, isSeeding, usersCollectionRef]);
 
   return (
     <aside className={cn(
