@@ -47,7 +47,7 @@ export default function ChatPanel() {
         <CardContent className="p-0 flex-grow overflow-y-auto">
           <div className="flex flex-col">
             {conversations.map(conv => (
-              <button key={conv.id} onClick={() => setSelectedConversation(conv)} className={cn("flex items-center gap-3 p-3 text-left hover:bg-muted/50", selectedConversation.id === conv.id && "bg-muted")}>
+              <button key={conv.id} onClick={() => setSelectedConversation(conv)} className={cn("flex items-center gap-3 p-3 text-left hover:bg-muted/50", selectedConversation?.id === conv.id && "bg-muted")}>
                 <Avatar className="w-12 h-12 relative">
                   <AvatarImage src={conv.avatarUrl} alt={conv.name} />
                   <AvatarFallback>{conv.name.substring(0,2)}</AvatarFallback>
