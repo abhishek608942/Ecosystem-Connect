@@ -9,6 +9,7 @@ import Image from 'next/image';
 import { MessageCircle, ThumbsUp, Share2, Bookmark, MoreHorizontal } from 'lucide-react';
 import ExpandableText from './ExpandableText';
 import CommentSection from './CommentSection';
+import { cn } from '@/lib/utils';
 
 interface Comment {
   id: number;
@@ -41,11 +42,32 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   const [isCommentSectionOpen, setIsCommentSectionOpen] = useState(false);
+  const [isLiked, setIsLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(post.likes);
+  const [isSaved, setIsSaved] = useState(false);
 
   const toggleCommentSection = () => {
     setIsCommentSectionOpen(prev => !prev);
   };
   
+  const handleLike = () => {
+    setIsLiked(prev => {
+        const newLikedState = !prev;
+        setLikeCount(currentCount => newLikedState ? currentCount + 1 : currentCount - 1);
+        return newLikedState;
+    });
+  };
+
+  const handleShare = () => {
+    // Placeholder for share functionality
+    console.log("Share button clicked for post:", post.id);
+    // In a real app, this would open a share modal/dialog
+  };
+
+  const handleSave = () => {
+    setIsSaved(prev => !prev);
+  };
+
   return (
     <Card className="w-full shadow-lg mb-4 overflow-hidden max-w-xl mx-auto">
       <CardHeader className="p-4">
@@ -84,30 +106,42 @@ export default function PostCard({ post }: PostCardProps) {
         )}
       </CardContent>
       <CardFooter className="flex flex-col items-start px-4 pt-2 pb-4">
+        {/* Likes and Comments Count */}
+        <div className="flex justify-between w-full text-xs text-muted-foreground py-2">
+          <span>{likeCount > 0 && `${likeCount} Likes`}</span>
+          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
+        </div>
+        
         {/* Action Buttons */}
         <div className="flex justify-around w-full border-y py-1">
-          <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
-            <ThumbsUp className="mr-2 h-4 w-4" /> Like
+          <Button 
+            variant="ghost" 
+            className={cn("flex-1 text-muted-foreground hover:text-primary text-sm", { "text-primary": isLiked })}
+            onClick={handleLike}
+          >
+            <ThumbsUp className={cn("mr-2 h-4 w-4", { "fill-primary": isLiked })} /> Like
           </Button>
           <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm" onClick={toggleCommentSection}>
             <MessageCircle className="mr-2 h-4 w-4" /> Comment
           </Button>
-          <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
+          <Button 
+            variant="ghost" 
+            className="flex-1 text-muted-foreground hover:text-primary text-sm"
+            onClick={handleShare}
+          >
             <Share2 className="mr-2 h-4 w-4" /> Share
           </Button>
-          <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
-            <Bookmark className="mr-2 h-4 w-4" /> Save
+          <Button 
+            variant="ghost" 
+            className={cn("flex-1 text-muted-foreground hover:text-primary text-sm", { "text-primary": isSaved })}
+            onClick={handleSave}
+          >
+            <Bookmark className={cn("mr-2 h-4 w-4", { "fill-primary": isSaved })} /> Save
           </Button>
         </div>
         
-        {/* Likes and Comments Count */}
-        <div className="flex justify-between w-full text-xs text-muted-foreground py-2">
-          <span>{post.likes > 0 && `${post.likes} Likes`}</span>
-          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
-        </div>
-
         {post.tags && post.tags.length > 0 && (
-          <div className="mt-1 flex flex-wrap gap-2 w-full">
+          <div className="mt-2 flex flex-wrap gap-2 w-full">
             {post.tags.map(tag => (
               <span key={tag} className="text-sm text-primary hover:underline cursor-pointer">#{tag}</span>
             ))}
