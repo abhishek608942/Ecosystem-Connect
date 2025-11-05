@@ -1,96 +1,101 @@
 import { Firestore, writeBatch, doc, serverTimestamp } from 'firebase/firestore';
 
+// ==========================
+// 1️⃣ Dummy Users
+// ==========================
 const users = [
-  { 
-    id: 'user001', 
-    firstName: 'John', 
-    lastName: 'Doe',
-    email: 'john.doe@example.com',
-    role: 'Developer',
-    authorTitle: 'Developer at Microsoft',
-    bio: "Passionate developer focusing on web technologies and open source. Always learning and building.",
-    imageUrl: 'https://i.pravatar.cc/150?img=11',
-    expertiseTags: ['react', 'typescript', 'nextjs', 'firebase']
+  {
+    id: "UID001",
+    firstName: "Alice",
+    lastName: "Ventura",
+    email: "alice@example.com",
+    role: "Researcher",
+    authorTitle: "Senior Analyst at Think Tank",
+    bio: "Alice specializes in sustainability and circular economy research.",
+    expertiseTags: ["Battery Recycling", "Circular Economy", "Policy"],
+    imageUrl: "https://i.pravatar.cc/150?u=UID001"
   },
-  { 
-    id: 'user002', 
-    firstName: 'Jane', 
-    lastName: 'Smith',
-    email: 'jane.smith@example.com',
-    role: 'Product Manager',
-    authorTitle: 'Product Manager at Google',
-    bio: "Building products that users love. Focused on user experience and data-driven decisions.",
-    imageUrl: 'https://i.pravatar.cc/150?img=12',
-    expertiseTags: ['productmanagement', 'ux', 'agile', 'data-analysis']
+  {
+    id: "UID002",
+    firstName: "Rahul",
+    lastName: "Mehta",
+    email: "rahul.mehta@energy.org",
+    role: "Policy Advisor",
+    authorTitle: "Advisor, Ministry of Renewable Energy",
+    bio: "Rahul works on renewable energy transition and e-mobility policy in India.",
+    expertiseTags: ["EV Policy", "Energy Transition", "Sustainability"],
+    imageUrl: "https://i.pravatar.cc/150?u=UID002"
   },
-  { 
-    id: 'user003', 
-    firstName: 'Samuel', 
-    lastName: 'Lee',
-    email: 'samuel.lee@example.com',
-    role: 'VC',
-    authorTitle: 'VC at Future Ventures',
-    bio: "Investing in the next generation of technology. Interested in AI, SaaS, and deep tech.",
-    imageUrl: 'https://i.pravatar.cc/150?img=13',
-    expertiseTags: ['venturecapital', 'ai', 'saas', 'deeptech', 'fintech']
+  {
+    id: "UID003",
+    firstName: "Sofia",
+    lastName: "Tanaka",
+    email: "sofia@biotechlab.com",
+    role: "Scientist",
+    authorTitle: "Molecular Biologist, BiotechLab Inc.",
+    bio: "Sofia leads R&D in sustainable biomaterials for industrial applications.",
+    expertiseTags: ["Biotech", "Sustainable Materials", "Innovation"],
+    imageUrl: "https://i.pravatar.cc/150?u=UID003"
   },
-  { 
-    id: 'user004', 
-    firstName: 'Deep', 
-    lastName: 'Dogra',
-    email: 'deep.dogra@example.com',
-    role: 'Mentor',
-    authorTitle: 'HR Professional // IT Recruiter',
-    bio: "Connecting talent with opportunity. Specializing in IT and non-IT recruitment.",
-    imageUrl: 'https://i.pravatar.cc/150?img=30',
-    expertiseTags: ['recruitment', 'hr', 'talentacquisition']
-  },
-  { 
-    id: 'user005', 
-    firstName: 'Madhurima', 
-    lastName: 'Banerjee',
-    email: 'madhurima.b@example.com',
-    role: 'Corporate Leader',
-    authorTitle: 'HR Manager',
-    bio: "Building effective teams and fostering a positive work culture.",
-    imageUrl: 'https://i.pravatar.cc/150?img=31',
-    expertiseTags: ['humanresources', 'management', 'culture']
+  {
+    id: "UID004",
+    firstName: "Daniel",
+    lastName: "Martinez",
+    email: "daniel@aitech.io",
+    role: "AI Engineer",
+    authorTitle: "Lead Developer at AI Tech Solutions",
+    bio: "Daniel develops AI tools for predictive analytics in climate tech.",
+    expertiseTags: ["Artificial Intelligence", "Climate Tech", "Data Science"],
+    imageUrl: "https://i.pravatar.cc/150?u=UID004"
   }
 ];
 
+// ==========================
+// 2️⃣ Dummy Posts
+// ==========================
 const posts = [
   {
     id: 'post001',
-    authorId: 'user001',
-    description: "Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) expected price in India starts from ₹1,99,999. Take a look at Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) detailed specifications and features.",
-    imageUrl: 'https://picsum.photos/seed/feed1/800/500',
-    imageHint: 'people working',
-    likes: 246,
-    commentCount: 2,
-    tags: ['lenovo', 'laptop', 'tech'],
+    authorId: "UID001",
+    description: "New insights on circular economy models for India’s EV battery recycling sector.",
+    likes: 24,
+    commentCount: 3,
+    imageUrl: "https://picsum.photos/seed/post-battery/800/500",
+    imageHint: "electric vehicle battery",
   },
   {
     id: 'post002',
-    authorId: 'user002',
-    description: "Just released a new feature for Google Maps! Now you can save your favorite parking spots. This has been a huge team effort, and I'm so proud of what we've accomplished. Check it out and let me know what you think!",
-    imageUrl: 'https://picsum.photos/seed/feed2/800/500',
-    imageHint: 'city map',
-    likes: 1024,
-    commentCount: 0,
-    tags: ['googlemaps', 'productmanagement', 'newfeature'],
+    authorId: "UID002",
+    description: "Exploring the roadmap for India’s renewable energy integration and policy reforms.",
+    likes: 42,
+    commentCount: 8,
+    imageUrl: "https://picsum.photos/seed/post-energy/800/500",
+    imageHint: "wind turbines sunset",
   },
   {
     id: 'post003',
-    authorId: 'user003',
-    description: "Excited to announce our latest investment in a revolutionary new AI startup that's changing the game in healthcare. Their technology will help doctors diagnose diseases earlier and more accurately. The future is bright!",
-    imageUrl: 'https://picsum.photos/seed/feed3/800/500',
-    imageHint: 'futuristic technology',
-    likes: 512,
-    commentCount: 0,
-    tags: ['ai', 'healthcare', 'vc'],
+    authorId: "UID003",
+    description: "Biotech innovations can redefine material sustainability for EV components.",
+    likes: 37,
+    commentCount: 5,
+    imageUrl: "https://picsum.photos/seed/post-bio/800/500",
+    imageHint: "science laboratory",
+  },
+  {
+    id: 'post004',
+    authorId: "UID004",
+    description: "AI-driven simulations for battery health monitoring and predictive recycling.",
+    likes: 55,
+    commentCount: 9,
+    imageUrl: "https://picsum.photos/seed/post-ai/800/500",
+    imageHint: "abstract artificial intelligence",
   }
 ];
 
+
+// ==========================
+// 🚀 Run Seeder
+// ==========================
 export async function seedDatabase(db: Firestore) {
     const batch = writeBatch(db);
 
@@ -106,9 +111,6 @@ export async function seedDatabase(db: Firestore) {
         batch.set(postRef, { ...post, createdAt: serverTimestamp() });
     });
     
-    // NOTE: For a full implementation, you would also seed comments as a subcollection of posts.
-    // This is omitted for simplicity in this example.
-
     await batch.commit();
-    console.log('Database seeded successfully!');
+    console.log("🎉 Firestore dummy data seeding complete!");
 }
