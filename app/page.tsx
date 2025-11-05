@@ -2,19 +2,20 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Users, Newspaper } from 'lucide-react';
 import Link from 'next/link';
-import CategoryScroller from '@/components/home/CategoryScroller';
 import CreatePostDialog from '@/components/home/CreatePostDialog';
 import LeftSidebar from '@/components/layout/LeftSidebar';
 import PostCard from '@/components/home/PostCard';
+import ContentFilter from '@/components/home/ContentFilter';
 
 
 const posts = [
   {
     id: 1,
+    type: 'post',
     author: 'John Doe',
     authorTitle: 'Developer at Microsoft',
     avatarUrl: 'https://i.pravatar.cc/150?img=11',
@@ -24,6 +25,7 @@ const posts = [
     imageHint: 'people working',
     likes: 246,
     commentCount: 64,
+    tags: ['lenovo', 'laptop', 'tech'],
     comments: [
         {
             id: 1,
@@ -47,6 +49,7 @@ const posts = [
   },
     {
     id: 2,
+    type: 'post',
     author: 'Jane Smith',
     authorTitle: 'Product Manager at Google',
     avatarUrl: 'https://i.pravatar.cc/150?img=12',
@@ -56,10 +59,12 @@ const posts = [
     imageHint: 'city map',
     likes: 1024,
     commentCount: 128,
+    tags: ['googlemaps', 'productmanagement', 'newfeature'],
     comments: []
   },
     {
     id: 3,
+    type: 'post',
     author: 'Samuel Lee',
     authorTitle: 'VC at Future Ventures',
     avatarUrl: 'https://i.pravatar.cc/150?img=13',
@@ -69,12 +74,16 @@ const posts = [
     imageHint: 'futuristic technology',
     likes: 512,
     commentCount: 32,
+    tags: ['ai', 'healthcare', 'vc'],
     comments: []
   }
 ];
 
 
 export default function Home() {
+  const [activeFilters, setActiveFilters] = useState<string[]>(['Posts']);
+
+  const filteredContent = posts.filter(post => activeFilters.includes('Posts'));
   
   return (
     <div className="flex w-full justify-center gap-8">
@@ -111,15 +120,25 @@ export default function Home() {
             {/* Create Post Trigger */}
             <CreatePostDialog />
 
-            {/* Category Scroller */}
+            {/* Content Filter */}
             <div className="w-full mb-8">
-               <CategoryScroller />
+               <ContentFilter selectedFilters={activeFilters} onFilterChange={setActiveFilters} />
             </div>
 
             {/* Feed Posts */}
-            {posts.map((post) => (
+            {filteredContent.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}
+            
+            {activeFilters.includes('Articles') && <div className="text-center py-4 text-muted-foreground">Article content would appear here.</div>}
+            {activeFilters.includes('Videos') && <div className="text-center py-4 text-muted-foreground">Video content would appear here.</div>}
+            {activeFilters.includes('Events') && <div className="text-center py-4 text-muted-foreground">Event content would appear here.</div>}
+
+            {filteredContent.length === 0 && !activeFilters.includes('Articles') && !activeFilters.includes('Videos') && !activeFilters.includes('Events') && (
+              <div className="text-center py-12 text-muted-foreground">
+                <p>No content to display for the selected filters.</p>
+              </div>
+            )}
           </div>
         </section>
       </div>
