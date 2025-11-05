@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
-import { Search, X, Send, MessageSquare, ChevronUp, ChevronDown } from 'lucide-react';
+import { Search, X, Send, MessageSquare, ChevronUp, ChevronDown, ChevronLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -26,16 +26,16 @@ const messages = [
 
 
 export default function ChatPanel() {
-  const { isChatOpen, closeChat } = useChat();
+  const { isChatOpen, toggleChat, closeChat } = useChat();
   const isMobile = useIsMobile();
   const [selectedConversation, setSelectedConversation] = React.useState(conversations[0]);
-  
+
   const ConversationList = () => (
      <div className="flex flex-col h-full">
         <CardHeader className="p-4 border-b">
           <CardTitle className="flex justify-between items-center text-xl">
             Messages
-            <Button variant="ghost" size="icon" onClick={closeChat}>
+            <Button variant="ghost" size="icon" onClick={toggleChat}>
                 {isChatOpen ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}
             </Button>
           </CardTitle>
@@ -68,7 +68,7 @@ export default function ChatPanel() {
     <div className="flex flex-col h-full bg-card">
       <CardHeader className="p-4 border-b flex-row items-center gap-3 space-y-0">
         <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedConversation(null!)}>
-            <ChevronUp className="h-5 w-5 rotate-[-90deg]" />
+            <ChevronLeft className="h-5 w-5" />
         </Button>
         <Avatar className="w-10 h-10">
             <AvatarImage src={selectedConversation.avatarUrl} alt={selectedConversation.name} />
@@ -101,16 +101,42 @@ export default function ChatPanel() {
     </div>
   );
 
-
   if (isMobile) {
-    if (!isChatOpen) return null;
-
     return (
-        <div className="fixed inset-0 bg-background z-50 h-full w-full">
-           {!selectedConversation ? <ConversationList /> : <MessageView />}
-        </div>
+      <>
+        {!isChatOpen && (
+          <Button
+            className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg z-50"
+            size="icon"
+            onClick={toggleChat}
+          >
+            <MessageSquare className="h-8 w-8" />
+          </Button>
+        )}
+        {isChatOpen && (
+           <div className="fixed inset-0 bg-background z-50 h-full w-full">
+             {!selectedConversation ? <ConversationList /> : <MessageView />}
+           </div>
+        )}
+      </>
     );
   }
   
-  return null; // The chat is now in the sidebar for desktop view
+  return (
+    <div className="fixed bottom-0 right-4 z-50">
+        {isChatOpen ? (
+             <Card className="w-[70vw] max-w-[400px] h-[500px] shadow-2xl flex flex-col">
+                {!selectedConversation ? <ConversationList /> : <MessageView />}
+             </Card>
+        ) : (
+             <Button 
+                className="w-16 h-16 rounded-full shadow-lg"
+                size="icon" 
+                onClick={toggleChat}
+            >
+                <MessageSquare className="h-8 w-8" />
+            </Button>
+        )}
+    </div>
+  );
 }
