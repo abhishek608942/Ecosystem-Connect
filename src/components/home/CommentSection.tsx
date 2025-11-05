@@ -30,7 +30,7 @@ export default function CommentSection({ comments }: CommentSectionProps) {
           <AvatarImage src="https://i.pravatar.cc/150?img=0" alt="Current User" />
           <AvatarFallback>A</AvatarFallback>
         </Avatar>
-        <div className="flex-1 relative">
+        <div className="flex-1 relative flex items-center gap-2">
             <Input placeholder="Add a comment..." className="pr-20 rounded-full" />
             <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
                 <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -41,6 +41,7 @@ export default function CommentSection({ comments }: CommentSectionProps) {
                 </Button>
             </div>
         </div>
+        <Button>Post</Button>
       </div>
       
       {/* Sort order and existing comments */}
