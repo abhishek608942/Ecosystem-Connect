@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Geist, Geist_Mono } from 'next/font/google';
@@ -32,7 +33,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
     <>
       <Header />
       <div className="flex flex-1 container mx-auto w-full">
-        <ChatPanel />
+        {/* The ChatPanel is no longer placed here */}
         <main className={cn("w-full px-4 py-8 flex flex-col", { 'hidden': isMobile && isChatOpen })}>
           {children}
         </main>

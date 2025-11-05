@@ -26,10 +26,10 @@ const messages = [
 
 
 export default function ChatPanel() {
-  const { isChatOpen, toggleChat, closeChat } = useChat();
+  const { isChatOpen, closeChat } = useChat();
   const isMobile = useIsMobile();
   const [selectedConversation, setSelectedConversation] = React.useState(conversations[0]);
-
+  
   const ConversationList = () => (
      <div className="flex flex-col h-full">
         <CardHeader className="p-4 border-b">
@@ -67,6 +67,9 @@ export default function ChatPanel() {
   const MessageView = () => (
     <div className="flex flex-col h-full bg-card">
       <CardHeader className="p-4 border-b flex-row items-center gap-3 space-y-0">
+        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedConversation(null!)}>
+            <ChevronUp className="h-5 w-5 rotate-[-90deg]" />
+        </Button>
         <Avatar className="w-10 h-10">
             <AvatarImage src={selectedConversation.avatarUrl} alt={selectedConversation.name} />
             <AvatarFallback>{selectedConversation.name.substring(0,2)}</AvatarFallback>
@@ -98,12 +101,9 @@ export default function ChatPanel() {
     </div>
   );
 
+
   if (isMobile) {
-    if (!isChatOpen) return (
-        <Button onClick={toggleChat} className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg">
-            <MessageSquare className="h-8 w-8"/>
-        </Button>
-    );
+    if (!isChatOpen) return null;
 
     return (
         <div className="fixed inset-0 bg-background z-50 h-full w-full">
@@ -112,24 +112,5 @@ export default function ChatPanel() {
     );
   }
   
-  return (
-    <div className="fixed bottom-0 right-4 z-50">
-        <Card className={cn("shadow-lg rounded-t-lg overflow-hidden transition-all duration-300", isChatOpen ? "w-[640px] h-[500px]" : "w-[320px] h-[64px]")}>
-            {isChatOpen ? (
-                <div className="flex h-full">
-                    <div className="w-[280px] border-r"><ConversationList /></div>
-                    <div className="flex-grow"><MessageView /></div>
-                </div>
-            ) : (
-                <button onClick={toggleChat} className="w-full h-full flex items-center justify-between px-4 bg-card hover:bg-muted/50">
-                    <div className='flex items-center gap-3'>
-                        <MessageSquare className='h-6 w-6 text-primary' />
-                        <p className="font-semibold">Messaging</p>
-                    </div>
-                    <ChevronUp className="h-5 w-5 text-muted-foreground"/>
-                </button>
-            )}
-        </Card>
-    </div>
-  );
+  return null; // The chat is now in the sidebar for desktop view
 }

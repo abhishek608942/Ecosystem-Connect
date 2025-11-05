@@ -34,7 +34,7 @@ export default function Header() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
-  const { toggleChat } = useChat();
+  const { openChat } = useChat();
 
   const handleSignOut = async () => {
     if (auth) {
@@ -77,7 +77,7 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         <div className="md:hidden flex items-center gap-2">
-           <Button variant="ghost" size="icon" onClick={toggleChat}>
+           <Button variant="ghost" size="icon" onClick={openChat}>
               <MessageSquare className="h-6 w-6" />
               <span className="sr-only">Toggle Chat</span>
            </Button>
