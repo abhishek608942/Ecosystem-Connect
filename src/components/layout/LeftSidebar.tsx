@@ -12,13 +12,13 @@ import { cn } from '@/lib/utils';
 import React, { useEffect, useState } from 'react';
 import { useUser } from '@/firebase';
 import { useDoc, useMemoFirebase } from '@/firebase';
-import { doc, getDoc } from 'firebase/firestore';
+import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import { seedDatabase } from '@/lib/seed';
 import { useToast } from '@/hooks/use-toast';
 
 // Use a flag in sessionStorage to ensure seeding only happens once per session.
-const SEEDING_FLAG = 'database_seeded';
+const SEEDING_FLAG = 'database_seeded_v2';
 
 export default function LeftSidebar() {
   const { user } = useUser();
@@ -38,22 +38,19 @@ export default function LeftSidebar() {
     const checkAndSeed = async () => {
       // Check session storage flag first to prevent re-seeding in the same session.
       if (firestore && !isSeeding && !sessionStorage.getItem(SEEDING_FLAG)) {
-        // To be absolutely sure, check if the first dummy user exists.
-        // If not, we assume the database is empty or has been cleared.
-        const firstUserRef = doc(firestore, 'users', 'UID001');
-        const userSnapshot = await getDoc(firstUserRef);
-
-        if (!userSnapshot.exists()) {
           setIsSeeding(true);
+          sessionStorage.setItem(SEEDING_FLAG, 'true'); // Set the flag immediately to prevent race conditions
           try {
             await seedDatabase(firestore);
-            sessionStorage.setItem(SEEDING_FLAG, 'true'); // Set the flag
             toast({
               title: "Welcome!",
               description: "We've added some sample data to get you started.",
             });
+             // Force a reload to ensure all components fetch the new data
+            window.location.reload();
           } catch (error) {
             console.error("Error auto-seeding database:", error);
+            sessionStorage.removeItem(SEEDING_FLAG); // Clear flag on error to allow retry
             toast({
               title: "Error",
               description: "Could not add sample data. See console for details.",
@@ -62,10 +59,6 @@ export default function LeftSidebar() {
           } finally {
             setIsSeeding(false);
           }
-        } else {
-            // If the user exists, we assume it's seeded. Set the flag.
-            sessionStorage.setItem(SEEDING_FLAG, 'true');
-        }
       }
     };
     checkAndSeed();

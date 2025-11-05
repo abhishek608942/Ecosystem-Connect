@@ -14,7 +14,7 @@ const users = [
     authorTitle: "Senior Analyst at Global Sustainability Think Tank",
     bio: "Alice specializes in sustainable policy frameworks and circular economy systems.",
     expertiseTags: ["Battery Recycling", "Circular Economy", "Policy Advisory"],
-    imageUrl: "https://images.unsplash.com/photo-1761764445271-fc9758a18a51?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
+    imageUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=687"
   },
   {
     id: "UID002",
@@ -25,7 +25,7 @@ const users = [
     authorTitle: "Founder & CEO at GreenMobility",
     bio: "Ravi leads GreenMobility, a startup focused on electric vehicle battery reuse and data solutions.",
     expertiseTags: ["EV Batteries", "Second Life", "Innovation"],
-    imageUrl: "https://images.unsplash.com/photo-1761764445271-fc9758a18a51?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
+    imageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=687"
   },
   {
     id: "UID003",
@@ -36,7 +36,7 @@ const users = [
     authorTitle: "Policy Officer, Ministry of New & Renewable Energy",
     bio: "Maya works on regulatory frameworks supporting clean mobility and recycling innovation.",
     expertiseTags: ["Policy", "Battery Recycling", "Sustainability"],
-    imageUrl: "https://images.unsplash.com/photo-1761764445271-fc9758a18a51?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
+    imageUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=761"
   }
 ];
 
@@ -47,8 +47,8 @@ const posts = [
   {
     id: "POST001",
     authorId: "UID001",
-    description: "Exploring India's EV battery recycling potential through policy innovation.",
-    imageUrl: "https://firebasestorage.googleapis.com/v0/b/ecosystem-connect.appspot.com/o/posts%2Fbattery_recycling.jpg?alt=media",
+    description: "Exploring India's EV battery recycling potential through policy innovation. A deep dive into the regulatory landscape and the opportunities for circular economy business models.",
+    imageUrl: "https://images.unsplash.com/photo-1627993262130-f9824637ac46?q=80&w=1770",
     imageHint: "battery recycling",
     likes: 32,
     commentCount: 2,
@@ -57,8 +57,8 @@ const posts = [
   {
     id: "POST002",
     authorId: "UID002",
-    description: "Second-life applications of EV batteries are the future of energy storage in India!",
-    imageUrl: "https://images.unsplash.com/photo-1612102163363-7a6b1e5d2efc?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    description: "Second-life applications of EV batteries are the future of energy storage in India! Our latest pilot project shows promising results for grid stabilization and renewable energy integration.",
+    imageUrl: "https://images.unsplash.com/photo-1612102163363-7a6b1e5d2efc?q=80&w=1974",
     imageHint: "energy storage batteries",
     likes: 45,
     commentCount: 0,
