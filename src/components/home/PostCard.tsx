@@ -51,11 +51,9 @@ export default function PostCard({ post }: PostCardProps) {
   };
   
   const handleLike = () => {
-    setIsLiked(prev => {
-        const newLikedState = !prev;
-        setLikeCount(currentCount => newLikedState ? currentCount + 1 : currentCount - 1);
-        return newLikedState;
-    });
+    const newLikedState = !isLiked;
+    setIsLiked(newLikedState);
+    setLikeCount(currentCount => newLikedState ? currentCount + 1 : currentCount - 1);
   };
 
   const handleShare = () => {
