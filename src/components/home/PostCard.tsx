@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { MessageCircle, ThumbsUp, Share2, Bookmark, MoreHorizontal } from 'lucide-react';
 import ExpandableText from './ExpandableText';
 import CommentSection from './CommentSection';
+import { useChat } from '@/hooks/useChat';
 
 interface Comment {
   id: number;
@@ -39,7 +40,7 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   const [isCommentSectionOpen, setIsCommentSectionOpen] = useState(false);
-
+  
   return (
     <Card className="w-full shadow-lg mb-4 overflow-hidden max-w-xl mx-auto">
       <CardHeader className="p-4">
@@ -78,8 +79,8 @@ export default function PostCard({ post }: PostCardProps) {
         {/* Likes and Comments Count */}
         <div className="w-full pt-2 space-y-2">
           <div className="flex justify-between w-full text-xs text-muted-foreground">
-            <span>{post.likes} Likes</span>
-            <span>{post.commentCount} Comments</span>
+            <span>{post.likes > 0 && `${post.likes} Likes`}</span>
+            <span>{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
           </div>
         </div>
 
