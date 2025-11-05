@@ -44,7 +44,7 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-card shadow-md sticky top-0 z-50">
+    <header className="bg-card shadow-md sticky top-0 z-40">
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
         <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary">
           <Rocket className="h-7 w-7" />
@@ -61,10 +61,6 @@ export default function Header() {
               </Link>
             </Button>
           ))}
-           <Button variant="ghost" onClick={toggleChat}>
-              <MessageSquare className="mr-2 h-4 w-4" />
-              Messages
-            </Button>
           {!isUserLoading &&
             (user ? (
               <Button variant="outline" onClick={handleSignOut}>
@@ -80,7 +76,11 @@ export default function Header() {
         </nav>
 
         {/* Mobile Navigation */}
-        <div className="md:hidden">
+        <div className="md:hidden flex items-center gap-2">
+           <Button variant="ghost" size="icon" onClick={toggleChat}>
+              <MessageSquare className="h-6 w-6" />
+              <span className="sr-only">Toggle Chat</span>
+           </Button>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon">
@@ -110,10 +110,6 @@ export default function Header() {
                     </Link>
                   </Button>
                 ))}
-                 <Button variant="ghost" onClick={toggleChat} className="w-full justify-start">
-                    <MessageSquare className="mr-2 h-4 w-4" />
-                    Messages
-                  </Button>
                  <div className="border-t pt-4 mt-4">
                   {!isUserLoading &&
                     (user ? (

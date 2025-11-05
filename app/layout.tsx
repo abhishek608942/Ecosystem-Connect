@@ -1,4 +1,5 @@
 
+
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
@@ -36,11 +37,11 @@ export default function RootLayout({
           <ChatProvider>
             <Header />
             <div className="flex flex-1 container mx-auto w-full">
-              <ChatPanel />
               <AppContent>
                 {children}
               </AppContent>
             </div>
+            <ChatPanel />
             <Toaster />
             <footer className="bg-muted text-muted-foreground py-6 text-center">
               <div className="container mx-auto px-4">

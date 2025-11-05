@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
-import { Search, X, Send } from 'lucide-react';
+import { Search, X, Send, MessageSquare, ChevronUp, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -26,12 +26,22 @@ const messages = [
 
 
 export default function ChatPanel() {
-  const { isChatOpen, closeChat } = useChat();
+  const { isChatOpen, toggleChat, closeChat } = useChat();
   const isMobile = useIsMobile();
   const [selectedConversation, setSelectedConversation] = React.useState(conversations[0]);
 
-  if (!isChatOpen) {
-    return null;
+  if (isMobile) {
+    if (!isChatOpen) return (
+        <Button onClick={toggleChat} className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg">
+            <MessageSquare className="h-8 w-8"/>
+        </Button>
+    );
+
+    return (
+        <div className="fixed inset-0 bg-background z-50 h-full w-full">
+           {!selectedConversation ? <ConversationList /> : <MessageView />}
+        </div>
+    );
   }
   
   const ConversationList = () => (
@@ -39,7 +49,9 @@ export default function ChatPanel() {
         <CardHeader className="p-4 border-b">
           <CardTitle className="flex justify-between items-center text-xl">
             Messages
-            {isMobile && <Button variant="ghost" size="icon" onClick={closeChat}><X className="h-5 w-5" /></Button>}
+            <Button variant="ghost" size="icon" onClick={closeChat}>
+                {isChatOpen ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}
+            </Button>
           </CardTitle>
           <div className="relative mt-2">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -67,9 +79,8 @@ export default function ChatPanel() {
   );
 
   const MessageView = () => (
-    <div className={cn("flex-col h-full bg-card", isMobile ? "flex" : "hidden md:flex")}>
+    <div className="flex flex-col h-full bg-card">
       <CardHeader className="p-4 border-b flex-row items-center gap-3 space-y-0">
-         {isMobile && <Button variant="ghost" size="icon" onClick={() => setSelectedConversation(undefined as any)}>&lt;</Button>}
         <Avatar className="w-10 h-10">
             <AvatarImage src={selectedConversation.avatarUrl} alt={selectedConversation.name} />
             <AvatarFallback>{selectedConversation.name.substring(0,2)}</AvatarFallback>
@@ -101,30 +112,25 @@ export default function ChatPanel() {
     </div>
   );
 
-  const containerClasses = isMobile
-    ? "fixed inset-0 bg-background z-50 h-full w-full"
-    : "sticky top-[69px] h-[calc(100vh-69px)] w-0 md:w-[280px] xl:w-[320px] flex-shrink-0 md:block p-4 space-y-6 overflow-y-auto border-r";
-
-  if (isMobile) {
-    return (
-        <div className={containerClasses}>
-           {!selectedConversation ? <ConversationList /> : <MessageView />}
-        </div>
-    )
-  }
 
   return (
-    <aside className={cn("sticky top-[69px] h-[calc(100vh-69px)] flex-shrink-0 hidden md:flex", isChatOpen ? "w-[640px] xl:w-[720px] p-4 gap-4" : "w-0")}>
-       <div className="w-[280px] xl:w-[320px] flex-shrink-0">
-         <Card className="h-full">
-            <ConversationList />
-         </Card>
-       </div>
-       <div className="flex-grow">
-          <Card className="h-full">
-            <MessageView />
-          </Card>
-       </div>
-    </aside>
+    <div className="fixed bottom-0 right-4 z-50">
+        <Card className={cn("shadow-lg rounded-t-lg overflow-hidden transition-all duration-300", isChatOpen ? "w-[640px] h-[500px]" : "w-[320px] h-[64px]")}>
+            {isChatOpen ? (
+                <div className="flex h-full">
+                    <div className="w-[280px] border-r"><ConversationList /></div>
+                    <div className="flex-grow"><MessageView /></div>
+                </div>
+            ) : (
+                <button onClick={toggleChat} className="w-full h-full flex items-center justify-between px-4 bg-card hover:bg-muted/50">
+                    <div className='flex items-center gap-3'>
+                        <MessageSquare className='h-6 w-6 text-primary' />
+                        <p className="font-semibold">Messaging</p>
+                    </div>
+                    <ChevronUp className="h-5 w-5 text-muted-foreground"/>
+                </button>
+            )}
+        </Card>
+    </div>
   );
 }

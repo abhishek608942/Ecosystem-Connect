@@ -10,11 +10,13 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
   const isMobile = useIsMobile();
   
   if (isMobile && isChatOpen) {
-    return null; // Hide main content on mobile when chat is open
+    // On mobile, the chat takes over the screen, so we can hide the main content.
+    // The chat component itself will handle being displayed.
+    return null;
   }
 
   return (
-    <main className="w-full px-4 py-8 flex flex-col">
+    <main className="w-full px-4 py-8 flex flex-col flex-grow">
       {children}
     </main>
   );
