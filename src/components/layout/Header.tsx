@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -14,9 +15,11 @@ import {
   Newspaper,
   LayoutDashboard,
   Flame,
+  MessageSquare,
 } from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
+import { useChat } from '@/hooks/useChat';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -31,6 +34,7 @@ export default function Header() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const { toggleChat } = useChat();
 
   const handleSignOut = async () => {
     if (auth) {
@@ -57,6 +61,10 @@ export default function Header() {
               </Link>
             </Button>
           ))}
+           <Button variant="ghost" onClick={toggleChat}>
+              <MessageSquare className="mr-2 h-4 w-4" />
+              Messages
+            </Button>
           {!isUserLoading &&
             (user ? (
               <Button variant="outline" onClick={handleSignOut}>
@@ -102,6 +110,10 @@ export default function Header() {
                     </Link>
                   </Button>
                 ))}
+                 <Button variant="ghost" onClick={toggleChat} className="w-full justify-start">
+                    <MessageSquare className="mr-2 h-4 w-4" />
+                    Messages
+                  </Button>
                  <div className="border-t pt-4 mt-4">
                   {!isUserLoading &&
                     (user ? (
