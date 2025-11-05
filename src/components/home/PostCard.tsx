@@ -84,14 +84,8 @@ export default function PostCard({ post }: PostCardProps) {
         )}
       </CardContent>
       <CardFooter className="flex flex-col items-start px-4 pt-2 pb-4">
-        {/* Likes and Comments Count */}
-        <div className="flex justify-between w-full text-xs text-muted-foreground py-2">
-          <span>{post.likes > 0 && `${post.likes} Likes`}</span>
-          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
-        </div>
-        
         {/* Action Buttons */}
-        <div className="flex justify-around w-full border-t py-1">
+        <div className="flex justify-around w-full border-y py-1">
           <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
             <ThumbsUp className="mr-2 h-4 w-4" /> Like
           </Button>
@@ -105,9 +99,15 @@ export default function PostCard({ post }: PostCardProps) {
             <Bookmark className="mr-2 h-4 w-4" /> Save
           </Button>
         </div>
+        
+        {/* Likes and Comments Count */}
+        <div className="flex justify-between w-full text-xs text-muted-foreground py-2">
+          <span>{post.likes > 0 && `${post.likes} Likes`}</span>
+          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
+        </div>
 
         {post.tags && post.tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-2 w-full pt-2">
+          <div className="mt-1 flex flex-wrap gap-2 w-full">
             {post.tags.map(tag => (
               <span key={tag} className="text-sm text-primary hover:underline cursor-pointer">#{tag}</span>
             ))}
