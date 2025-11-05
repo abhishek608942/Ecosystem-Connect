@@ -1,3 +1,4 @@
+
 import { Firestore, writeBatch, doc, serverTimestamp } from 'firebase/firestore';
 
 // ==========================
@@ -92,6 +93,44 @@ const posts = [
   }
 ];
 
+// ==========================
+// 3️⃣ Dummy Chats (for future use)
+// ==========================
+const chats = [
+    {
+      chatId: "CHAT001",
+      participants: ["UID001", "UID002"],
+      messages: [
+        {
+          senderId: "UID001",
+          text: "Hey Rahul, I loved your post on EV policy!",
+          timestamp: new Date(Date.now() - 1000 * 60 * 5) // 5 minutes ago
+        },
+        {
+          senderId: "UID002",
+          text: "Thanks Alice! We should collaborate on a white paper soon.",
+          timestamp: new Date(Date.now() - 1000 * 60 * 3) // 3 minutes ago
+        }
+      ]
+    },
+    {
+      chatId: "CHAT002",
+      participants: ["UID003", "UID004"],
+      messages: [
+        {
+          senderId: "UID003",
+          text: "Daniel, can AI improve material recovery prediction?",
+          timestamp: new Date(Date.now() - 1000 * 60 * 10) // 10 minutes ago
+        },
+        {
+          senderId: "UID004",
+          text: "Absolutely! We can train models using recycling datasets.",
+          timestamp: new Date(Date.now() - 1000 * 60 * 8) // 8 minutes ago
+        }
+      ]
+    }
+  ];
+
 
 // ==========================
 // 🚀 Run Seeder
@@ -109,6 +148,16 @@ export async function seedDatabase(db: Firestore) {
     posts.forEach(post => {
         const postRef = doc(db, 'posts', post.id);
         batch.set(postRef, { ...post, createdAt: serverTimestamp() });
+    });
+    
+    // Seed chats
+    chats.forEach(chat => {
+        const chatRef = doc(db, 'chats', chat.chatId);
+        batch.set(chatRef, { participants: chat.participants });
+        chat.messages.forEach(message => {
+            const messageRef = doc(collection(db, 'chats', chat.chatId, 'messages'));
+            batch.set(messageRef, message);
+        })
     });
     
     await batch.commit();
