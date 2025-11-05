@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -15,9 +14,11 @@ import {
   Newspaper,
   LayoutDashboard,
   Flame,
+  Search,
 } from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
+import { Input } from '@/components/ui/input';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -42,16 +43,25 @@ export default function Header() {
 
   return (
     <header className="bg-card shadow-md sticky top-0 z-40">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
         <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary">
           <Rocket className="h-7 w-7" />
-          Ecosystem Connect
+          <span className="hidden sm:inline">Ecosystem Connect</span>
         </Link>
 
+        {/* Search Bar */}
+        <div className="relative flex-1 max-w-sm lg:max-w-md mx-4">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input
+            placeholder="Search..."
+            className="pl-10 h-9"
+          />
+        </div>
+
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-2 items-center">
+        <nav className="hidden md:flex gap-1 items-center">
           {navLinks.map((link) => (
-            <Button key={link.href} variant={pathname === link.href ? 'default' : 'ghost'} asChild>
+            <Button key={link.href} variant={pathname === link.href ? 'default' : 'ghost'} asChild size="sm">
               <Link href={link.href}>
                 <link.icon className="mr-2 h-4 w-4" />
                 {link.label}
@@ -60,11 +70,11 @@ export default function Header() {
           ))}
           {!isUserLoading &&
             (user ? (
-              <Button variant="outline" onClick={handleSignOut}>
+              <Button variant="outline" onClick={handleSignOut} size="sm">
                 <LogOut className="mr-2 h-4 w-4" /> Sign Out
               </Button>
             ) : (
-              <Button asChild>
+              <Button asChild size="sm">
                 <Link href="/login">
                   <LogIn className="mr-2 h-4 w-4" /> Login
                 </Link>
