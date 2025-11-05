@@ -11,11 +11,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cn } from '@/lib/utils';
 import React, { useEffect, useState } from 'react';
 import { useUser } from '@/firebase';
-import { useDoc, useCollection, useMemoFirebase } from '@/firebase';
-import { doc, collection, getDocs, limit, query } from 'firebase/firestore';
+import { useDoc, useMemoFirebase } from '@/firebase';
+import { doc, getDoc } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import { seedDatabase } from '@/lib/seed';
 import { useToast } from '@/hooks/use-toast';
+
+// Use a flag in sessionStorage to ensure seeding only happens once per session.
+const SEEDING_FLAG = 'database_seeded';
 
 export default function LeftSidebar() {
   const { user } = useUser();
@@ -30,21 +33,21 @@ export default function LeftSidebar() {
 
   const { data: userProfile } = useDoc(userDocRef);
 
-  const usersCollectionRef = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return collection(firestore, 'users');
-  }, [firestore]);
-
   // One-time check to see if we need to seed the database
   useEffect(() => {
     const checkAndSeed = async () => {
-      if (firestore && !isSeeding) {
-        const q = query(usersCollectionRef, limit(1));
-        const snapshot = await getDocs(q);
-        if (snapshot.empty) {
+      // Check session storage flag first to prevent re-seeding in the same session.
+      if (firestore && !isSeeding && !sessionStorage.getItem(SEEDING_FLAG)) {
+        // To be absolutely sure, check if the first dummy user exists.
+        // If not, we assume the database is empty or has been cleared.
+        const firstUserRef = doc(firestore, 'users', 'UID001');
+        const userSnapshot = await getDoc(firstUserRef);
+
+        if (!userSnapshot.exists()) {
           setIsSeeding(true);
           try {
             await seedDatabase(firestore);
+            sessionStorage.setItem(SEEDING_FLAG, 'true'); // Set the flag
             toast({
               title: "Welcome!",
               description: "We've added some sample data to get you started.",
@@ -59,11 +62,14 @@ export default function LeftSidebar() {
           } finally {
             setIsSeeding(false);
           }
+        } else {
+            // If the user exists, we assume it's seeded. Set the flag.
+            sessionStorage.setItem(SEEDING_FLAG, 'true');
         }
       }
     };
     checkAndSeed();
-  }, [firestore, toast, isSeeding, usersCollectionRef]);
+  }, [firestore, toast, isSeeding]);
 
   return (
     <aside className={cn(
