@@ -103,11 +103,6 @@ export default function Header() {
                   <LogIn className="mr-2 h-4 w-4" /> Login
                 </Link>
             </Button>
-             <Button asChild variant="secondary" size="sm" className="hidden sm:flex">
-                <Link href="/signup">
-                  <UserPlus className="mr-2 h-4 w-4" /> Sign Up
-                </Link>
-            </Button>
         </div>
     );
   };
@@ -224,11 +219,6 @@ export default function Header() {
                         <Button asChild className="w-full justify-start mb-2">
                           <Link href="/login">
                             <LogIn className="mr-2 h-4 w-4" /> Login
-                          </Link>
-                        </Button>
-                        <Button asChild variant="secondary" className="w-full justify-start">
-                          <Link href="/signup">
-                            <UserPlus className="mr-2 h-4 w-4" /> Sign Up
                           </Link>
                         </Button>
                       </>
