@@ -25,6 +25,8 @@ import {
   Search,
   User as UserIcon,
   ChevronDown,
+  Settings,
+  HelpCircle,
 } from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
@@ -36,7 +38,6 @@ const navLinks = [
   { href: '/startups-funding-pitch', label: 'PitchCircle', icon: Flame },
   { href: '/directory', label: 'Directory', icon: Users },
   { href: '/newsfeed', label: 'Newsfeed', icon: Newspaper },
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
 ];
 
 export default function Header() {
@@ -84,16 +85,18 @@ export default function Header() {
                 <span>Dashboard</span>
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href={`/profile/${user.uid}`}>
-                <UserIcon className="mr-2 h-4 w-4" />
-                <span>Profile</span>
-              </Link>
+            <DropdownMenuItem>
+              <Settings className="mr-2 h-4 w-4" />
+              <span>Settings</span>
+            </DropdownMenuItem>
+             <DropdownMenuItem>
+              <HelpCircle className="mr-2 h-4 w-4" />
+              <span>Help</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleSignOut}>
               <LogOut className="mr-2 h-4 w-4" />
-              <span>Sign Out</span>
+              <span>Logout</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
