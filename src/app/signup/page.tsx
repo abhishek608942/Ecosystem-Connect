@@ -15,14 +15,13 @@ import {
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
-import { useAuth, useFirestore, useUser } from '@/firebase';
+import { useAuth, useFirestore, useUser, setDocumentNonBlocking } from '@/firebase';
 import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { UserPlus } from 'lucide-react';
 import { User } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
-import { addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 
 const formSchema = z.object({
@@ -37,16 +36,6 @@ type FormData = z.infer<typeof formSchema>;
 async function createUserProfile(firestore: any, user: User, data: FormData) {
     if (!firestore || !user) return;
 
-    const userProfileRef = doc(firestore, `userProfiles`, user.uid);
-    const userProfileData = {
-        id: user.uid,
-        userId: user.uid,
-        bio: "Welcome to Ecosystem Connect! Please update your bio.",
-        contactInformation: user.email,
-        expertiseTags: ["new-user"]
-    };
-    setDocumentNonBlocking(userProfileRef, userProfileData, { merge: true });
-
     const userRef = doc(firestore, 'users', user.uid);
     const userData = {
         id: user.uid,
@@ -54,7 +43,8 @@ async function createUserProfile(firestore: any, user: User, data: FormData) {
         firstName: data.firstName,
         lastName: data.lastName,
         role: "Startup", // Default role
-        profileId: user.uid,
+        bio: "Welcome to Ecosystem Connect! Please update your bio.",
+        imageUrl: `https://i.pravatar.cc/150?u=${user.uid}`
     };
     setDocumentNonBlocking(userRef, userData, { merge: true });
 }
@@ -88,6 +78,8 @@ export default function SignupPage() {
         router.push('/dashboard');
       });
     } else if (!isUserLoading && user && !formData) {
+      // If user is already logged in but didn't come from the form,
+      // still redirect them.
       router.push('/dashboard');
     }
   }, [user, isUserLoading, router, firestore, formData]);

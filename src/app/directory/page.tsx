@@ -1,45 +1,99 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { mockProfiles, type Profile } from '@/data/profiles';
-import ProfileCard from '@/components/directory/ProfileCard';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Search, Filter, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, where, or, and } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 const roles = ['All Roles', 'VC', 'Startup', 'Mentor', 'Legal Expert', 'Academician'];
 const domains = ['All Domains', 'Fintech', 'SaaS', 'AI', 'Healthcare', 'Product Management', 'Marketing', 'Corporate Law', 'IP Law', 'Computer Science', 'Ethics in AI', 'Sustainability', 'CleanTech', 'Developer Tools', 'DevOps', 'Business Development', 'Sales', 'Consultant'];
 
 
+const UserProfileCard = ({ profile }: { profile: any }) => {
+  const profileName = `${profile.firstName} ${profile.lastName}`;
+  const fallback = (profile.firstName?.[0] ?? '') + (profile.lastName?.[0] ?? '');
+  
+  return (
+    <Card className="flex flex-col h-full shadow-lg hover:shadow-xl transition-shadow duration-300">
+       <CardHeader>
+        <div className="flex items-center space-x-4">
+          <Avatar className="w-16 h-16 border-2 border-primary">
+            <AvatarImage src={profile.imageUrl} alt={profileName} data-ai-hint="profile picture" />
+            <AvatarFallback>{fallback.toUpperCase()}</AvatarFallback>
+          </Avatar>
+          <div>
+            <CardTitle className="text-lg">{profileName}</CardTitle>
+            <p className="text-sm text-primary font-medium">{profile.role}</p>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent className="flex-grow space-y-3 text-sm">
+        <p className="text-muted-foreground line-clamp-2 h-10">{profile.bio}</p>
+        
+        {profile.expertiseTags && profile.expertiseTags.length > 0 && (
+          <div className="space-y-1">
+            <h4 className="font-semibold text-xs uppercase text-muted-foreground">Expertise:</h4>
+            <div className="flex flex-wrap gap-1">
+              {profile.expertiseTags.slice(0, 3).map((tag: string) => (
+                <Badge key={tag} variant="outline">{tag}</Badge>
+              ))}
+            </div>
+          </div>
+        )}
+      </CardContent>
+      <CardFooter className="p-2 bg-muted/50">
+        <Button size="sm" asChild className="w-full">
+          <Link href={`/profile/${profile.id}`}>View Profile</Link>
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+
 export default function DirectoryPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRole, setSelectedRole] = useState('All Roles');
-  const [selectedDomain, setSelectedDomain] = useState('All Domains');
-  const [isFiltered, setIsFiltered] = useState(false);
+  const [selectedDomain, setSelectedDomain] = useState('All Domains'); // This state is kept for UI, but filtering logic will be based on expertiseTags for now.
+  const firestore = useFirestore();
 
-  const filteredProfiles = useMemo(() => {
-    const hasActiveFilters = searchTerm !== '' || selectedRole !== 'All Roles' || selectedDomain !== 'All Domains';
-    setIsFiltered(hasActiveFilters);
-
-    if (!hasActiveFilters) {
-      return []; // Don't show any profiles by default if no filters are applied
+  const usersRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    
+    const filters = [];
+    if (selectedRole !== 'All Roles') {
+      filters.push(where('role', '==', selectedRole));
+    }
+    if (searchTerm) {
+        // Simple search for now, can be expanded. Firestore doesn't support full text search natively.
+        // This searches for an exact match on a tag. A more advanced search may need a 3rd party service like Algolia.
+        filters.push(
+            or(
+                where('expertiseTags', 'array-contains', searchTerm),
+                // Note: Firestore doesn't support case-insensitive search or partial string matches on fields in queries like this.
+                // A more robust search would require a different data structure or a dedicated search service.
+            )
+        );
+    }
+    
+    if (filters.length > 0) {
+        return query(collection(firestore, 'users'), and(...filters));
     }
 
-    return mockProfiles.filter((profile) => {
-      const matchesSearchTerm =
-        profile.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        profile.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        profile.expertiseTags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-      
-      const matchesRole = selectedRole === 'All Roles' || profile.role === selectedRole;
-      
-      const matchesDomain = selectedDomain === 'All Domains' || profile.domain.includes(selectedDomain);
+    // By default, fetch all users if no filters are applied
+    return collection(firestore, 'users');
 
-      return matchesSearchTerm && matchesRole && matchesDomain;
-    });
-  }, [searchTerm, selectedRole, selectedDomain]);
+  }, [firestore, searchTerm, selectedRole]);
+
+  const { data: profiles, isLoading } = useCollection(usersRef);
 
   const clearFilters = () => {
     setSearchTerm('');
@@ -52,6 +106,8 @@ export default function DirectoryPage() {
     selectedRole !== 'All Roles',
     selectedDomain !== 'All Domains',
   ].filter(Boolean).length;
+  
+  const showResults = searchTerm !== '' || selectedRole !== 'All Roles' || selectedDomain !== 'All Domains';
 
   return (
     <div className="flex flex-col space-y-8">
@@ -71,13 +127,13 @@ export default function DirectoryPage() {
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
           <div className="space-y-1">
-            <label htmlFor="search" className="text-sm font-medium">Search</label>
+            <label htmlFor="search" className="text-sm font-medium">Search by Tag</label>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 id="search"
                 type="text"
-                placeholder="Search by name, expertise..."
+                placeholder="Search by expertise tag..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -100,17 +156,17 @@ export default function DirectoryPage() {
             </Select>
           </div>
           <div className="space-y-1">
-            <label htmlFor="domain-select" className="text-sm font-medium">Domain</label>
-            <Select value={selectedDomain} onValueChange={setSelectedDomain}>
-              <SelectTrigger id="domain-select">
-                <SelectValue placeholder="Select domain" />
-              </SelectTrigger>
-              <SelectContent>
-                {domains.map((domain) => (
-                  <SelectItem key={domain} value={domain}>{domain}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+             <label htmlFor="domain-select" className="text-sm font-medium">Domain (Coming Soon)</label>
+              <Select value={selectedDomain} onValueChange={setSelectedDomain} disabled>
+                <SelectTrigger id="domain-select">
+                  <SelectValue placeholder="Select domain" />
+                </SelectTrigger>
+                <SelectContent>
+                  {domains.map((domain) => (
+                    <SelectItem key={domain} value={domain}>{domain}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
           </div>
           {activeFiltersCount > 0 && (
              <Button variant="ghost" onClick={clearFilters} className="md:col-start-3 text-sm text-muted-foreground flex items-center justify-center md:justify-start">
@@ -119,37 +175,28 @@ export default function DirectoryPage() {
           )}
         </CardContent>
       </Card>
-
-      {isFiltered ? (
-        filteredProfiles.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredProfiles.map((profile) => (
-              <ProfileCard key={profile.id} profile={profile} />
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-12">
-            <Users className="mx-auto h-12 w-12 text-muted-foreground" />
-            <h3 className="mt-2 text-xl font-semibold">No Profiles Found</h3>
-            <p className="mt-1 text-muted-foreground">Try adjusting your search or filters.</p>
-          </div>
-        )
-      ) : (
-        roles.slice(1).map((role) => (
-          <div key={role} className="space-y-4">
-            <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-semibold tracking-tight">{role}s</h2>
-              <Button variant="link" className="p-0" onClick={() => { setSelectedRole(role); setSearchTerm(''); setSelectedDomain('All Domains'); }}>
-                View All {role}s
-              </Button>
-            </div>
+      
+      {isLoading ? (
+        <div className="text-center py-12">Loading...</div>
+      ) : showResults ? (
+          profiles && profiles.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {mockProfiles.filter(p => p.role === role).slice(0, 4).map((profile) => (
-                <ProfileCard key={profile.id} profile={profile} />
+              {profiles.map((profile) => (
+                <UserProfileCard key={profile.id} profile={profile} />
               ))}
             </div>
-          </div>
-        ))
+          ) : (
+            <div className="text-center py-12">
+              <Users className="mx-auto h-12 w-12 text-muted-foreground" />
+              <h3 className="mt-2 text-xl font-semibold">No Profiles Found</h3>
+              <p className="mt-1 text-muted-foreground">Try adjusting your search or filters.</p>
+            </div>
+          )
+      ) : (
+        <div className="text-center py-12">
+          <h3 className="text-xl font-semibold">Start your search</h3>
+          <p className="mt-1 text-muted-foreground">Use the filters above to find people in the ecosystem.</p>
+        </div>
       )}
     </div>
  );

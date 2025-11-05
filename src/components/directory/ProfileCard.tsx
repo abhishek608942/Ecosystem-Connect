@@ -20,6 +20,7 @@ const roleIcons: Record<string, React.ElementType> = {
 
 export default function ProfileCard({ profile }: ProfileCardProps) {
   const RoleIcon = roleIcons[profile.role] || Briefcase;
+  const profileLink = profile.id ? `/profile/${profile.id}` : '#';
 
   return (
     <Card className="flex flex-col h-full shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out transform hover:-translate-y-1 w-full max-w-xs mx-auto border-t-4 border-primary rounded-b-lg rounded-t-xl">
@@ -62,7 +63,7 @@ export default function ProfileCard({ profile }: ProfileCardProps) {
       </CardContent>
       <CardFooter className="grid grid-cols-2 gap-2 p-2 bg-muted/30">
         <Button size="sm" asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
-          <Link href={`/profile/${profile.id}`}>View Profile</Link>
+          <Link href={profileLink}>View Profile</Link>
         </Button>
         {profile.contact && (
           <Button variant="secondary" size="sm" asChild className="w-full">

@@ -1,266 +1,59 @@
 {
-  "entities": {
-    "NewsfeedItem": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "NewsfeedItem",
-      "type": "object",
-      "description": "Represents an item in the newsfeed, such as an update, insight, funding alert, or policy update.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Newsfeed item."
-        },
-        "title": {
-          "type": "string",
-          "description": "Title of the newsfeed item."
-        },
-        "content": {
-          "type": "string",
-          "description": "The main content of the newsfeed item."
-        },
-        "authorId": {
-          "type": "string",
-          "description": "Reference to the User who created the newsfeed item. (Relationship: User 1:N NewsfeedItem)"
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the newsfeed item was created.",
-          "format": "date-time"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the newsfeed item was last updated.",
-          "format": "date-time"
-        },
-        "tags": {
-          "type": "array",
-          "description": "Tags associated with the NewsfeedItem",
-          "items": {
-            "type": "string"
-          }
+    "entities": {
+        "User": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "title": "User",
+            "type": "object",
+            "description": "Represents a user profile in the ecosystem. This could be a VC, Startup, Mentor, or other role.",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Unique identifier for the User, same as the Firebase Auth UID."
+                },
+                "firstName": {
+                    "type": "string",
+                    "description": "The user's first name."
+                },
+                "lastName": {
+                    "type": "string",
+                    "description": "The user's last name."
+                },
+                "email": {
+                    "type": "string",
+                    "description": "The user's email address.",
+                    "format": "email"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "The primary role of the user in the ecosystem (e.g., VC, Startup, Mentor)."
+                },
+                "bio": {
+                    "type": "string",
+                    "description": "A short biography of the user."
+                },
+                "expertiseTags": {
+                    "type": "array",
+                    "description": "Tags representing the user's areas of expertise.",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "imageUrl": {
+                    "type": "string",
+                    "description": "URL for the user's profile image.",
+                    "format": "uri"
+                }
+            },
+            "required": ["id", "firstName", "lastName", "email", "role"]
         }
-      },
-      "required": [
-        "id",
-        "title",
-        "content",
-        "authorId",
-        "createdAt"
-      ]
     },
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
-      "type": "object",
-      "description": "Represents a user profile in the ecosystem, which could be a VC, Startup, Mentor, Legal Expert, or Academician.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the User."
-        },
-        "userType": {
-          "type": "string",
-          "description": "The type of user (e.g., VC, Startup, Mentor, Legal Expert, Academician)."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the user or organization."
-        },
-        "email": {
-          "type": "string",
-          "description": "The email address of the user.",
-          "format": "email"
-        },
-        "bio": {
-          "type": "string",
-          "description": "A short biography or description of the user or organization."
-        },
-        "location": {
-          "type": "string",
-          "description": "The location of the user or organization."
-        },
-        "website": {
-          "type": "string",
-          "description": "The website URL of the user or organization.",
-          "format": "uri"
-        },
-        "expertiseTags": {
-          "type": "array",
-          "description": "Tags representing the areas of expertise of the user or organization.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "profileImageUrl": {
-          "type": "string",
-          "description": "URL of the user's profile image."
-        }
-      },
-      "required": [
-        "id",
-        "userType",
-        "name",
-        "email"
-      ]
+    "auth": {
+        "providers": ["password", "anonymous"]
     },
-    "ConnectionRequest": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ConnectionRequest",
-      "type": "object",
-      "description": "Represents a request from one user to connect with another.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Connection Request."
-        },
-        "requesterId": {
-          "type": "string",
-          "description": "Reference to the User who initiated the connection request. (Relationship: User 1:N ConnectionRequest as Requester)"
-        },
-        "receiverId": {
-          "type": "string",
-          "description": "Reference to the User who is receiving the connection request. (Relationship: User 1:N ConnectionRequest as Receiver)"
-        },
-        "status": {
-          "type": "string",
-          "description": "The status of the connection request (e.g., pending, accepted, rejected)."
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the connection request was created.",
-          "format": "date-time"
+    "firestore": {
+        "/users/{userId}": {
+            "schema": { "$ref": "#/entities/User" },
+            "description": "Stores all user profile data. The document ID is the same as the Firebase Authentication user ID."
         }
-      },
-      "required": [
-        "id",
-        "requesterId",
-        "receiverId",
-        "status",
-        "createdAt"
-      ]
-    },
-    "Message": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Message",
-      "type": "object",
-      "description": "Represents a message exchanged between two users.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Message."
-        },
-        "senderId": {
-          "type": "string",
-          "description": "Reference to the User who sent the message. (Relationship: User 1:N Message as Sender)"
-        },
-        "receiverId": {
-          "type": "string",
-          "description": "Reference to the User who is receiving the message. (Relationship: User 1:N Message as Receiver)"
-        },
-        "content": {
-          "type": "string",
-          "description": "The content of the message."
-        },
-        "timestamp": {
-          "type": "string",
-          "description": "Timestamp indicating when the message was sent.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "senderId",
-        "receiverId",
-        "content",
-        "timestamp"
-      ]
     }
-  },
-  "auth": {
-    "providers": [
-      "password",
-      "anonymous"
-    ]
-  },
-  "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profiles. Uses path-based ownership for simplified security rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/newsfeedItems/{newsfeedItemId}",
-        "definition": {
-          "entityName": "NewsfeedItem",
-          "schema": {
-            "$ref": "#/backend/entities/NewsfeedItem"
-          },
-          "description": "Stores newsfeed items created by the specified user.  Path-based ownership simplifies security rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user (the newsfeed item's author)."
-            },
-            {
-              "name": "newsfeedItemId",
-              "description": "The unique identifier for the newsfeed item."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/connectionRequests/{connectionRequestId}",
-        "definition": {
-          "entityName": "ConnectionRequest",
-          "schema": {
-            "$ref": "#/backend/entities/ConnectionRequest"
-          },
-          "description": "Stores connection requests for the specified user. Path-based ownership simplifies security rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "connectionRequestId",
-              "description": "The unique identifier for the connection request."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/messages/{messageId}",
-        "definition": {
-          "entityName": "Message",
-          "schema": {
-            "$ref": "#/backend/entities/Message"
-          },
-          "description": "Stores messages for the specified user. Path-based ownership simplifies security rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "messageId",
-              "description": "The unique identifier for the message."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to support the Ecosystem Connect application, focusing on a newsfeed and an ecosystem directory. The structure leverages path-based ownership for user-related data and segregation of collections based on security posture.  Authorization Independence is achieved through path-based ownership and DBAC (Database-Based Access Control).  Specifically, the NewsfeedItems are stored within the User document. This enables simple security rules based on `request.auth.uid` matching the `userId` path parameter. Segregation is used by isolating NewsfeedItems with different access requirements (e.g., drafts vs. published) into distinct collections if needed. The structure also uses hierarchical paths for User-Owned data. For instance, the `/users/{userId}/newsfeedItems/{newsfeedItemId}` structure is highly secure and makes ownership-based security rules simple and efficient. It explicitly encodes ownership directly in the path, avoiding the need for complex `get()` calls to verify ownership. QAPs (Rules are not Filters) are satisfied because the structure ensures that listing operations can be secured based on the path. For user-specific newsfeed items, listing is allowed only for the owner."
-  }
 }

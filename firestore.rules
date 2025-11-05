@@ -1,145 +1,16 @@
-/**
- * @fileoverview Firestore Security Rules for Ecosystem Connect.
- *
- * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for all user-related data
- * (profiles, newsfeed items, connection requests, and messages). Only the
- * authenticated user can read or write their own data.
- *
- * Data Structure:
- * - /users/{userId}: Stores user profiles.
- * - /users/{userId}/newsfeedItems/{newsfeedItemId}: Stores newsfeed items created by a user.
- * - /users/{userId}/connectionRequests/{connectionRequestId}: Stores connection requests related to a user.
- * - /users/{userId}/messages/{messageId}: Stores messages associated with a user.
- *
- * Key Security Decisions:
- * - User data is private by default and only accessible to the owning user.
- * - Listing operations are restricted to the owning user for subcollections under `/users/{userId}`.
- * - Data validation is relaxed in this prototyping phase to allow for rapid schema iteration.
- *
- * Denormalization for Authorization:
- * The path-based ownership model inherently denormalizes the user ID, making
- * authorization checks simple and efficient.  No additional denormalization is
- * required in this ruleset.
- */
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    // By default, deny all reads and writes.
+    match /{document=**} {
+      allow read, write: if false;
+    }
 
-    /**
-     * @description Controls access to user profile documents.
-     * @path /users/{userId}
-     * @allow (create) Signed-in user with matching UID can create their profile.
-     * @allow (get, update, delete) Signed-in user with matching UID can access and modify their profile.
-     * @deny (create) Signed-in user cannot create a profile with a mismatched UID.
-     * @deny (get, update, delete) Signed-in user cannot access or modify another user's profile.
-     * @principle Enforces document ownership for user profiles.
-     */
+    // Users can read any profile, but only write to their own.
     match /users/{userId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      allow get: if isOwner(userId);
-      allow list: if false; // Listing users is not permitted.
-      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Controls access to newsfeed items for a specific user.
-     * @path /users/{userId}/newsfeedItems/{newsfeedItemId}
-     * @allow (create) Signed-in user with matching UID can create newsfeed items under their profile.
-     * @allow (get, list, update, delete) Signed-in user with matching UID can access and manage their newsfeed items.
-     * @deny (create) Signed-in user cannot create newsfeed items under another user's profile.
-     * @deny (get, list, update, delete) Signed-in user cannot access or manage another user's newsfeed items.
-     * @principle Enforces document ownership for newsfeed items within a user's profile.
-     */
-    match /users/{userId}/newsfeedItems/{newsfeedItemId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Controls access to connection requests for a specific user.
-     * @path /users/{userId}/connectionRequests/{connectionRequestId}
-     * @allow (create) Signed-in user with matching UID can create connection requests.
-     * @allow (get, list, update, delete) Signed-in user with matching UID can access and manage their connection requests.
-     * @deny (create) Signed-in user cannot create connection requests for another user.
-     * @deny (get, list, update, delete) Signed-in user cannot access or manage another user's connection requests.
-     * @principle Enforces document ownership for connection requests within a user's profile.
-     */
-    match /users/{userId}/connectionRequests/{connectionRequestId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Controls access to messages for a specific user.
-     * @path /users/{userId}/messages/{messageId}
-     * @allow (create) Signed-in user with matching UID can create messages.
-     * @allow (get, list, update, delete) Signed-in user with matching UID can access and manage their messages.
-     * @deny (create) Signed-in user cannot create messages for another user.
-     * @deny (get, list, update, delete) Signed-in user cannot access or manage another user's messages.
-     * @principle Enforces document ownership for messages within a user's profile.
-     */
-    match /users/{userId}/messages/{messageId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
