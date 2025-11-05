@@ -36,7 +36,7 @@ export default function ChatPanel() {
           <CardTitle className="flex justify-between items-center text-xl">
             Messages
             <Button variant="ghost" size="icon" onClick={toggleChat}>
-                {isChatOpen ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}
+                {isChatOpen ? (isMobile ? <X className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />) : <ChevronUp className="h-5 w-5" />}
             </Button>
           </CardTitle>
           <div className="relative mt-2">
@@ -70,7 +70,7 @@ export default function ChatPanel() {
       return (
         <div className="flex flex-col h-full bg-card">
           <CardHeader className="p-4 border-b flex-row items-center gap-3 space-y-0">
-            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedConversation(null!)}>
+            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedConversation(conversations[0])}>
                 <ChevronLeft className="h-5 w-5" />
             </Button>
             <Avatar className="w-10 h-10">
@@ -129,8 +129,13 @@ export default function ChatPanel() {
   return (
     <div className="fixed bottom-0 right-4 z-50">
         {isChatOpen ? (
-             <Card className="w-[70vw] max-w-[400px] h-[500px] shadow-2xl flex flex-col">
-                {!selectedConversation ? <ConversationList /> : <MessageView />}
+             <Card className="w-[70vw] max-w-[400px] h-[500px] shadow-2xl flex">
+                <div className="w-[280px] border-r">
+                    <ConversationList />
+                </div>
+                <div className="flex-1">
+                    <MessageView />
+                </div>
              </Card>
         ) : (
              <Button 
