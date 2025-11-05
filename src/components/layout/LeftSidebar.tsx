@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { User, AtSign, Briefcase, Tag, Flame, Rss } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '../ui/button';
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
 export default function LeftSidebar() {

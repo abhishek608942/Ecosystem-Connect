@@ -1,11 +1,12 @@
 
 'use client';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from 'components/ui/avatar';
+import { Card, CardContent, CardHeader, CardTitle } from 'components/ui/card';
 import { User, AtSign, Briefcase, Tag, Flame, Rss } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from 'components/ui/badge';
 import { Button } from '../ui/button';
+import Link from 'next/link';
 
 export default function LeftSidebar() {
   return (
@@ -32,7 +33,9 @@ export default function LeftSidebar() {
                 <Briefcase className="h-4 w-4 mr-2" />
                 <p>15 Investments</p>
             </div>
-            <Button className='w-full' disabled>View Profile</Button>
+            <Button className='w-full' asChild>
+              <Link href="/profile/janedoe">View Profile</Link>
+            </Button>
         </CardContent>
       </Card>
       
