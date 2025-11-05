@@ -3,10 +3,11 @@
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { User, AtSign, Briefcase, Tag, Flame, Rss } from 'lucide-react';
+import { User, AtSign, Briefcase, Tag, Flame, Rss, ArrowDownUp } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function LeftSidebar() {
   return (
@@ -39,6 +40,27 @@ export default function LeftSidebar() {
         </CardContent>
       </Card>
       
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <ArrowDownUp className="h-5 w-5 text-primary" />
+            Sort By
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+           <Select defaultValue="latest">
+                <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="latest">Latest Posts</SelectItem>
+                    <SelectItem value="trending">Trending Posts</SelectItem>
+                    <SelectItem value="popular">Popular Posts</SelectItem>
+                </SelectContent>
+            </Select>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
