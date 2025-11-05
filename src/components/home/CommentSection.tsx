@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -6,7 +5,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Smile, Image as ImageIcon } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
 interface Comment {
@@ -78,7 +76,7 @@ export default function CommentSection({ comments }: CommentSectionProps) {
                         <p className="text-sm whitespace-pre-wrap">{comment.text}</p>
                         <div className="flex items-center space-x-4 mt-2 text-xs">
                             <Button variant="link" className="p-0 h-auto text-muted-foreground">Like</Button>
-                            <span className="text-muted-foreground">{comment.likes}</span>
+                            <span className="text-muted-foreground">{comment.likes > 0 && comment.likes}</span>
                             <Button variant="link" className="p-0 h-auto text-muted-foreground">Reply</Button>
                         </div>
                     </div>
