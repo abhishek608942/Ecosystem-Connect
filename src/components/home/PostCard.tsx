@@ -8,7 +8,6 @@ import Image from 'next/image';
 import { MessageCircle, ThumbsUp, Share2, Bookmark, MoreHorizontal } from 'lucide-react';
 import ExpandableText from './ExpandableText';
 import CommentSection from './CommentSection';
-import { useChat } from '@/hooks/useChat';
 
 interface Comment {
   id: number;
@@ -40,6 +39,10 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   const [isCommentSectionOpen, setIsCommentSectionOpen] = useState(false);
+
+  const toggleCommentSection = () => {
+    setIsCommentSectionOpen(prev => !prev);
+  };
   
   return (
     <Card className="w-full shadow-lg mb-4 overflow-hidden max-w-xl mx-auto">
@@ -77,19 +80,17 @@ export default function PostCard({ post }: PostCardProps) {
       </CardContent>
       <CardFooter className="flex flex-col items-start px-4 pt-0 pb-4">
         {/* Likes and Comments Count */}
-        <div className="w-full pt-2 space-y-2">
-          <div className="flex justify-between w-full text-xs text-muted-foreground">
-            <span>{post.likes > 0 && `${post.likes} Likes`}</span>
-            <span>{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
-          </div>
+        <div className="flex justify-between w-full text-xs text-muted-foreground py-2">
+          <span>{post.likes > 0 && `${post.likes} Likes`}</span>
+          <span>{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex justify-around w-full border-y py-1 my-2">
+        <div className="flex justify-around w-full border-t border-b py-1">
           <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
             <ThumbsUp className="mr-2 h-4 w-4" /> Like
           </Button>
-          <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm" onClick={() => setIsCommentSectionOpen(!isCommentSectionOpen)}>
+          <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm" onClick={toggleCommentSection}>
             <MessageCircle className="mr-2 h-4 w-4" /> Comment
           </Button>
           <Button variant="ghost" className="flex-1 text-muted-foreground hover:text-primary text-sm">
