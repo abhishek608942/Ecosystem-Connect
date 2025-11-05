@@ -27,11 +27,15 @@ import {
   ChevronDown,
   Settings,
   HelpCircle,
+  Database,
 } from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useFirestore } from '@/firebase';
+import { seedDatabase } from '@/lib/seed';
+import { useToast } from '@/hooks/use-toast';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -45,6 +49,8 @@ export default function Header() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const firestore = useFirestore();
+  const { toast } = useToast();
 
   const handleSignOut = async () => {
     if (auth) {
@@ -56,6 +62,24 @@ export default function Header() {
   const getInitials = (email: string | null | undefined) => {
     if (!email) return 'U';
     return email[0].toUpperCase();
+  }
+  
+  const handleSeedDatabase = async () => {
+    if (!firestore) return;
+    try {
+        await seedDatabase(firestore);
+        toast({
+            title: "Database Seeded!",
+            description: "Sample users and posts have been added to Firestore.",
+        });
+    } catch (error: any) {
+        console.error("Error seeding database:", error);
+        toast({
+            variant: "destructive",
+            title: "Seeding Failed",
+            description: error.message || "Could not seed the database.",
+        });
+    }
   }
 
   const UserMenu = () => {
@@ -93,6 +117,13 @@ export default function Header() {
               <HelpCircle className="mr-2 h-4 w-4" />
               <span>Help</span>
             </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            {process.env.NODE_ENV === 'development' && (
+                <DropdownMenuItem onClick={handleSeedDatabase}>
+                    <Database className="mr-2 h-4 w-4" />
+                    <span>Seed Database</span>
+                </DropdownMenuItem>
+            )}
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleSignOut}>
               <LogOut className="mr-2 h-4 w-4" />

@@ -6,45 +6,63 @@
             "type": "object",
             "description": "Represents a user profile in the ecosystem. This could be a VC, Startup, Mentor, or other role.",
             "properties": {
-                "id": {
-                    "type": "string",
-                    "description": "Unique identifier for the User, same as the Firebase Auth UID."
-                },
-                "firstName": {
-                    "type": "string",
-                    "description": "The user's first name."
-                },
-                "lastName": {
-                    "type": "string",
-                    "description": "The user's last name."
-                },
-                "email": {
-                    "type": "string",
-                    "description": "The user's email address.",
-                    "format": "email"
-                },
-                "role": {
-                    "type": "string",
-                    "description": "The primary role of the user in the ecosystem (e.g., VC, Startup, Mentor)."
-                },
-                "bio": {
-                    "type": "string",
-                    "description": "A short biography of the user."
-                },
-                "expertiseTags": {
-                    "type": "array",
-                    "description": "Tags representing the user's areas of expertise.",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "imageUrl": {
-                    "type": "string",
-                    "description": "URL for the user's profile image.",
-                    "format": "uri"
-                }
+                "id": { "type": "string", "description": "Unique identifier for the User, same as the Firebase Auth UID." },
+                "firstName": { "type": "string", "description": "The user's first name." },
+                "lastName": { "type": "string", "description": "The user's last name." },
+                "email": { "type": "string", "description": "The user's email address.", "format": "email" },
+                "role": { "type": "string", "description": "The primary role of the user in the ecosystem (e.g., VC, Startup, Mentor)." },
+                "bio": { "type": "string", "description": "A short biography of the user." },
+                "expertiseTags": { "type": "array", "description": "Tags representing the user's areas of expertise.", "items": { "type": "string" } },
+                "imageUrl": { "type": "string", "description": "URL for the user's profile image.", "format": "uri" },
+                "authorTitle": { "type": "string", "description": "The user's title or current position." }
             },
             "required": ["id", "firstName", "lastName", "email", "role"]
+        },
+        "Post": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "title": "Post",
+            "type": "object",
+            "description": "Represents a post in the main feed of the application.",
+            "properties": {
+                "id": { "type": "string", "description": "Unique identifier for the post." },
+                "authorId": { "type": "string", "description": "The ID of the user who created the post." },
+                "description": { "type": "string", "description": "The main content of the post." },
+                "imageUrl": { "type": "string", "description": "URL for an optional image attached to the post.", "format": "uri" },
+                "imageHint": { "type": "string", "description": "A hint for AI to find a relevant image." },
+                "likes": { "type": "number", "description": "The number of likes the post has received." },
+                "commentCount": { "type": "number", "description": "The number of comments on the post." },
+                "tags": { "type": "array", "description": "Hashtags associated with the post.", "items": { "type": "string" } },
+                "createdAt": { "type": "string", "format": "date-time", "description": "The timestamp when the post was created." }
+            },
+            "required": ["id", "authorId", "description", "createdAt"]
+        },
+        "Comment": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "title": "Comment",
+            "type": "object",
+            "description": "Represents a comment on a post.",
+            "properties": {
+                "id": { "type": "string", "description": "Unique identifier for the comment." },
+                "authorId": { "type": "string", "description": "The ID of the user who wrote the comment." },
+                "text": { "type": "string", "description": "The content of the comment." },
+                "likes": { "type": "number", "description": "The number of likes the comment has received." },
+                "createdAt": { "type": "string", "format": "date-time", "description": "The timestamp when the comment was created." }
+            },
+            "required": ["id", "authorId", "text", "createdAt"]
+        },
+        "ChatMessage": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "title": "ChatMessage",
+            "type": "object",
+            "description": "Represents a single message in a chat conversation.",
+            "properties": {
+                "id": { "type": "string", "description": "Unique identifier for the message." },
+                "senderId": { "type": "string", "description": "The ID of the user who sent the message." },
+                "receiverId": { "type": "string", "description": "The ID of the user who received the message." },
+                "text": { "type": "string", "description": "The content of the message." },
+                "timestamp": { "type": "string", "format": "date-time", "description": "The timestamp when the message was sent." }
+            },
+            "required": ["id", "senderId", "receiverId", "text", "timestamp"]
         }
     },
     "auth": {
@@ -54,6 +72,18 @@
         "/users/{userId}": {
             "schema": { "$ref": "#/entities/User" },
             "description": "Stores all user profile data. The document ID is the same as the Firebase Authentication user ID."
+        },
+        "/posts/{postId}": {
+            "schema": { "$ref": "#/entities/Post" },
+            "description": "Stores all posts created by users."
+        },
+        "/posts/{postId}/comments/{commentId}": {
+            "schema": { "$ref": "#/entities/Comment" },
+            "description": "Stores comments for a specific post. This is a subcollection of a post."
+        },
+        "/chats/{chatId}/messages/{messageId}": {
+            "schema": { "$ref": "#/entities/ChatMessage" },
+            "description": "Stores messages for a specific chat session."
         }
     }
 }

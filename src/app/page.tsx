@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState } from 'react';
@@ -11,78 +10,20 @@ import CreatePostDialog from '@/components/home/CreatePostDialog';
 import LeftSidebar from '@/components/layout/LeftSidebar';
 import PostCard from '@/components/home/PostCard';
 import ProfileDetailModal from '@/components/directory/ProfileDetailModal';
-
-
-const posts = [
-  {
-    id: 1,
-    author: 'John Doe',
-    authorId: 'johndoe', // Added for modal functionality
-    authorTitle: 'Developer at Microsoft',
-    avatarUrl: 'https://i.pravatar.cc/150?img=11',
-    timestamp: 'Just now',
-    description: "Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) expected price in India starts from ₹1,99,999. Take a look at Lenovo ThinkPad X9 Aura 14 Laptop (Intel Core Ultra 7 268V/ 32GB/ 2TB SSD/ Win11) detailed specifications and features.",
-    imageUrl: 'https://picsum.photos/seed/feed1/800/500',
-    imageHint: 'people working',
-    likes: 246,
-    commentCount: 64,
-    tags: ['lenovo', 'laptop', 'tech'],
-    comments: [
-        {
-            id: 1,
-            author: 'Deep Dogra',
-            authorTitle: 'HR professionals //IT Recruiter // Non IT Recruiter',
-            avatarUrl: 'https://i.pravatar.cc/150?img=30',
-            timestamp: '8mo',
-            text: 'Urgent requirement\nfreshers opportunity\nTelephonic interviews going on\nDay shift available ( 10 am to 7pm ) and night shifts also',
-            likes: 2,
-        },
-        {
-            id: 2,
-            author: 'Madhurima Banerjee',
-            authorTitle: 'HR Manager',
-            avatarUrl: 'https://i.pravatar.cc/150?img=31',
-            timestamp: '1y',
-            text: 'Better........we don\'t want Laila and Majnu.......its office, not a park.',
-            likes: 7,
-        }
-    ]
-  },
-    {
-    id: 2,
-    author: 'Jane Smith',
-    authorId: 'janesmith', // Added for modal functionality
-    authorTitle: 'Product Manager at Google',
-    avatarUrl: 'https://i.pravatar.cc/150?img=12',
-    timestamp: '2h ago',
-    description: "Just released a new feature for Google Maps! Now you can save your favorite parking spots. This has been a huge team effort, and I'm so proud of what we've accomplished. Check it out and let me know what you think!",
-    imageUrl: 'https://picsum.photos/seed/feed2/800/500',
-    imageHint: 'city map',
-    likes: 1024,
-    commentCount: 128,
-    tags: ['googlemaps', 'productmanagement', 'newfeature'],
-    comments: []
-  },
-    {
-    id: 3,
-    author: 'Samuel Lee',
-    authorId: 'samuellee', // Added for modal functionality
-    authorTitle: 'VC at Future Ventures',
-    avatarUrl: 'https://i.pravatar.cc/150?img=13',
-    timestamp: '1d ago',
-    description: "Excited to announce our latest investment in a revolutionary new AI startup that's changing the game in healthcare. Their technology will help doctors diagnose diseases earlier and more accurately. The future is bright!",
-    imageUrl: 'https://picsum.photos/seed/feed3/800/500',
-    imageHint: 'futuristic technology',
-    likes: 512,
-    commentCount: 32,
-    tags: ['ai', 'healthcare', 'vc'],
-    comments: []
-  }
-];
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
 
 
 export default function Home() {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
+  const firestore = useFirestore();
+
+  const postsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'posts'), orderBy('createdAt', 'desc'));
+  }, [firestore]);
+
+  const { data: posts, isLoading } = useCollection(postsQuery);
 
   const handleProfileClick = (userId: string) => {
     setSelectedUserId(userId);
@@ -120,21 +61,18 @@ export default function Home() {
             </div>
           </section>
 
-          {/* LinkedIn-like Feed Section */}
           <section className="space-y-8">
-            {/* Create Post Area */}
             <div className="flex flex-col w-full items-center">
               
-              {/* Create Post Trigger */}
               <CreatePostDialog />
 
-              {/* Category Scroller */}
               <div className="w-full mb-8">
                 <CategoryScroller />
               </div>
 
-              {/* Feed Posts */}
-              {posts.map((post) => (
+              {isLoading && <p>Loading posts...</p>}
+
+              {posts && posts.map((post) => (
                 <PostCard key={post.id} post={post} onProfileClick={handleProfileClick} />
               ))}
             </div>
