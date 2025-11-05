@@ -2,7 +2,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Users, Newspaper } from 'lucide-react';
 import Link from 'next/link';
@@ -10,12 +10,14 @@ import CategoryScroller from '@/components/home/CategoryScroller';
 import CreatePostDialog from '@/components/home/CreatePostDialog';
 import LeftSidebar from '@/components/layout/LeftSidebar';
 import PostCard from '@/components/home/PostCard';
+import ProfileDetailModal from '@/components/directory/ProfileDetailModal';
 
 
 const posts = [
   {
     id: 1,
     author: 'John Doe',
+    authorId: 'johndoe', // Added for modal functionality
     authorTitle: 'Developer at Microsoft',
     avatarUrl: 'https://i.pravatar.cc/150?img=11',
     timestamp: 'Just now',
@@ -49,6 +51,7 @@ const posts = [
     {
     id: 2,
     author: 'Jane Smith',
+    authorId: 'janesmith', // Added for modal functionality
     authorTitle: 'Product Manager at Google',
     avatarUrl: 'https://i.pravatar.cc/150?img=12',
     timestamp: '2h ago',
@@ -63,6 +66,7 @@ const posts = [
     {
     id: 3,
     author: 'Samuel Lee',
+    authorId: 'samuellee', // Added for modal functionality
     authorTitle: 'VC at Future Ventures',
     avatarUrl: 'https://i.pravatar.cc/150?img=13',
     timestamp: '1d ago',
@@ -78,54 +82,68 @@ const posts = [
 
 
 export default function Home() {
+  const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
+
+  const handleProfileClick = (userId: string) => {
+    setSelectedUserId(userId);
+  };
+
+  const handleModalClose = () => {
+    setSelectedUserId(null);
+  };
   
   return (
-    <div className="flex w-full justify-center gap-8">
-      <LeftSidebar />
-      <div className="w-full max-w-[580px] space-y-12">
-        <section className="text-center py-4 pb-2.5 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
-          <div className="container mx-auto px-4">
-            <h1 className="text-xl md:text-2xl font-bold mb-4 text-primary">
-              Welcome to Ecosystem Connect
-            </h1>
-            <p className="text-sm md:text-base text-muted-foreground mb-8 max-w-2xl mx-auto">
-              The central hub for innovators, investors, and experts. Discover opportunities, get insights, and build meaningful connections.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild className="shadow-md transition-transform hover:scale-105">
-                <Link href="/directory">
-                  Explore Directory <Users className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button variant="outline" size="lg" asChild className="shadow-md transition-transform hover:scale-105">
-                <Link href="/newsfeed">
-                  View Newsfeed <Newspaper className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
+    <>
+      <div className="flex w-full justify-center gap-8">
+        <LeftSidebar />
+        <div className="w-full max-w-[580px] space-y-12">
+          <section className="text-center py-4 pb-2.5 bg-gradient-to-r from-blue-100 via-white to-purple-100 rounded-xl shadow-lg">
+            <div className="container mx-auto px-4">
+              <h1 className="text-xl md:text-2xl font-bold mb-4 text-primary">
+                Welcome to Ecosystem Connect
+              </h1>
+              <p className="text-sm md:text-base text-muted-foreground mb-8 max-w-2xl mx-auto">
+                The central hub for innovators, investors, and experts. Discover opportunities, get insights, and build meaningful connections.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button size="lg" asChild className="shadow-md transition-transform hover:scale-105">
+                  <Link href="/directory">
+                    Explore Directory <Users className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+                <Button variant="outline" size="lg" asChild className="shadow-md transition-transform hover:scale-105">
+                  <Link href="/newsfeed">
+                    View Newsfeed <Newspaper className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* LinkedIn-like Feed Section */}
-        <section className="space-y-8">
-          {/* Create Post Area */}
-          <div className="flex flex-col w-full items-center">
-            
-            {/* Create Post Trigger */}
-            <CreatePostDialog />
+          {/* LinkedIn-like Feed Section */}
+          <section className="space-y-8">
+            {/* Create Post Area */}
+            <div className="flex flex-col w-full items-center">
+              
+              {/* Create Post Trigger */}
+              <CreatePostDialog />
 
-            {/* Category Scroller */}
-            <div className="w-full mb-8">
-               <CategoryScroller />
+              {/* Category Scroller */}
+              <div className="w-full mb-8">
+                <CategoryScroller />
+              </div>
+
+              {/* Feed Posts */}
+              {posts.map((post) => (
+                <PostCard key={post.id} post={post} onProfileClick={handleProfileClick} />
+              ))}
             </div>
-
-            {/* Feed Posts */}
-            {posts.map((post) => (
-              <PostCard key={post.id} post={post} />
-            ))}
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
-    </div>
+      {selectedUserId && (
+        <ProfileDetailModal userId={selectedUserId} isOpen={!!selectedUserId} onClose={handleModalClose} />
+      )}
+    </>
   );
 }

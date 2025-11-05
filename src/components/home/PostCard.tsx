@@ -25,6 +25,7 @@ interface Comment {
 interface Post {
   id: number;
   author: string;
+  authorId: string;
   authorTitle: string;
   avatarUrl: string;
   timestamp: string;
@@ -39,9 +40,10 @@ interface Post {
 
 interface PostCardProps {
   post: Post;
+  onProfileClick: (userId: string) => void;
 }
 
-export default function PostCard({ post }: PostCardProps) {
+export default function PostCard({ post, onProfileClick }: PostCardProps) {
   const [isCommentSectionOpen, setIsCommentSectionOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(post.likes);
@@ -65,13 +67,13 @@ export default function PostCard({ post }: PostCardProps) {
     <Card className="w-full shadow-lg mb-4 overflow-hidden max-w-xl mx-auto">
       <CardHeader className="p-4">
         <div className="flex items-center space-x-3">
-          <Avatar className="w-12 h-12">
+          <Avatar className="w-12 h-12 cursor-pointer" onClick={() => onProfileClick(post.authorId)}>
             <AvatarImage src={post.avatarUrl} alt={post.author} />
             <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="font-semibold text-base">{post.author}</h3>
+              <h3 className="font-semibold text-base cursor-pointer hover:underline" onClick={() => onProfileClick(post.authorId)}>{post.author}</h3>
               <Button variant="outline" size="sm" className="h-7">Follow +</Button>
             </div>
             <p className="text-xs text-muted-foreground">{post.authorTitle}</p>
@@ -99,8 +101,14 @@ export default function PostCard({ post }: PostCardProps) {
         )}
       </CardContent>
       <CardFooter className="flex flex-col items-start px-4 pt-2 pb-4">
+        {/* Likes and Comments Count */}
+        <div className="flex justify-between w-full text-xs text-muted-foreground py-2 px-2">
+          <span>{likeCount > 0 && `${likeCount} Likes`}</span>
+          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
+        </div>
+        
         {/* Action Buttons */}
-        <div className="flex justify-around w-full border-t py-1">
+        <div className="flex justify-around w-full border-t border-b py-1">
           <Button 
             variant="ghost" 
             className={cn("flex-1 text-muted-foreground hover:text-primary text-sm", { "text-primary": isLiked })}
@@ -130,14 +138,8 @@ export default function PostCard({ post }: PostCardProps) {
           </Button>
         </div>
 
-        {/* Likes and Comments Count */}
-        <div className="flex justify-between w-full text-xs text-muted-foreground py-2 px-2">
-          <span>{likeCount > 0 && `${likeCount} Likes`}</span>
-          <span onClick={toggleCommentSection} className="cursor-pointer hover:underline">{post.commentCount > 0 && `${post.commentCount} Comments`}</span>
-        </div>
-        
         {post.tags && post.tags.length > 0 && (
-          <div className="px-2 pb-2 flex flex-wrap gap-2 w-full">
+          <div className="px-2 pt-2 pb-2 flex flex-wrap gap-2 w-full">
             {post.tags.map(tag => (
               <span key={tag} className="text-sm text-primary hover:underline cursor-pointer">#{tag}</span>
             ))}
