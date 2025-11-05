@@ -30,20 +30,6 @@ export default function ChatPanel() {
   const isMobile = useIsMobile();
   const [selectedConversation, setSelectedConversation] = React.useState(conversations[0]);
 
-  if (isMobile) {
-    if (!isChatOpen) return (
-        <Button onClick={toggleChat} className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg">
-            <MessageSquare className="h-8 w-8"/>
-        </Button>
-    );
-
-    return (
-        <div className="fixed inset-0 bg-background z-50 h-full w-full">
-           {!selectedConversation ? <ConversationList /> : <MessageView />}
-        </div>
-    );
-  }
-  
   const ConversationList = () => (
      <div className="flex flex-col h-full">
         <CardHeader className="p-4 border-b">
@@ -112,7 +98,20 @@ export default function ChatPanel() {
     </div>
   );
 
+  if (isMobile) {
+    if (!isChatOpen) return (
+        <Button onClick={toggleChat} className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg">
+            <MessageSquare className="h-8 w-8"/>
+        </Button>
+    );
 
+    return (
+        <div className="fixed inset-0 bg-background z-50 h-full w-full">
+           {!selectedConversation ? <ConversationList /> : <MessageView />}
+        </div>
+    );
+  }
+  
   return (
     <div className="fixed bottom-0 right-4 z-50">
         <Card className={cn("shadow-lg rounded-t-lg overflow-hidden transition-all duration-300", isChatOpen ? "w-[640px] h-[500px]" : "w-[320px] h-[64px]")}>
