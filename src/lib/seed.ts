@@ -9,45 +9,34 @@ const users = [
     id: "UID001",
     firstName: "Alice",
     lastName: "Ventura",
-    email: "alice@example.com",
+    email: "alice@thinktank.org",
     role: "Researcher",
-    authorTitle: "Senior Analyst at Think Tank",
-    bio: "Alice specializes in sustainability and circular economy research.",
-    expertiseTags: ["Battery Recycling", "Circular Economy", "Policy"],
-    imageUrl: "https://i.pravatar.cc/150?u=UID001"
+    authorTitle: "Senior Analyst at Global Sustainability Think Tank",
+    bio: "Alice specializes in sustainable policy frameworks and circular economy systems.",
+    expertiseTags: ["Battery Recycling", "Circular Economy", "Policy Advisory"],
+    imageUrl: "https://images.unsplash.com/photo-1761764445271-fc9758a18a51?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
   },
   {
     id: "UID002",
-    firstName: "Rahul",
-    lastName: "Mehta",
-    email: "rahul.mehta@energy.org",
-    role: "Policy Advisor",
-    authorTitle: "Advisor, Ministry of Renewable Energy",
-    bio: "Rahul works on renewable energy transition and e-mobility policy in India.",
-    expertiseTags: ["EV Policy", "Energy Transition", "Sustainability"],
-    imageUrl: "https://i.pravatar.cc/150?u=UID002"
+    firstName: "Ravi",
+    lastName: "Patel",
+    email: "ravi@startuphub.in",
+    role: "Entrepreneur",
+    authorTitle: "Founder & CEO at GreenMobility",
+    bio: "Ravi leads GreenMobility, a startup focused on electric vehicle battery reuse and data solutions.",
+    expertiseTags: ["EV Batteries", "Second Life", "Innovation"],
+    imageUrl: "https://images.unsplash.com/photo-1761764445271-fc9758a18a51?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
   },
   {
     id: "UID003",
-    firstName: "Sofia",
-    lastName: "Tanaka",
-    email: "sofia@biotechlab.com",
-    role: "Scientist",
-    authorTitle: "Molecular Biologist, BiotechLab Inc.",
-    bio: "Sofia leads R&D in sustainable biomaterials for industrial applications.",
-    expertiseTags: ["Biotech", "Sustainable Materials", "Innovation"],
-    imageUrl: "https://i.pravatar.cc/150?u=UID003"
-  },
-  {
-    id: "UID004",
-    firstName: "Daniel",
-    lastName: "Martinez",
-    email: "daniel@aitech.io",
-    role: "AI Engineer",
-    authorTitle: "Lead Developer at AI Tech Solutions",
-    bio: "Daniel develops AI tools for predictive analytics in climate tech.",
-    expertiseTags: ["Artificial Intelligence", "Climate Tech", "Data Science"],
-    imageUrl: "https://i.pravatar.cc/150?u=UID004"
+    firstName: "Maya",
+    lastName: "Kumar",
+    email: "maya.kumar@gov.in",
+    role: "Policy Advisor",
+    authorTitle: "Policy Officer, Ministry of New & Renewable Energy",
+    bio: "Maya works on regulatory frameworks supporting clean mobility and recycling innovation.",
+    expertiseTags: ["Policy", "Battery Recycling", "Sustainability"],
+    imageUrl: "https://images.unsplash.com/photo-1761764445271-fc9758a18a51?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
   }
 ];
 
@@ -56,84 +45,45 @@ const users = [
 // ==========================
 const posts = [
   {
-    id: 'post001',
+    id: "POST001",
     authorId: "UID001",
-    description: "New insights on circular economy models for India’s EV battery recycling sector. Our latest report highlights key policy interventions and technology gaps that need to be addressed.",
-    likes: 24,
-    commentCount: 3,
-    tags: ["EV", "CircularEconomy", "Sustainability"],
-    imageUrl: "https://picsum.photos/seed/post-battery/800/500",
-    imageHint: "electric vehicle battery",
+    description: "Exploring India's EV battery recycling potential through policy innovation.",
+    imageUrl: "https://firebasestorage.googleapis.com/v0/b/ecosystem-connect.appspot.com/o/posts%2Fbattery_recycling.jpg?alt=media",
+    imageHint: "battery recycling",
+    likes: 32,
+    commentCount: 2,
+    tags: ["EV", "Recycling", "Innovation"],
   },
   {
-    id: 'post002',
+    id: "POST002",
     authorId: "UID002",
-    description: "Exploring the roadmap for India’s renewable energy integration and policy reforms. A multi-stakeholder approach is crucial for achieving our 2030 goals.",
-    likes: 42,
-    commentCount: 8,
-    tags: ["RenewableEnergy", "Policy", "India"],
-    imageUrl: "https://picsum.photos/seed/post-energy/800/500",
-    imageHint: "wind turbines sunset",
-  },
-  {
-    id: 'post003',
-    authorId: "UID003",
-    description: "Biotech innovations can redefine material sustainability for EV components. We are developing a new biodegradable polymer that could replace traditional plastics in battery casings.",
-    likes: 37,
-    commentCount: 5,
-    tags: ["Biotech", "Innovation", "EV"],
-    imageUrl: "https://picsum.photos/seed/post-bio/800/500",
-    imageHint: "science laboratory",
-  },
-  {
-    id: 'post004',
-    authorId: "UID004",
-    description: "AI-driven simulations for battery health monitoring and predictive recycling are showing promising results. Our latest model can predict battery degradation with 95% accuracy.",
-    likes: 55,
-    commentCount: 9,
-    tags: ["AI", "DataScience", "BatteryTech"],
-    imageUrl: "https://picsum.photos/seed/post-ai/800/500",
-    imageHint: "abstract artificial intelligence",
+    description: "Second-life applications of EV batteries are the future of energy storage in India!",
+    imageUrl: "https://images.unsplash.com/photo-1612102163363-7a6b1e5d2efc?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    imageHint: "energy storage batteries",
+    likes: 45,
+    commentCount: 0,
+    tags: ["BatteryReuse", "CircularEconomy", "India"],
   }
 ];
 
+
 // ==========================
-// 3️⃣ Dummy Chats (for future use)
+// 3️⃣ Dummy Comments
 // ==========================
-const chats = [
-    {
-      chatId: "CHAT001",
-      participants: ["UID001", "UID002"],
-      messages: [
-        {
-          senderId: "UID001",
-          text: "Hey Rahul, I loved your post on EV policy!",
-          timestamp: new Date(Date.now() - 1000 * 60 * 5) // 5 minutes ago
-        },
-        {
-          senderId: "UID002",
-          text: "Thanks Alice! We should collaborate on a white paper soon.",
-          timestamp: new Date(Date.now() - 1000 * 60 * 3) // 3 minutes ago
-        }
-      ]
-    },
-    {
-      chatId: "CHAT002",
-      participants: ["UID003", "UID004"],
-      messages: [
-        {
-          senderId: "UID003",
-          text: "Daniel, can AI improve material recovery prediction?",
-          timestamp: new Date(Date.now() - 1000 * 60 * 10) // 10 minutes ago
-        },
-        {
-          senderId: "UID004",
-          text: "Absolutely! We can train models using recycling datasets.",
-          timestamp: new Date(Date.now() - 1000 * 60 * 8) // 8 minutes ago
-        }
-      ]
-    }
-  ];
+const comments = [
+  {
+    id: "CMT001",
+    authorId: "UID003",
+    text: "Excellent insights! This can really support India's clean energy goals.",
+    likes: 5,
+  },
+  {
+    id: "CMT002",
+    authorId: "UID001",
+    text: "Completely agree — we need stronger recycling incentives!",
+    likes: 3,
+  }
+];
 
 
 // ==========================
@@ -148,20 +98,18 @@ export async function seedDatabase(db: Firestore) {
         batch.set(userRef, user);
     });
 
-    // Seed posts
+    // Seed posts and their comments
     posts.forEach(post => {
         const postRef = doc(db, 'posts', post.id);
         batch.set(postRef, { ...post, createdAt: serverTimestamp() });
-    });
-    
-    // Seed chats
-    chats.forEach(chat => {
-        const chatRef = doc(db, 'chats', chat.chatId);
-        batch.set(chatRef, { participants: chat.participants });
-        chat.messages.forEach(message => {
-            const messageRef = doc(collection(db, 'chats', chat.chatId, 'messages'));
-            batch.set(messageRef, message);
-        })
+        
+        // Add comments for the first post
+        if (post.id === "POST001") {
+            comments.forEach(comment => {
+                const commentRef = doc(db, `posts/${post.id}/comments`, comment.id);
+                batch.set(commentRef, { ...comment, createdAt: serverTimestamp() });
+            })
+        }
     });
     
     await batch.commit();
