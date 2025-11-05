@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -10,7 +11,6 @@ import {
   FormDescription,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -121,10 +121,10 @@ export default function SignupPage() {
 
   return (
     <div className="flex justify-center items-center py-12">
-      <div className="w-full max-w-lg mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold mb-4">Create Account</h1>
-          <div className="flex justify-center space-x-4 mb-6">
+      <Card className="w-full max-w-lg shadow-lg">
+        <CardHeader className="text-center">
+          <h1 className="text-4xl font-bold">Create Account</h1>
+          <div className="flex justify-center space-x-4 pt-4">
             <Button variant="outline" size="icon" className="rounded-full w-12 h-12">
               <Facebook className="h-6 w-6" />
             </Button>
@@ -135,94 +135,95 @@ export default function SignupPage() {
               <Linkedin className="h-6 w-6" />
             </Button>
           </div>
-          <div className="text-muted-foreground text-sm">or use your email for registration</div>
-        </div>
-
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-               <FormField
-                  control={form.control}
-                  name="firstName"
-                  render={({ field }) => (
-                  <FormItem className="flex-1">
-                      <FormControl>
-                      <Input placeholder="First Name" {...field} className="bg-muted/30 border-0 h-12 px-4" />
-                      </FormControl>
-                      <FormMessage />
+          <UiCardDescription className="pt-4">or use your email for registration</UiCardDescription>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <FormField
+                    control={form.control}
+                    name="firstName"
+                    render={({ field }) => (
+                    <FormItem className="flex-1">
+                        <FormControl>
+                        <Input placeholder="First Name" {...field} className="bg-muted/30 border-0 h-12 px-4" />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="lastName"
+                    render={({ field }) => (
+                    <FormItem className="flex-1">
+                        <FormControl>
+                        <Input placeholder="Last Name" {...field} className="bg-muted/30 border-0 h-12 px-4" />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input placeholder="Email" {...field} className="bg-muted/30 border-0 h-12 px-4" />
+                    </FormControl>
+                    <FormMessage />
                   </FormItem>
-                  )}
+                )}
               />
-               <FormField
-                  control={form.control}
-                  name="lastName"
-                  render={({ field }) => (
-                  <FormItem className="flex-1">
-                      <FormControl>
-                      <Input placeholder="Last Name" {...field} className="bg-muted/30 border-0 h-12 px-4" />
-                      </FormControl>
-                      <FormMessage />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input type="password" placeholder="Create Password" {...field} className="bg-muted/30 border-0 h-12 px-4" />
+                    </FormControl>
+                    <FormDescription className="text-right text-xs pr-1">
+                      Minimum 8 characters
+                    </FormDescription>
+                    <FormMessage />
                   </FormItem>
-                  )}
+                )}
               />
-            </div>
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <Input placeholder="Email" {...field} className="bg-muted/30 border-0 h-12 px-4" />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <Input type="password" placeholder="Create Password" {...field} className="bg-muted/30 border-0 h-12 px-4" />
-                  </FormControl>
-                  <FormDescription className="text-right text-xs pr-1">
-                    Minimum 8 characters
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-             <FormField
-              control={form.control}
-              name="confirmPassword"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <Input type="password" placeholder="Confirm Password" {...field} className="bg-muted/30 border-0 h-12 px-4" />
-                  </FormControl>
-                   <FormDescription className="text-right text-xs pr-1">
-                    Confirm password
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button 
-                type="submit" 
-                className="w-full h-12 text-base font-bold uppercase tracking-wider bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white"
-            >
-              Sign Up
-            </Button>
-          </form>
-        </Form>
-        <div className="mt-6 text-center text-sm">
-          Already have an account?{' '}
-          <Link href="/login" className="underline font-semibold text-primary">
-            Sign in
-          </Link>
-        </div>
-      </div>
+              <FormField
+                control={form.control}
+                name="confirmPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input type="password" placeholder="Confirm Password" {...field} className="bg-muted/30 border-0 h-12 px-4" />
+                    </FormControl>
+                    <FormDescription className="text-right text-xs pr-1">
+                      Confirm password
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button 
+                  type="submit" 
+                  className="w-full h-12 text-base font-bold uppercase tracking-wider bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white"
+              >
+                Sign Up
+              </Button>
+            </form>
+          </Form>
+          <div className="mt-6 text-center text-sm">
+            Already have an account?{' '}
+            <Link href="/login" className="underline font-semibold text-primary">
+              Sign in
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
